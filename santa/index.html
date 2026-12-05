@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DEMO · Santa Is Coming to Town · Christmas Carols 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,500&family=Inter:wght@500;600&display=swap">
+<style>
+:root{--gold:#d4a017;--glow:#f5d678;--maroon:#8B1E2D;--page:#12060a;--card:#2a0f14;--ink:#fdf6e3;--mut:#d9c3a0;--serif:Lora,Georgia,serif;--sans:Inter,system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--page:#0b0405}}
+:root[data-theme="dark"]{--page:#0b0405}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#5a1220,#12060a 70%) var(--page);color:var(--ink);font:16px/1.55 var(--sans)}
+main{max-width:660px;margin:auto;padding:20px 16px 60px}
+.eye{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600}
+h1{font:600 clamp(32px,9vw,48px)/1.1 var(--serif);margin:6px 0 4px;text-shadow:0 0 24px #f5d67855}h1 em{color:var(--glow)}
+h2{font:600 22px var(--serif);margin:28px 0 10px;color:var(--glow)}
+.sub{color:var(--mut);margin:0 0 16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin:4px 0 14px;width:max-content;max-width:100%}.brand img{width:60px;height:auto;filter:drop-shadow(0 0 10px #f5d67866);flex:none}.brand span{font:600 16px/1.25 var(--serif);color:var(--glow)}.brand small{display:block;font:500 12px var(--sans);color:var(--mut);margin-top:2px}.brand:hover small{color:var(--glow)}
+.card{background:var(--card);border:1px solid #5a2a30;border-radius:16px;padding:16px;margin:12px 0}
+.status{font:600 20px/1.35 var(--serif)}
+#feast{position:relative;height:92px;margin:12px 0 2px;border-radius:12px;background:linear-gradient(#2e1f0a00,#2e1f0a);border-bottom:2px solid #5a2a30;overflow:hidden}
+#feast .sa{position:absolute;left:14px;bottom:14px;font-size:46px;line-height:1;transform-origin:50% 100%;animation:chomp .45s ease-in-out infinite alternate}
+#feast .fd{position:absolute;left:calc(100% - 44px);top:36px;font-size:24px;opacity:0;animation:feed 4.5s ease-in infinite}
+#feast .it{position:absolute;line-height:1}#feast .note{left:60px;top:40px;font:700 24px serif;color:var(--glow);text-shadow:0 0 6px #f5d67888;opacity:0;animation:note 3s ease-out infinite}#feast .give{left:56px;top:44px;font-size:24px;opacity:0;animation:give 4.4s ease-in-out infinite}#feast .bob{animation:bob .6s ease-in-out infinite alternate}#feast .ring{animation:ring .5s ease-in-out infinite alternate;transform-origin:50% 0}
+#feast .sa.walk{animation:walk 1.6s ease-out both,bob .5s .3s ease-in-out 3 alternate}#feast .sa.sway{animation:sway 1s ease-in-out infinite alternate}#feast .sa.hop{animation:bob .35s ease-in-out infinite alternate}
+#feast .cap{max-width:66%;text-align:right;line-height:1.3}@media (max-width:480px){#feast{height:100px}#feast .cap{max-width:72%}}
+@keyframes note{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(40px,-44px) rotate(25deg)}}
+@keyframes give{0%{opacity:0;left:56px;top:44px}10%{opacity:1}45%{top:4px}85%{left:calc(100% - 96px);top:30px;opacity:1;transform:scale(1)}100%{left:calc(100% - 96px);top:32px;opacity:0;transform:scale(.4)}}
+@keyframes bob{to{transform:translateY(-5px)}}@keyframes ring{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}@keyframes walk{from{transform:translateX(-70px)}}
+#feast .nom{position:absolute;left:64px;top:6px;font:700 12px var(--sans);color:#2a0f14;background:var(--glow);border-radius:10px 10px 10px 2px;padding:2px 8px;animation:pop .9s ease-out infinite}
+#feast .cap{position:absolute;right:12px;bottom:6px;font:500 12px var(--sans);color:var(--mut)}
+@keyframes chomp{to{transform:scale(1.1,.9)}}
+@keyframes feed{0%{opacity:0;left:calc(100% - 44px);top:36px}8%{opacity:1}45%{top:4px}80%{left:52px;top:40px;opacity:1;transform:scale(.8)}88%,100%{left:52px;top:44px;opacity:0;transform:scale(.2)}}
+@keyframes pop{0%,55%{transform:scale(.6);opacity:0}70%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){#feast *{animation:none!important}#feast .fd{opacity:1;left:auto;right:auto;position:static}#feast{display:flex;gap:6px;align-items:center;padding:0 12px}#feast .sa,#feast .nom,#feast .cap,#feast .it{position:static}#feast .note,#feast .give{opacity:1}}
+.status .hl{color:var(--glow)}.status .tm{color:var(--glow);background:#5a1220;border:1px solid #8a5a3a;border-radius:8px;padding:0 8px;white-space:nowrap;font-family:var(--sans)}
+.pill{display:inline-block;background:var(--maroon);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;margin-bottom:8px}.pill.go{background:#1f6b45}
+svg{width:100%;height:auto;display:block}
+.row{padding:12px 0;border-top:1px dashed #5a2a30}.row:first-child{border-top:0}
+.top{display:flex;gap:12px;align-items:flex-start}
+.t{font:600 20px var(--serif);color:var(--glow);min-width:64px}
+.top b{display:block}small,.note{color:var(--mut)}.note{font-size:13px}
+.row.now{background:#3a1018;margin:0 -10px;padding:12px 10px;border-radius:10px}.row.done .t{opacity:.6}
+.tag{margin-left:auto;font-size:12px;font-weight:600;color:var(--gold);white-space:nowrap}
+.thanks{font:italic 500 15px var(--serif);color:var(--glow);margin:6px 0 0 76px}
+.addr{margin:4px 0 0 76px;font-size:14px}.addr a{color:var(--glow)}
+.gal{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0 76px}
+.gal img{width:86px;height:86px;object-fit:cover;border-radius:10px;border:1px solid var(--gold);cursor:pointer}
+button,label.btn{font:600 14px var(--sans);background:var(--gold);color:#2a0f14;border:0;border-radius:99px;padding:10px 16px;cursor:pointer;display:inline-block;text-decoration:none}
+button.ghost{background:transparent;color:var(--ink);border:1px solid #8a5a3a}
+#ban{position:relative;margin:16px 0 8px}#music{position:absolute;right:10px;bottom:10px;padding:7px 14px;font-size:14px;color:#2a0f14;background:#fdf6e3e6;border:1px solid var(--gold);border-radius:99px;box-shadow:0 2px 10px #0006;backdrop-filter:blur(4px)}#music[aria-pressed=true]{background:var(--gold)}
+@media (max-width:480px){#music{right:6px;bottom:6px;padding:4px 10px;font-size:12px}}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bauble{width:92px;height:92px;border-radius:50%;background:#fdf6e3;border:4px solid var(--gold);color:#2a0f14;display:flex;align-items:center;justify-content:center;text-align:center;font:600 11px var(--sans);float:right;margin:0 0 8px 12px}
+.quote{font:italic 500 17px var(--serif);color:var(--mut);text-align:center;margin:36px 0 4px}
+#lb{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 8px;z-index:9}#lb.on{display:flex}#lbs{display:flex;align-items:center;gap:6px;width:100%;justify-content:center}#lbi{max-width:calc(100% - 100px);max-height:64vh;border-radius:12px;touch-action:pan-y}#lbs button,#lbx{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:50%;width:44px;height:44px;font-size:24px;padding:0;flex:none}#lbx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;font-size:18px}#lbc{color:#fdf6e3;font:600 14px var(--sans);text-align:center;padding:0 52px}#lbt{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:4px}#lbt img{width:52px;height:52px;object-fit:cover;border-radius:8px;opacity:.5;border:2px solid transparent;flex:none;cursor:pointer}#lbt img.on{opacity:1;border-color:var(--gold)}
+#pinbox{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}#pinbox.on{display:flex}#pinbox form{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:20px;width:100%;max-width:340px}#pinbox h3{font:600 20px var(--serif);color:var(--glow);margin:0 0 6px}#pinbox input{font:600 22px var(--sans);letter-spacing:.15em;text-align:center;width:100%;box-sizing:border-box;margin:12px 0 6px;padding:10px;border-radius:10px;border:1px solid #8a5a3a;background:#12060a;color:var(--ink);text-transform:uppercase}#pinerr{color:#ff9b8f;font-size:13px;min-height:18px}
+.lock{margin:8px 0 0 76px;font-size:13px;padding:6px 12px}
+a.so{color:var(--glow);font-size:13px;cursor:pointer}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+/* Christmas decorations */
+body{background:radial-gradient(520px 340px at 0 0,#14512f,transparent 75%),radial-gradient(520px 340px at 100% 0,#14512f,transparent 75%),radial-gradient(120% 60% at 50% 0,#5a1220,transparent 70%),radial-gradient(110% 45% at 50% 100%,#0f3a26,transparent 70%) var(--page);background-repeat:no-repeat;min-height:100vh}
+main{padding-top:50px}
+#lights{position:absolute;top:0;left:0;right:0;height:46px;overflow:hidden;pointer-events:none;display:flex;justify-content:center;z-index:1}
+.bulb{animation:bl 1.6s ease-in-out infinite alternate}.star{transform-box:fill-box;transform-origin:center;animation:bl 2.2s ease-in-out infinite alternate}
+@keyframes bl{from{opacity:.35}to{opacity:1}}
+.card{position:relative}
+.card::before{content:"";position:absolute;top:-1px;left:18px;right:18px;height:5px;border-radius:0 0 4px 4px;background:repeating-linear-gradient(-45deg,#d32f2f 0 7px,#fdf6e3 7px 14px);opacity:.9;pointer-events:none}
+.card::after{content:"";position:absolute;top:-18px;right:-10px;width:56px;height:46px;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cg fill='%232f7d4a' stroke='%231d5233' stroke-width='1'%3E%3Cpath d='M30 28C25 18 16 13 3 13c3 3 3 6 0 8c5 1 7 4 5 8c5-2 9-1 11 3c3-4 7-6 11-4Z'/%3E%3Cpath transform='matrix(-1 0 0 1 60 0) rotate(-14 30 28)' d='M30 28C25 18 16 13 3 13c3 3 3 6 0 8c5 1 7 4 5 8c5-2 9-1 11 3c3-4 7-6 11-4Z'/%3E%3C/g%3E%3Cg fill='%23d32f2f'%3E%3Ccircle cx='27' cy='27' r='5'/%3E%3Ccircle cx='35' cy='25' r='5'/%3E%3Ccircle cx='31' cy='33' r='5'/%3E%3C/g%3E%3Cg fill='%23ff8a80'%3E%3Ccircle cx='25.5' cy='25.5' r='1.5'/%3E%3Ccircle cx='33.5' cy='23.5' r='1.5'/%3E%3Ccircle cx='29.5' cy='31.5' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
+h2[data-i]::before{content:attr(data-i);margin-right:8px}
+button.ghost{border-color:#2f7d4a}
+.row.now{background:#173326}
+.foot{margin-top:18px;border-radius:16px}
+#trail{position:relative;margin:8px 0;border:1px solid #5a2a30;border-radius:16px;overflow:hidden;background:radial-gradient(90% 40% at 50% 0,#1b2a4a,#1d0a10 75%);padding:6px 14px 10px 0}
+#trail #tsv{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+#list{position:relative;margin-left:78px}
+#list .t{font-size:17px;min-width:46px}#list .thanks,#list .gal,#list .lock{margin-left:58px}
+#list .row.st{padding:10px 0}#list .row.st b{color:var(--glow)}
+#list .bd{display:inline-block;vertical-align:2px;font:700 9px var(--sans);letter-spacing:.08em;padding:2px 7px;border-radius:99px;background:var(--gold);color:#2a0f14;margin-left:6px}
+@media (max-width:480px){#list{margin-left:72px}#list .top{display:grid;grid-template-columns:46px 1fr;column-gap:10px}#list .tag{grid-column:2;margin:3px 0 0;font-size:11px;line-height:1.2}#list .row{padding:10px 0}#list .row.now{padding:10px}#list .tag:empty{display:none}#list .gal img{width:64px;height:64px}}
+#tsv{display:block;width:100%}
+#list .gd{display:block;color:var(--glow);font-weight:600;margin-top:2px}
+#tsv .tk{fill:none;stroke:#eef3ff;stroke-opacity:.13;stroke-width:14;stroke-linecap:round}
+#tsv .tg{fill:none;stroke:#d4a017;stroke-opacity:.55;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+#tsv .td{fill:none;stroke:#f5d678;stroke-width:4;stroke-linecap:round}
+#tsv .pc{fill:#8B1E2D;stroke:#f5d678;stroke-width:2}#tsv .pn text{font:700 12px var(--sans);fill:#fff;text-anchor:middle;dominant-baseline:central}
+#tsv .pn.done .pc{fill:#1f6b45}#tsv .pn.next .pc,#tsv .pn.here .pc{fill:#d4a017;stroke:#fff}#tsv .pn.next text,#tsv .pn.here text{fill:#2a0f14}
+#tsv .pl{fill:none;stroke:#f5d678;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}#tsv .pn.next .pl,#tsv .pn.here .pl{animation:tpulse 1.6s ease-out infinite}
+@keyframes tpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2);opacity:0}}
+#tsv .bob{animation:tbob 1.2s ease-in-out infinite alternate}@keyframes tbob{to{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){#tsv .pl,#tsv .bob{animation:none}}
+.gj{font:italic 600 20px var(--serif);color:var(--glow);text-align:center;margin:8px 0 0;text-shadow:0 0 18px #f5d67855}
+@media (prefers-reduced-motion:reduce){.bulb,.star{animation:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="lights" aria-hidden="true"></div>
+<script>(function(){var d=document.getElementById("lights"),C=["#ff4b4b","#ffd34d","#3ddc84","#4fb3ff"],t;
+function b(){var n=Math.ceil(innerWidth/56)+1,w=n*56,i,pd="M0 3",s='<svg width="'+w+'" height="46" viewBox="0 0 '+w+' 46">';for(i=0;i<n;i++)pd+="Q"+(i*56+28)+" 22 "+(i*56+56)+" 3";
+ [["#0c2c1b",9,""],["#1a4f2f",7,"2 2"],["#2a7044",4.5,"1 3"],["#62c07f",1.5,"1 5"]].forEach(function(g){s+='<path d="'+pd+'" fill="none" stroke="'+g[0]+'" stroke-width="'+g[1]+'" stroke-linecap="round"'+(g[2]?' stroke-dasharray="'+g[2]+'"':"")+'/>'});
+ for(i=0;i<n;i++){var x=i*56+28,c=C[i%4];s+='<g class="bulb" style="animation-delay:-'+(i%5)*.37+'s"><rect x="'+(x-3)+'" y="14" width="6" height="5" rx="1" fill="#2c4a33"/><ellipse cx="'+x+'" cy="25" rx="5" ry="7" fill="'+c+'" style="filter:drop-shadow(0 0 6px '+c+')"/></g>'}
+ for(i=0;i<=n;i++)s+='<circle cx="'+(i*56-3)+'" cy="6" r="2.8" fill="#d11f2f"/><circle cx="'+(i*56+3)+'" cy="7" r="2.8" fill="#e8343f"/><circle cx="'+(i*56)+'" cy="3" r="2.8" fill="#b5162a"/><circle cx="'+(i*56-4)+'" cy="5" r="1" fill="#fff" opacity=".7"/>';d.innerHTML=s+"</svg>"}
+b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})()</script>
+<main>
+<a class="brand" href="/en/"><img src="https://www.stmarysmsoc.no/assets/img/logo.png" alt="St. Mary’s MSOC Oslo logo" width="60" height="56"><span>St. Mary’s Church Norway<small>← Back to home</small></span></a>
+<div class="eye" id="eye">Demo preview · Team Santa</div>
+<h1>Santa is coming <em>to town</em></h1>
+<p class="sub" id="sub">Christmas Carols 2026 · Saturday 12 December · Santa leaves the church at 12:30</p>
+<button id="demo" style="font-size:13px;padding:6px 14px">▶ Demo</button> <button id="demo2" class="ghost" style="font-size:13px;padding:6px 14px">Mid-visit preview</button> <button id="demo3" class="ghost" style="font-size:13px;padding:6px 14px">Before start</button>
+<div class="note" id="mode" style="margin:6px 0 4px"></div>
+<div id="ban"><svg id="rsv" viewBox="0 0 640 280" role="img" aria-label="Santa flying his sleigh with reindeer over a snowy Norwegian village under the northern lights" style="border-radius:16px;border:1px solid #5a2a30;display:block">
+<style>.bob{animation:bob .8s ease-in-out infinite alternate}.sl{animation:bob 1.1s ease-in-out infinite alternate}.leg{transform-box:fill-box;transform-origin:50% 0;animation:run .5s ease-in-out infinite alternate}.tw{animation:tw 2.4s ease-in-out infinite alternate}
+#fly{animation:fly 3.2s ease-in-out infinite alternate}#aur g{animation:aur 9s ease-in-out infinite alternate}#aur g+g{animation-duration:12s;animation-delay:-4s}
+#spk{stroke-dasharray:3 10;animation:spk 1s linear infinite}.rud{animation:rud 1s ease-in-out infinite alternate}.win{animation:win 3s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}@keyframes run{from{transform:rotate(-34deg)}to{transform:rotate(34deg)}}@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(-6px,-8px)}}@keyframes aur{from{transform:translateX(-20px);opacity:.45}to{transform:translateX(24px);opacity:.85}}
+@keyframes spk{to{stroke-dashoffset:-26}}@keyframes rud{from{opacity:.55}to{opacity:1}}@keyframes win{from{opacity:.75}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bob,.sl,.leg,.tw,#fly,#aur g,#spk,.rud,.win{animation:none}}</style>
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f2e"/><stop offset="1" stop-color="#22428c"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#aebbe0"/></linearGradient>
+<linearGradient id="au1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ddc84" stop-opacity="0"/><stop offset=".55" stop-color="#3ddc84" stop-opacity=".75"/><stop offset="1" stop-color="#7ef0c0" stop-opacity="0"/></linearGradient>
+<linearGradient id="au2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b06cff" stop-opacity="0"/><stop offset=".6" stop-color="#4fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#4fd6c8" stop-opacity="0"/></linearGradient>
+<filter id="bl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter><filter id="gl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+<radialGradient id="mg"><stop offset="0" stop-color="#fff6d8" stop-opacity=".45"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="280" fill="url(#sk)"/>
+<g id="aur" filter="url(#bl)"><g><path d="M120 120C200 40 300 100 380 50C450 10 540 70 640 30L640 90C540 130 450 70 380 110C300 160 200 100 120 170Z" fill="url(#au1)"/></g><g><path d="M260 90C330 30 420 80 500 40C560 14 610 40 640 20L640 70C600 90 560 70 500 92C420 120 330 80 260 130Z" fill="url(#au2)"/></g></g>
+<g id="stars" fill="#fff"></g>
+<circle cx="64" cy="46" r="60" fill="url(#mg)"/><circle cx="64" cy="46" r="24" fill="#fff6d8"/><circle cx="56" cy="40" r="5" fill="#efe3bc"/><circle cx="72" cy="54" r="3.5" fill="#efe3bc"/>
+<path d="M0 206C110 178 250 204 370 192C490 180 570 198 640 186L640 280L0 280Z" fill="#1c3a72"/>
+<g id="pines"></g>
+<path d="M0 236C140 218 300 242 420 228C520 218 600 232 640 224L640 280L0 280Z" fill="url(#gr)"/>
+<g id="vil"></g>
+<path d="M0 266C160 254 360 274 640 258L640 280L0 280Z" fill="#f7f9ff"/>
+<path id="spk" d="M250 148C190 156 130 190 0 210" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" filter="url(#gl)"/><path d="M250 148C190 156 130 190 0 210" fill="none" stroke="#fff3c4" stroke-width="1.4" stroke-dasharray="1 14" stroke-linecap="round"/>
+<g id="fly"><g id="rib" style="display:none" transform="translate(0 -12)"><path d="M250 101L236 108" stroke="#e6b422" stroke-width="2"/><path d="M236 94C200 82 170 106 130 96C90 86 60 108 16 98L28 122L16 146C60 156 90 134 130 144C170 154 200 130 236 142Z" fill="#a51f2b" stroke="#e6b422" stroke-width="2"/>
+<text id="ribk" x="128" y="114" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="11" letter-spacing="1.5" fill="#f5d678"></text><text id="ribn" x="128" y="136" text-anchor="middle" font-family="Lora,Georgia,serif" font-weight="600" font-size="19" fill="#fdf6e3"></text></g>
+<g transform="translate(234 -14) scale(.6)"><g transform="rotate(-5 330 200)"><path d="M205 226L330 240L440 246L540 252" stroke="#7a4a2a" stroke-width="3" fill="none"/><path d="M192 158C250 190 300 200 345 214" stroke="#7a4a2a" stroke-width="2" fill="none"/>
+<g transform="translate(40 150)"><g class="sl">
+<path d="M-14 118C40 132 150 132 190 108" fill="none" stroke="#e6b422" stroke-width="5" stroke-linecap="round"/><path d="M30 98L34 122M120 98L124 124" stroke="#e6b422" stroke-width="4"/>
+<path d="M0 30C0 0 20 -4 50 -4L140 -4C170 -4 172 20 168 46C160 86 110 100 60 98C20 96 0 70 0 30Z" fill="#7a1c2b"/>
+<rect x="14" y="-12" width="28" height="24" fill="#2f7d4a"/><rect x="26" y="-12" width="5" height="24" fill="#d33"/><rect x="40" y="-2" width="22" height="18" fill="#c9453d"/><rect x="48" y="-2" width="5" height="18" fill="#f5d678"/>
+<ellipse cx="80" cy="12" rx="30" ry="40" fill="#c0282e"/><rect x="50" y="24" width="60" height="8" fill="#1c1c2c"/><rect x="76" y="22" width="10" height="12" fill="#e6b422"/>
+<circle cx="84" cy="-48" r="22" fill="#f2c6a0"/><path d="M62 -44C62 -8 106 -8 106 -44C96 -30 72 -30 62 -44Z" fill="#fff"/><ellipse cx="73" cy="-40" rx="9" ry="4" fill="#fff"/><ellipse cx="95" cy="-40" rx="9" ry="4" fill="#fff"/>
+<circle cx="76" cy="-52" r="2.6" fill="#222"/><circle cx="92" cy="-52" r="2.6" fill="#222"/><circle cx="84" cy="-46" r="3.5" fill="#e8a58a"/>
+<path d="M62 -58C66 -94 98 -98 106 -62Z" fill="#c0282e"/><rect x="60" y="-64" width="48" height="12" rx="6" fill="#fff"/><circle cx="68" cy="-90" r="8" fill="#fff"/>
+<path d="M105 4L150 20" stroke="#c0282e" stroke-width="14" stroke-linecap="round"/><circle cx="153" cy="21" r="8" fill="#fff"/>
+<path d="M-4 38L168 38C164 86 110 100 60 98C20 96 2 74 0 38Z" fill="#a51f2b"/><path d="M-4 38L170 38" stroke="#e6b422" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="22" r="11" fill="none" stroke="#e6b422" stroke-width="4"/>
+</g></g><g id="rt"></g></g></g></g></svg><button id="music" aria-pressed="false">🔔 Jingle Bells</button></div>
+<p class="sub" style="font:italic 500 18px var(--serif);text-align:center;color:var(--glow);margin:0 0 6px">Bring the kids. Bring the joy.</p>
+<script>(function(){var h="",B="#8b5a35",D="#6b4226",L="#d9b58a";[[330,243,.8,0,0],[435,250,.88,.3,0],[540,252,1,.15,1]].forEach(function(r){var lg=function(x,dl){return'<g class="leg" style="animation-delay:'+dl+'s"><line x1="'+x+'" y1="14" x2="'+x+'" y2="52" stroke="'+D+'" stroke-width="9" stroke-linecap="round"/><line x1="'+x+'" y1="52" x2="'+x+'" y2="58" stroke="#2a1a10" stroke-width="9" stroke-linecap="round"/></g>'};
+ h+='<g transform="translate('+r[0]+' '+r[1]+') scale('+r[2]+')"><g class="bob" style="animation-delay:'+r[3]+'s">'+lg(-32,-.25)+lg(22,0)+
+ '<ellipse cx="-48" cy="-8" rx="9" ry="6" fill="#f1e6d6"/><ellipse cx="0" cy="0" rx="48" ry="24" fill="'+B+'"/><ellipse cx="0" cy="8" rx="38" ry="12" fill="'+L+'" opacity=".55"/>'+lg(-18,-.4)+lg(36,-.15)+
+ '<path d="M20 -16L42 -64L64 -56L50 -4Z" fill="'+B+'"/><path d="M40 -40L50 -60L60 -56L52 -14Z" fill="'+L+'" opacity=".7"/>'+
+ '<path d="M52 -74C40 -98 44 -118 36 -138M46 -100L26 -108M44 -118L58 -134M60 -76C62 -104 76 -120 74 -142M66 -108L84 -114" fill="none" stroke="#e3c48e" stroke-width="5" stroke-linecap="round"/>'+
+ '<g transform="translate(60 -66) rotate(20)"><ellipse cx="-12" cy="-10" rx="5" ry="9" transform="rotate(-30 -12 -10)" fill="'+D+'"/><ellipse rx="19" ry="11" fill="'+B+'"/><ellipse cx="13" cy="3" rx="9" ry="7" fill="'+L+'"/><circle cx="-2" cy="-3" r="3.4" fill="#fff"/><circle cx="-1" cy="-3" r="1.7" fill="#1a1a2a"/>'+
+ (r[4]?'<circle class="rud" cx="22" cy="2" r="12" fill="#ff3b3b" filter="url(#gl)"/><circle cx="22" cy="2" r="6" fill="#ff2a2a"/><circle cx="20" cy="0" r="1.8" fill="#fff" opacity=".8"/>':'<circle cx="21" cy="2" r="3.5" fill="#2a1a10"/>')+'</g>'+
+ '<path d="M18 -24C6 -8 4 8 8 24" fill="none" stroke="#c2272d" stroke-width="8"/><circle cx="14" cy="-14" r="3.5" fill="#e6b422"/><circle cx="8" cy="2" r="3.5" fill="#e6b422"/><circle cx="8" cy="22" r="6" fill="#e6b422"/></g></g>'});
+ document.getElementById("rt").innerHTML=h;
+ var st="";for(var i=0;i<30;i++){st+='<circle class="tw" cx="'+((i*97)%620+10)+'" cy="'+((i*53)%150+6)+'" r="'+(i%3?1.1:1.8)+'" style="animation-delay:-'+(i%7)*.35+'s"/>'}document.getElementById("stars").innerHTML=st;
+ var pn="";[[30,200,.8],[70,196,1],[118,192,.7],[440,190,.8],[488,186,1],[600,188,.9],[620,192,.7]].forEach(function(q){var x=q[0],y=q[1],k=q[2];pn+='<path d="M'+x+' '+(y-30*k)+'L'+(x-11*k)+' '+(y+4)+'L'+(x+11*k)+' '+(y+4)+'Z" fill="#12284f"/><path d="M'+x+' '+(y-30*k)+'L'+(x-4*k)+' '+(y-19*k)+'L'+(x+4*k)+' '+(y-19*k)+'Z" fill="#eaf0ff"/>'});document.getElementById("pines").innerHTML=pn;
+ var v="";function hs(x,y,w,ht,c){var m=x+w/2;v+='<rect x="'+x+'" y="'+(y-ht)+'" width="'+w+'" height="'+ht+'" fill="'+c+'"/><path d="M'+(x-4)+' '+(y-ht)+'L'+m+' '+(y-ht-w*.45)+'L'+(x+w+4)+' '+(y-ht)+'Z" fill="#3a2430"/><path d="M'+(x-5)+' '+(y-ht+1)+'L'+m+' '+(y-ht-w*.45-2)+'L'+(x+w+5)+' '+(y-ht+1)+'" fill="none" stroke="#f7f9ff" stroke-width="4" stroke-linejoin="round"/>'+
+  '<rect class="win" x="'+(x+w*.2)+'" y="'+(y-ht*.7)+'" width="'+(w*.22)+'" height="'+(ht*.3)+'" fill="#ffd76a" style="animation-delay:-'+(x%3)+'s"/><rect class="win" x="'+(x+w*.58)+'" y="'+(y-ht*.7)+'" width="'+(w*.22)+'" height="'+(ht*.3)+'" fill="#ffc94a"/>'}
+ hs(40,246,30,20,"#8b1e2d");hs(96,242,24,16,"#2f5d8a");hs(150,246,34,22,"#a0522d");hs(420,240,28,18,"#1f6b45");hs(476,242,34,22,"#8b1e2d");hs(540,238,24,16,"#a0522d");hs(590,240,30,20,"#2f5d8a");
+ v+='<g><rect x="280" y="208" width="54" height="32" fill="#f2ead8"/><path d="M276 208L307 186L338 208Z" fill="#3a2430"/><path d="M275 209L307 185L339 209" fill="none" stroke="#f7f9ff" stroke-width="4" stroke-linejoin="round"/><rect x="334" y="198" width="18" height="42" fill="#f2ead8"/><path d="M331 198L343 178L355 198Z" fill="#3a2430"/><path d="M343 178V166M337 170H349" stroke="#e6b422" stroke-width="3" stroke-linecap="round"/>'+
+  '<path class="win" d="M300 240V226A7 7 0 0 1 314 226V240Z" fill="#ffd76a"/><circle class="win" cx="343" cy="212" r="4.5" fill="#ffd76a"/><rect class="win" x="287" y="216" width="6" height="10" rx="3" fill="#ffc94a"/><rect class="win" x="321" y="216" width="6" height="10" rx="3" fill="#ffc94a"/></g>';
+ document.getElementById("vil").innerHTML=v})();</script>
+
+<div class="card"><span class="pill" id="pill"></span><div class="status" id="status"></div><div id="feast" style="display:none" role="img" aria-label=""></div><div class="note" id="late"></div><div class="note" id="upd"></div>
+<div class="btns" style="display:none"><a class="btn ghost" id="gm" target="_blank" rel="noopener" style="display:none;background:transparent;color:#fdf6e3;border:1px solid #8a5a3a">📍 Follow Santa in Google Maps</a></div></div>
+<div id="gmap" style="display:none;height:320px;border-radius:16px;border:1px solid #5a2a30;overflow:hidden"></div>
+<h2 data-i="🛷">Santa’s sleigh route</h2>
+<div id="trail"><svg id="tsv" aria-hidden="true"></svg><div id="list"></div></div>
+<p class="note">Not to scale: the trail shows the order of visits. Drive times are estimated automatically from the distance between areas.</p>
+<a class="btn" id="gml" target="_blank" rel="noopener" style="background:transparent;color:#fdf6e3;border:1px solid #8a5a3a;margin:2px 0 6px">🗺️ Open the route in Google Maps</a>
+<h2 data-i="🔔">Carols we’ll sing</h2>
+<div class="card"><div>Listen and practise before Santa knocks.</div>
+<div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/6U9Dbhuf8ckRpFA1RR35dg">🎧 Carols 2026 on Spotify</a></div>
+<div style="margin-top:12px"><iframe id="sp" title="Carols 2026 playlist on Spotify" style="border-radius:12px" data-src="https://open.spotify.com/embed/playlist/6U9Dbhuf8ckRpFA1RR35dg?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<div id="spctl" class="btns" style="align-items:center"><span class="note">Player size:</span><button class="ghost" id="spc" style="padding:6px 12px;font-size:13px">Compact</button><button class="ghost" id="spf" style="padding:6px 12px;font-size:13px">Full playlist</button></div>
+<div id="spfb" class="note" style="display:none;margin-top:10px">The live player appears on the church website. It can’t load inside this preview, so tap the Spotify button above to listen.</div>
+<script>(function(){var f=document.getElementById("sp"),ok=/(^|\.)(stmarysmsoc\.no|github\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);if(ok){f.src=f.getAttribute("data-src")}else{f.parentNode.style.display="none";document.getElementById("spctl").style.display="none";document.getElementById("spfb").style.display="block"}document.getElementById("spc").onclick=function(){f.height=152};document.getElementById("spf").onclick=function(){f.height=352}})()</script>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--glow);font-weight:600">English carols</summary><div class="note" style="margin-top:8px">Jingle Bells · Silent Night · O Come, All Ye Faithful · Hark! The Herald Angels Sing · Joy to the World</div></details>
+<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--glow);font-weight:600">Malayalam carols (12 songs, tap to listen)</summary><div id="ml" style="margin-top:8px;display:grid;gap:6px"></div></details></div>
+<script>(function(){var L=[["Chandranum Tharangalum","wlNFKLldcac"],["Unni pirannu","aZzWhZGk4d0"],["Sam sam sampramay","hf8dfIGAUr0"],["Innitha Vinsudhan Jathanayi","XtrtwuSzwsQ"],["Thappu kotti paadaam","ykcz8i-sIDc"],["Bethelhem puriyilai","rWpBtd5j1AQ"],["Rareeram padi njangal","RY6rofGQP0k"],["Manavarum tharakalum (from 4:17)","e2acSuTkjso&t=257s"],["Jaathanaayi innorunaal","sFVxEHpK-6Q"],["Kannum kannum kathirunnu","ke411NlX2R4"],["Palli Medayil Melle Manikal","NwbNqWxjhVY"],["Innu ravil kunjatta kilikalum","HzkOIcfffoE"]],h=document.getElementById("ml");L.forEach(function(s,i){var a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+s[1];a.target="_blank";a.rel="noopener";a.style.cssText="color:#fdf6e3;text-decoration:none;background:#3a1018;border-radius:10px;padding:10px 12px;font-size:14px";a.textContent="▶ "+(i+1)+". "+s[0];h.appendChild(a)})})()</script>
+<h2 data-i="🎁">Carols with a purpose</h2>
+<div class="card">Carol collections sponsor the education of a BSc Nursing student. Thank you for your gift. Please hand it over to <b>Fr Eldhose Achan</b>, or <b>Vipps</b> it to the <b>treasurer</b>.<div style="margin-top:10px">🎁 <b>Santa will also give gifts to the families he visits.</b></div></div>
+<h2 id="tsh" data-i="⭐">Try it: Team Santa panel</h2>
+<div class="card" id="ts"><div class="note">One tap as the cars arrive and leave. Times, ETAs and “running late / early” notes update on their own. Photos are attached to the current stop automatically.</div>
+<div class="btns"><button id="act"></button><label class="btn">📷 Add photos<input id="pf" type="file" accept="image/*" multiple hidden></label><button class="ghost" id="undo" style="display:none">↩ Undo last tap</button><button class="ghost" id="reset">Reset</button></div>
+<div class="note" id="tq" style="margin-top:8px"></div>
+<div class="note" id="tsn">Demo preview: exact addresses are never shown. In the live version they stay private.</div></div>
+<p class="quote">“For unto you is born this day… a Saviour, which is Christ the Lord.” Luke 2:11</p>
+<svg class="foot" id="foot" viewBox="0 0 640 150" aria-hidden="true"></svg>
+<p class="gj">God jul · Merry Christmas</p>
+<script>(function(){var s='<defs><linearGradient id="fs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#aebbe0"/></linearGradient></defs>',
+ T=[[90,112,50],[170,108,72],[320,104,90],[470,108,72],[550,112,50]];
+ T.forEach(function(r){var x=r[0],b=r[1],h=r[2];s+='<rect x="'+(x-4)+'" y="'+(b-6)+'" width="8" height="12" fill="#5a3a22"/><g fill="#1f6b45">'+
+  '<path d="M'+x+' '+(b-h)+'L'+(x-.26*h)+' '+(b-.55*h)+'L'+(x+.26*h)+' '+(b-.55*h)+'Z"/><path d="M'+x+' '+(b-.78*h)+'L'+(x-.36*h)+' '+(b-.27*h)+'L'+(x+.36*h)+' '+(b-.27*h)+'Z"/><path d="M'+x+' '+(b-.52*h)+'L'+(x-.46*h)+' '+b+'L'+(x+.46*h)+' '+b+'Z"/></g>'+
+  '<g fill="#eaf0ff"><path d="M'+x+' '+(b-h)+'L'+(x-.09*h)+' '+(b-.84*h)+'L'+(x+.09*h)+' '+(b-.84*h)+'Z"/></g>'});
+ [[306,62,"#d32f2f"],[334,70,"#ffd34d"],[312,84,"#4fb3ff"],[328,92,"#d32f2f"],[300,96,"#ffd34d"],[342,96,"#3ddc84"]].forEach(function(o,i){s+='<circle class="bulb" style="animation-delay:-'+i*.4+'s" cx="'+o[0]+'" cy="'+o[1]+'" r="3.5" fill="'+o[2]+'"/>'});
+ s+='<path class="star" d="M320 -10L324 0L335 0L326 6L329 17L320 10L311 17L314 6L305 0L316 0Z" transform="translate(0 14)" fill="#ffd34d" style="filter:drop-shadow(0 0 8px #ffd34d)"/>'+
+  '<path d="M0 150V114C120 96 220 104 320 100C420 96 520 104 640 112V150Z" fill="url(#fs)"/>';
+ document.getElementById("foot").innerHTML=s})()</script>
+</main>
+<div id="pinbox" role="dialog" aria-modal="true" aria-labelledby="pint"><form id="pinf" autocomplete="off"><h3 id="pint"></h3><div class="note" id="pinh"></div><input id="pini" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code"><div id="pinerr" role="alert"></div><div class="btns"><button type="submit" id="pinok">Continue</button><button type="button" class="ghost" id="pinx">Cancel</button></div></form></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo gallery"><button id="lbx" aria-label="Close">✕</button><div id="lbc"></div><div id="lbs"><button id="lbp" aria-label="Previous photo">‹</button><img id="lbi" alt=""><button id="lbn" aria-label="Next photo">›</button></div><div id="lbt"></div></div>
+<script>
+/* Live tracker: paste the Apps Script web app URL (ends in /exec) between the quotes. Empty = demo mode. See _santa/SETUP.md */
+var API="";
+var LIVE=!!API;
+var MIN=60000,START=Date.UTC(2026,11,12,11,30),VISIT=25,S=[];
+var DEMO_STOPS=[
+["Thomas & Sini Family","","Fjerdingby",60.00,11.20],
+["Bibin & Tainu Family","","Oslo",59.92,10.84],
+["Aebgin & Sindhu Family","","Svelvik",59.61,10.41],
+["Binny & Jibsa Family","","Røyken",59.75,10.40],
+["Vineeth & Tinu Family","","Lierskogen",59.80,10.31],
+["Stalin Family","","Lommedalen",59.91,10.46],
+["Melwin Lawrence & Jainy Family","","Asker",59.84,10.43],
+["Torbjørn & Seeba Family","","Sandvika",59.89,10.52],
+["Riju & Jinny Family","","Oslo Vestli",59.95,10.92]
+].map(function(r){return{name:r[0],addr:r[1],area:r[2],lat:r[3],lon:r[4],thanks:""}});
+function km(a,b){var dx=(b.lo-a.lo)*55.5,dy=(b.la-a.la)*111;return Math.sqrt(dx*dx+dy*dy)}
+function fam(v){v=String(v||"").trim().replace(/\s+family$/i,"");return v?v+" Family":""}
+function setStops(list){S=(list||[]).map(function(r){return{n:fam(r.name),a:r.addr||"",area:String(r.area||""),th:String(r.thanks||""),la:+r.lat,lo:+r.lon}});S.forEach(function(s,i){s.drive=i?Math.max(10,Math.round(km(S[i-1],s)*1.4/50*60)):60});TR.n=-1}
+/* Sleigh trail: an S-shaped track (not to scale) with stops alternating left/right and names beside them */
+var CHL={la:59.924,lo:10.563},TR={n:-1,w:0};
+function buildTrail(ys){var box=document.getElementById("trail"),Wd=box.clientWidth||340,n=S.length,cx=Wd<480?34:40,A=Wd<480?16:18,Q=[],k,sv_="",Ht=box.offsetHeight;
+ for(k=0;k<=n;k++)Q.push({x:cx+(k%2?A:-A),y:ys[k]});
+ var sg=[];for(k=0;k<n;k++){var a=Q[k],b=Q[k+1],D=b.y-a.y;sg.push("M"+a.x+" "+a.y+"C"+a.x+" "+(a.y+D*.55)+" "+b.x+" "+(b.y-D*.55)+" "+b.x+" "+b.y)}
+ sv_+=sg.map(function(d){return'<path class="tk" d="'+d+'"/>'}).join("")+sg.map(function(d){return'<path class="tg" d="'+d+'"/>'}).join("")+sg.map(function(d,k){return'<path class="td" id="td'+k+'" d="'+d+'" stroke-dasharray="0 9999"/>'}).join("");
+ sv_+='<g class="pn"><circle cx="'+Q[0].x+'" cy="'+Q[0].y+'" r="14" fill="#fdf6e3" stroke="#d4a017" stroke-width="2"/><text x="'+Q[0].x+'" y="'+(Q[0].y+1)+'" font-size="15">⛪</text></g>';
+ for(k=1;k<=n;k++)sv_+='<g class="pn" id="pn'+(k-1)+'"><circle class="pl" cx="'+Q[k].x+'" cy="'+Q[k].y+'" r="12"/><circle class="pc" cx="'+Q[k].x+'" cy="'+Q[k].y+'" r="12"/><text x="'+Q[k].x+'" y="'+(Q[k].y+.5)+'">'+k+'</text></g>';
+ sv_+='<g id="sleigh"><g id="sldir"><g transform="scale(.72)"><g class="bob"><text x="-14" y="0" font-size="26" text-anchor="middle" dominant-baseline="central">🛷</text><text x="-14" y="-15" font-size="18" text-anchor="middle" dominant-baseline="central">🎅</text><text x="18" y="-4" font-size="22" text-anchor="middle" dominant-baseline="central">🦌</text></g></g></g></g>';
+ var sv=document.getElementById("tsv");sv.setAttribute("viewBox","0 0 "+Wd+" "+Ht);sv.setAttribute("width",Wd);sv.setAttribute("height",Ht);sv.style.height=Ht+"px";sv.innerHTML=sv_;
+ TR={n:n,w:Wd,k:Wd+"|"+Ht+"|"+ys.join(","),Q:Q,L:sg.map(function(d,k){return document.getElementById("td"+k).getTotalLength()})}}
+addEventListener("resize",function(){clearTimeout(TR.t);TR.t=setTimeout(function(){TR.n=-1;render()},200)});
+function rib(k,nm){var g=document.getElementById("rib"),t=document.getElementById("ribn");g.style.display="";document.getElementById("ribk").textContent=k;if(t.textContent!==nm){t.textContent=nm;t.removeAttribute("textLength");if(t.getComputedTextLength&&t.getComputedTextLength()>196){t.setAttribute("textLength",196);t.setAttribute("lengthAdjust","spacingAndGlyphs")}}}
+function setHTML(el,h){if(el&&el._h!==h){el.innerHTML=h;el._h=h}}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function hl(v){return'<span class="hl">'+esc(v)+"</span>"}function chip(v){return'<span class="tm">'+esc(v)+"</span>"}
+if(!LIVE)setStops(DEMO_STOPS);
+var ev=[],ph=[],GAL={},sim=false,t0=0,SP=120,tm=0,fz=0,priv=false,K="santaDemoV2",PK="santaDemoPhotos";
+var OFF=0,PC={},VP={},lastOk=0,fails=0;
+try{ph=JSON.parse(localStorage.getItem(PK)||"[]")}catch(e){}
+function sv(){}
+function now(){return fz?fz:sim?START+(Date.now()-t0)*SP:Date.now()+OFF}
+function hm(t){try{return new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Europe/Oslo"})}catch(e){var d=new Date(t);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}}
+function dur(ms){var m=Math.max(0,Math.round(ms/MIN));if(m>=2880)return Math.floor(m/1440)+" d "+Math.floor(m%1440/60)+" h";return m>=60?Math.floor(m/60)+" h "+m%60+" min":m+" min"}
+function find(k,i){for(var j=ev.length-1;j>=0;j--)if(ev[j].k==k&&ev[j].i==i)return ev[j].at}
+function plan(real){var o=[],pd=START;for(var i=0;i<S.length;i++){var a=real&&find("arr",i),d=real&&find("dep",i);if(!a)a=pd+S[i].drive*MIN;if(!d)d=a+VISIT*MIN;o.push({a:a,d:d});pd=d}return o}
+function cur(){var s={i:-1,state:"wait",at:0};for(var i=0;i<S.length;i++){var a=find("arr",i),d=find("dep",i);if(a&&!d)return{i:i,state:"at",at:a};if(d)s={i:i,state:i==S.length-1?"end":"fly",at:d}}return s}
+function tile(k){var C=[["#7a1c2b","#c9453d"],["#1f4d3a","#3f8f64"],["#5a3a1a","#c98a3d"],["#2a2f6b","#5b6fd1"]][k%4],E=[["🎅","🧒","🎄"],["🎅","👧","🎁"],["🎶","🎅","👨‍👩‍👧"],["🎄","🎁","🎅"]][k%4],sv='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+C[0]+'"/><stop offset="1" stop-color="'+C[1]+'"/></linearGradient></defs><rect width="160" height="160" fill="url(#g)"/><text x="80" y="78" font-size="52" text-anchor="middle">'+E[0]+'</text><text x="38" y="124" font-size="34" text-anchor="middle">'+E[1]+'</text><text x="122" y="124" font-size="34" text-anchor="middle">'+E[2]+'</text><text x="80" y="150" font-size="10" fill="#fff" text-anchor="middle" opacity=".8">Sample photo</text></svg>';return"data:image/svg+xml,"+encodeURIComponent(sv)}
+var CUSTOM={}; /* optional hand-written message for one stop, e.g. CUSTOM[2]="Thank you ..." (stop numbers start at 0) */
+var THANKS=["Thank you, {n}’s family, for the warm welcome! May the star of Bethlehem shine over your home all year long.",
+"Thank you, {n}’s family, for the songs and smiles! May the Infant Jesus fill your home with joy and peace this Christmas.",
+"{n}’s family, your open door made our carols brighter. Merry Christmas and God bless you all!",
+"Thank you, {n}’s family, for sharing your Christmas with us. May love and light fill your home all year.",
+"What a joyful visit, {n}’s family! Thank you for singing with us. Wishing you a blessed Christmas.",
+"Thank you, {n}’s family, for the hospitality and the hugs! Peace and joy to your home.",
+"{n}’s family, thank you for letting Santa and his friends visit. May Christ’s blessing be with you always.",
+"Thank you, {n}’s family! Your Christmas spirit warmed our hearts. Merry Christmas and a blessed New Year!",
+"A big thank you to {n}’s family for the lovely welcome. May your home be filled with the joy of Christmas.",
+"{n}’s family, thank you for making our carols so special. Wishing you peace, health and happiness.",
+"Thank you, {n}’s family, for a lovely time! May the Christ child bless every day of the coming year.",
+"Santa says thank you, {n}’s family, for the cheer and the cuddles! See you next Christmas."];
+function thanks(i){return S[i].th||CUSTOM[i]||THANKS[i%THANKS.length].replace("{n}",first(S[i].n))}
+var PRE=[[2880,["Santa is checking his list… and checking it twice. 📜","The elves are polishing every single sleigh bell. 🔔","Mrs. Claus is baking cookies for the long journey. 🍪","The reindeer are practising their take-offs. 🦌"]],
+[360,["Santa is packing gifts for every family. 🎁","Wrapping paper everywhere! The elves are tying the last ribbons. 🎀","Santa is trying on his red suit… it still fits! (Mostly.) 🎅","The sleigh is getting a fresh coat of polish. ✨"]],
+[90,["Santa is dressing up: red suit, shiny black boots and the biggest smile. 🎅","Santa is combing his beard and straightening his hat. 🪄","The reindeer are being fitted with their harnesses and jingle bells. 🔔","The carol books are packed. Time to warm up our voices! 🎶"]],
+[30,["Santa is loading the sleigh: gifts in, carol books in. 🛷","Reindeer snack time: carrots all round! 🥕","Final checks: map, bells, list and the hot cocoa flask. ☕"]],
+[0,["Santa is on his way to the church. See you soon! ⛪","The reindeer are stamping in the snow, ready to fly! 🦌","Everyone gather round, the sleigh leaves any minute! 🛷"]]];
+function pre(ms){var m=ms/MIN,P=PRE[PRE.length-1][1];for(var k=0;k<PRE.length;k++)if(m>PRE[k][0]){P=PRE[k][1];break}return P[Math.floor(Date.now()/7000)%P.length]}
+function first(n){return n.split(" ")[0]}
+function it(e,c,st){return'<span class="it '+c+'" style="'+st+'">'+e+'</span>'}
+function scene(c,n){var f=(n-c.at)/(VISIT*MIN),nt=S[c.i+1],k=f<.12?0:f<.35?1:nt?(f<.6?2:f<.85?3:4):5,d=function(x){return"animation-delay:"+x+"s"};
+ var Z=[["walk","Ho ho ho!",it("🏠","","right:16px;top:8px;font-size:38px")+it("🔔","ring","right:62px;top:10px;font-size:22px")+it("❄️","bob","right:110px;top:14px;font-size:16px"),"Ho ho ho! Santa is at the door 🚪"],
+ ["sway","♪ Jingle bells ♪",[60,86,70,100].map(function(x,q){return it(q%2?"♫":"♪","note","left:"+x+"px;"+d(q*.75))}).join("")+it("🎄","bob","right:18px;top:8px;font-size:34px"),"Singing carols together 🎶"],
+ ["","Nom nom!",["🍪","🍰","🍗","🍛","☕"].map(function(e,q){return'<span class="fd" style="'+d(q*.9)+'">'+e+'</span>'}).join(""),"Santa is enjoying the treats 😋"],
+ ["sway","Merry Christmas!",[0,1.1,2.2,3.3].map(function(x){return it("🎁","give",d(x))}).join("")+it("🧒","bob","right:46px;top:30px;font-size:28px")+it("👧","bob","right:14px;top:28px;font-size:28px;"+d(.3)),"Handing out gifts 🎁"],
+ ["hop","Let’s go!",it("🛷","bob","right:76px;top:26px;font-size:30px")+it("🦌","bob","right:44px;top:20px;font-size:28px;"+d(.2))+it("🦌","bob","right:14px;top:20px;font-size:28px;"+d(.4))+it("✨","ring","right:118px;top:10px;font-size:16px"),nt?"Getting the sleigh ready for "+esc(nt.n)+" 🛷":"Packing up for the trip home 🛷"],
+ ["","Merry Christmas!",["🍗","🍛","🍰","🥘","☕"].map(function(e,q){return'<span class="fd" style="'+d(q*.9)+'">'+e+'</span>'}).join("")+it("🕯️","bob","right:16px;top:6px;font-size:20px")+it("🎄","","right:40px;top:4px;font-size:22px"),"Grand Christmas dinner! 🍽️"]][k];
+ var el=document.getElementById("feast");el.setAttribute("aria-label",Z[3].replace(/<[^>]*>/g,""));
+ setHTML(el,'<span class="sa '+Z[0]+'">🎅</span><span class="nom">'+Z[1]+'</span>'+Z[2]+'<span class="cap">'+Z[3]+'</span>')}
+function render(){
+ var n=now(),c=cur(),p=plan(true),b=plan(false),nx=c.state=="fly"?c.i+1:c.state=="wait"?0:c.i;
+ var pill=document.getElementById("pill"),st=document.getElementById("status"),late=document.getElementById("late"),gm=document.getElementById("gm");
+ document.getElementById("feast").style.display=c.state=="at"?"":"none";if(c.state=="at")scene(c,n);
+ pill.className="pill"+(c.state=="at"?" go":"");late.textContent="";gm.style.display=gm.parentNode.style.display="none";
+ if(LIVE)document.getElementById("upd").textContent=!lastOk?(fails?"Can’t reach the Santa tracker yet. Trying again…":""):(fails?"Can’t reach the Santa tracker right now. Showing what we knew at "+hm(lastOk+OFF)+".":"Last updated "+hm(lastOk+OFF));
+ if(!S.length){pill.textContent="Getting ready";st.textContent=LIVE?"Loading Santa’s route…":"";setHTML(document.getElementById("list"),"");document.getElementById("rib").style.display="none";document.getElementById("act").style.display="none";return}
+ if(c.state=="wait"){pill.textContent=n<START?"Getting ready":"On the way";if(n<START)st.innerHTML=pre(START-n)+'<div style="font:500 14px var(--sans);color:var(--mut);margin-top:8px">Santa leaves the church at '+hm(START)+" · in "+dur(START-n)+"</div>";else st.innerHTML="Santa left the church and is flying to "+hl(S[0].n)+" in "+hl(S[0].area)+". Landing in about "+chip(dur(p[0].a-n))+".";}
+ else if(c.state=="at"){pill.textContent="Santa is here!";st.innerHTML=c.i==S.length-1?"Last stop! Santa is with "+hl(S[c.i].n)+" in "+hl(S[c.i].area)+" for the "+hl("grand Christmas dinner")+" 🍽️":"Santa is with "+hl(S[c.i].n)+" in "+hl(S[c.i].area)+". Leaves around "+chip(hm(p[c.i].d))+".";}
+ else if(c.state=="fly"){pill.textContent="On the way";st.innerHTML="Santa just left "+esc(S[c.i].area)+" and is flying to "+hl(S[nx].n)+" in "+hl(S[nx].area)+(nx==S.length-1?", the last stop, for the grand Christmas dinner 🍽️":"")+". Landing in about "+chip(dur(p[nx].a-n))+".";}
+ else{pill.textContent="Tour complete";st.textContent="Thank you, everyone, for a wonderful evening and the grand Christmas dinner! Merry Christmas from Team Santa.";}
+ if(c.state!="end"){var d=Math.round((p[nx].a-b[nx].a)/MIN);late.textContent=d>=5?"Running about "+d+" min behind plan. The reindeer stopped for carrots!":d<=-5?"About "+(-d)+" min ahead of plan. Get ready early!":"";
+  if(c.state!="at"){gm.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(S[nx].a);gm.style.display=gm.parentNode.style.display=priv?"":"none"}}
+ rib(c.state=="end"?"TOUR COMPLETE":(c.state=="at"?c.i:nx)==S.length-1?"GRAND DINNER":c.state=="at"?"VISITING NOW":c.state=="wait"?"FIRST STOP":"NEXT STOP",c.state=="end"?"Merry Christmas!":S[c.state=="at"?c.i:nx].n);
+ setHTML(document.getElementById("list"),'<div class="row st"><div class="top"><div class="t">'+hm(START)+'</div><div><b>St. Mary’s Church</b><small>Santa sets off</small></div></div></div>'+S.map(function(s,i){
+  var done=find("dep",i)!=null,here=c.state=="at"&&c.i==i,isNext=!here&&c.state!="end"&&nx==i&&!done,tag=done?"🎁 Gifts delivered":here||isNext?"":"in "+dur(p[i].a-n);
+  var th=done?'<div class="thanks">'+esc(thanks(i))+'</div>':"";
+  var ad=false?'<div class="addr">📍 <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.a)+'">'+s.a+'</a></div>':"";
+  var L=LIVE?(VP[i]||[]).slice():ph.filter(function(x){return x.i==i}).map(function(x){return x.d}),smp=false,lk="";
+  if(LIVE&&PC[i]>L.length)lk='<button class="ghost lock" data-p="'+i+'">'+(L.length?"📷 Show "+(PC[i]-L.length)+" new photo"+(PC[i]-L.length>1?"s":""):"🔒 "+PC[i]+" photo"+(PC[i]>1?"s":""))+'</button>';if(sim&&find("arr",i)){smp=true;for(var q=0;q<(find("dep",i)?4:2);q++)L.push(tile(q+i))}
+  GAL[i]=L;var g=L.map(function(d,k){return'<img data-i="'+i+'" data-k="'+k+'" src="'+d+'" alt="Visit photo">'}).join("")+(smp?'<div class="note" style="width:100%">Sample photos for the demo</div>':"");
+  return'<div class="row'+(done?" done":"")+(here||isNext?" now":"")+'"><div class="top"><div class="t">'+hm(p[i].a)+'</div><div><b>'+esc(s.n)+(here?'<span class="bd">🎅 HERE NOW</span>':isNext?'<span class="bd">NEXT</span>':'')+'</b><small>'+esc(s.area)+(done?" · visited "+hm(p[i].a)+"–"+hm(p[i].d):"")+(i==S.length-1?'<span class="gd">🍽️ Grand Christmas dinner</span>':"")+'</small></div><div class="tag">'+tag+'</div></div>'+th+ad+(g?'<div class="gal">'+g+'</div>':"")+lk+'</div>'}).join(""));
+ var rw=document.getElementById("list").children,ys=[];for(var r=0;r<rw.length;r++)ys.push(rw[r].offsetTop+(r?24:22)+6);
+ var tk=document.getElementById("trail").clientWidth+"|"+document.getElementById("trail").offsetHeight+"|"+ys.join(",");if(TR.n!=S.length||TR.k!=tk)buildTrail(ys);
+ S.forEach(function(s_,i){var dn=find("dep",i)!=null,hr=c.state=="at"&&c.i==i,nt=!dn&&!hr&&c.state!="end"&&c.state!="at"&&nx==i,k=dn?"done":hr?"here":nt?"next":"";
+  var g=document.getElementById("pn"+i);if(g)g.setAttribute("class","pn "+k)});
+ var sg=-1,f=1;if(c.state=="wait"){if(n>=START){sg=0;f=(n-START)/Math.max(1,p[0].a-START)}}else if(c.state=="fly"){sg=c.i+1;f=(n-c.at)/Math.max(1,p[nx].a-c.at)}else sg=c.i,f=1;
+ f=Math.min(1,Math.max(0,f));for(var k=0;k<S.length;k++){var td=document.getElementById("td"+k);if(td)td.setAttribute("stroke-dasharray",(k<sg?TR.L[k]:k==sg?TR.L[k]*f:0)+" 9999")}
+ var pt,dir=1,dy=-4;if(sg<0){pt=TR.Q[0];dy=-22}else{var pe=document.getElementById("td"+sg),l=Math.min(TR.L[sg]-16,Math.max(16,TR.L[sg]*f));pt=pe.getPointAtLength(l);var p2=pe.getPointAtLength(l+2),p1=pe.getPointAtLength(l-2);dir=p2.x-p1.x>=0?1:-1}
+ document.getElementById("sleigh").setAttribute("transform","translate("+pt.x+","+(pt.y+dy)+")");document.getElementById("sldir").setAttribute("transform","scale("+dir+",1)");
+ if(window.gmReady){var G0=[{la:CHL.la,lo:CHL.lo}].concat(S),ga=sg<0?G0[0]:G0[sg],gb=sg<0?G0[0]:G0[sg+1];gmUpdate({lat:ga.la+(gb.la-ga.la)*f,lng:ga.lo+(gb.lo-ga.lo)*f})}
+ var act=document.getElementById("act");
+ if(c.state=="end")act.style.display="none";else{act.style.display="";act.textContent=c.state=="at"?"Departed "+S[c.i].area:"Arrived at "+S[nx].area;act.onclick=function(){var k=c.state=="at"?"dep":"arr",i=c.state=="at"?c.i:nx;if(LIVE){teamTap(k,i);return}ev.push({k:k,i:i,at:now()});sv();render()}}
+  if(!LIVE)document.getElementById("mode").textContent=DM?DM:sim?(fz?(ev.length?"Mid-visit preview: Santa is at "+S[1].n+" right now.":"Preview: "+dur(START-fz)+" before Santa leaves. Tap “Before start” for the next stage."):"Demo playing at "+SP+"× speed. The whole tour takes about "+Math.round((plan(false)[S.length-1].d-START)/SP/60000)+" minutes."):"";
+}
+var DM="";
+function dset(j,arr,t){var b=plan(false);ev=[];for(var i=0;i<j;i++)ev.push({k:"arr",i:i,at:b[i].a},{k:"dep",i:i,at:b[i].d});if(arr)ev.push({k:"arr",i:j,at:b[j].a});fz=t(b);render()}
+function seg(x,g){var k=Math.min(g.length-2,Math.floor(x*(g.length-1))),r=x*(g.length-1)-k;return(g[k]+(g[k+1]-g[k])*r)*VISIT*MIN}
+function midI(){return S.length>2?Math.floor((S.length-1)/2):0}
+var DEMO=[[5000,"Before the start",function(){dset(0,0,function(){return START-45*MIN})}],
+ [10000,"Santa visiting a family",function(x){var j=midI();dset(j,1,function(b){return b[j].a+seg(x,[.01,.12,.35,.6,.85,.98])})}],
+ [4000,"Off to the last stop",function(x){var L=S.length-1;dset(L,0,function(b){return b[L].a-(10-x*8)*MIN})}],
+ [8000,"Grand Christmas dinner",function(x){var L=S.length-1;dset(L,1,function(b){return b[L].a+seg(x,[.01,.12,.35,.9])})}],
+ [0,"Tour complete",function(){var L=S.length-1;dset(L+1,0,function(b){return b[L].d+5*MIN})}]];
+document.getElementById("demo").onclick=function(){if(!S.length)return;var ds=Date.now();sim=true;clearInterval(tm);window.scrollTo(0,0);
+ function step(){var e=Date.now()-ds,k=0;while(k<DEMO.length-1&&e>=DEMO[k][0]){e-=DEMO[k][0];k++}var last=k==DEMO.length-1;DM="Demo "+(k+1)+"/"+DEMO.length+" · "+DEMO[k][1]+(last?". Tap ▶ Demo to replay.":"");DEMO[k][2](last?1:e/DEMO[k][0]);if(last)clearInterval(tm)}
+ step();tm=setInterval(step,250)};
+function mid(sc){DM="";var b=plan(false);ev=[{k:"arr",i:0,at:b[0].a},{k:"dep",i:0,at:b[0].d},{k:"arr",i:1,at:b[1].a}];clearInterval(tm);sim=true;fz=b[1].a+12*MIN;render();if(sc)window.scrollTo(0,document.getElementById("trail").getBoundingClientRect().top+scrollY-80)}
+document.getElementById("demo2").onclick=function(){mid(1)};
+var pi=0,PH=[4*1440,600,180,60,15];document.getElementById("demo3").onclick=function(){DM="";ev=[];clearInterval(tm);sim=true;fz=START-PH[pi%PH.length]*MIN;pi++;render();window.scrollTo(0,0)};
+document.getElementById("reset").onclick=function(){DM="";fz=0;sim=false;clearInterval(tm);ev=[];ph=[];try{localStorage.removeItem(PK)}catch(e){}render()};
+function shrink(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,720/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL("image/jpeg",.6))};im.onerror=function(){cb(null)};im.src=r.result};r.onerror=function(){cb(null)};r.readAsDataURL(f)}
+document.getElementById("pf").onchange=function(e){var c=cur(),i=c.state=="wait"?0:c.i,F=[].slice.call(e.target.files);e.target.value="";if(LIVE){uploadPhotos(F,i);return}F.forEach(function(f){shrink(f,function(d){if(!d)return;ph.push({i:i,d:d});try{localStorage.setItem(PK,JSON.stringify(ph))}catch(x){}render()})})};
+var lbI=0,lbK=0,sx=null;
+function lbShow(){var L=GAL[lbI]||[];if(!L.length)return;lbK=(lbK+L.length)%L.length;document.getElementById("lbi").src=L[lbK];document.getElementById("lbc").textContent=S[lbI].n+" · "+(lbK+1)+" / "+L.length;document.getElementById("lbt").innerHTML=L.map(function(d,k){return'<img data-k="'+k+'" src="'+d+'" alt="Photo '+(k+1)+'" class="'+(k==lbK?"on":"")+'">'}).join("");var a=document.querySelector("#lbt img.on");if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
+function lbOpen(i,k){lbI=i;lbK=k;document.getElementById("lb").className="on";lbShow()}
+function lbClose(){document.getElementById("lb").className=""}
+document.getElementById("list").onclick=function(e){var t=e.target;if(t.hasAttribute("data-p")){showPhotos(+t.getAttribute("data-p"));return}if(t.tagName=="IMG"&&t.hasAttribute("data-i"))lbOpen(+t.getAttribute("data-i"),+t.getAttribute("data-k"))};
+document.getElementById("lbx").onclick=lbClose;
+document.getElementById("lbp").onclick=function(){lbK--;lbShow()};
+document.getElementById("lbn").onclick=function(){lbK++;lbShow()};
+document.getElementById("lbt").onclick=function(e){if(e.target.tagName=="IMG"){lbK=+e.target.getAttribute("data-k");lbShow()}};
+document.getElementById("lb").onclick=function(e){if(e.target===this)lbClose()};
+document.addEventListener("keydown",function(e){if(document.getElementById("lb").className!="on")return;if(e.key=="Escape")lbClose();else if(e.key=="ArrowLeft"){lbK--;lbShow()}else if(e.key=="ArrowRight"){lbK++;lbShow()}});
+var lbs=document.getElementById("lbs");lbs.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});lbs.addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){lbK+=dx<0?1:-1;lbShow()}});
+/* Jingle Bells chorus (public domain), played with bell tones and sleigh-bell jingles */
+var ac,mt,mg,NB,JP={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99},
+ JT="E1E1E2E1E1E2E1G1C1.5D.5E4F1F1F1.5F.5F1E1E1E.5E.5E1D1D1E1D2G2E1E1E2E1E1E2E1G1C1.5D.5E4F1F1F1F1F1E1E1E.5E.5G1G1F1D1C4";
+function jbBell(f,t,d){[[1,.3],[2,.1],[3.01,.04]].forEach(function(h){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h[1],t+.005);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(d,.25)+.3);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.7)})}
+function jbJingle(t){if(!NB){NB=ac.createBuffer(1,ac.sampleRate*.2|0,ac.sampleRate);var x=NB.getChannelData(0);for(var i=0;i<x.length;i++)x[i]=Math.random()*2-1}
+ var s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain();s.buffer=NB;h.type="highpass";h.frequency.value=7000;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);s.connect(h);h.connect(g);g.connect(mg);s.start(t);s.stop(t+.2)}
+function jbStop(){clearTimeout(mt);mt=0;if(mg)mg.disconnect();var mb=document.getElementById("music");mb.textContent="🔔 Jingle Bells";mb.setAttribute("aria-pressed","false")}
+function jbPlay(n){mg=ac.createGain();mg.gain.value=.5;mg.connect(ac.destination);var t0=ac.currentTime+.05,t=t0,q=.3,m,re=/([CDEFG])([\d.]+)/g;
+ while(m=re.exec(JT)){jbBell(JP[m[1]],t,m[2]*q);t+=m[2]*q}for(var s=t0;s<t;s+=q)jbJingle(s);
+ mt=setTimeout(function(){if(n>1)jbPlay(n-1);else jbStop()},(t-ac.currentTime+(n>1?q*2:.8))*1000)}
+function jbStart(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();var mb=document.getElementById("music");mb.textContent="🔕 Stop music";mb.setAttribute("aria-pressed","true");jbPlay(2)}
+document.getElementById("music").onclick=function(){if(mt)return jbStop();jbStart()};
+/* Auto-play once per browser session. Browsers block sound until the first tap/click/key, so if blocked it starts on that first interaction. */
+(function(){var K="santaJB",E=["mousedown","keydown","touchend","pointerup"],done=0;try{if(sessionStorage.getItem(K))return;ac=new(window.AudioContext||window.webkitAudioContext)()}catch(x){return}
+ function off(){E.forEach(function(n){removeEventListener(n,go,true)});try{sessionStorage.setItem(K,1)}catch(x){}}
+ function go(e){if(done)return;if(e&&e.target&&e.target.closest&&e.target.closest("#music")){done=1;off();return}var r=ac.resume();if(r&&r.then)r.then(function(){if(done||ac.state!="running")return;done=1;off();if(!mt&&!document.hidden)jbStart()})}
+ E.forEach(function(n){addEventListener(n,go,true)});go()})();
+document.addEventListener("visibilitychange",function(){if(document.hidden&&mt)jbStop()});
+
+/* Google Maps: paste your Maps JavaScript API key below (restrict it to your website addresses in Google Cloud). Empty = the drawn map is used. */
+var MAPS_KEY="";
+var GQ=["Fjerdingby","Oslo","Svelvik","Røyken","Lierskogen","Lommedalen","Asker","Sandvika","Vestli, Oslo"];
+function setRoute(A){var o="Eikeli Katolske Kirke, Veståsen 18, 1362 Oslo",q=function(t){return encodeURIComponent(t+", Norway")};if(!A.length)return;
+document.getElementById("gml").href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(o)+"&destination="+q(A[A.length-1])+"&waypoints="+A.slice(0,-1).map(q).join("%7C")}
+if(!LIVE)setRoute(GQ);
+var gmReady=false,gmMap,gmSl,gmPins=[];
+function gmUpdate(ll){gmSl.set(ll);S.forEach(function(s,i){var d=find("dep",i)!=null;if(gmPins[i])gmPins[i].html(pin(String(i+1),s.area,d?"#1f6b45":"#8B1E2D"))})}
+function pin(t,a,c){return'<div style="margin:auto;background:'+c+';border:2px solid #f5d678;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font:600 11px Inter,sans-serif">'+t+'</div><div style="color:#fdf6e3;font:600 11px Inter,sans-serif;text-shadow:0 1px 3px #000;margin-top:2px;text-align:center">'+esc(a)+'</div>'}
+window.gm_authFailure=function(){gmReady=false;document.getElementById("gmap").style.display="none"};
+window.gmInit=function(){try{
+ var G=google.maps;function Mk(m,p,h){this.p=p;this.d=document.createElement("div");this.d.style.cssText="position:absolute;transform:translate(-50%,-50%);white-space:nowrap";this.d.innerHTML=h;this.setMap(m)}
+ Mk.prototype=Object.create(G.OverlayView.prototype);Mk.prototype.onAdd=function(){this.getPanes().overlayMouseTarget.appendChild(this.d)};
+ Mk.prototype.draw=function(){var pr=this.getProjection();if(!pr)return;var t=pr.fromLatLngToDivPixel(new G.LatLng(this.p.lat,this.p.lng));this.d.style.left=t.x+"px";this.d.style.top=t.y+"px"};
+ Mk.prototype.onRemove=function(){this.d.remove()};Mk.prototype.set=function(p){this.p=p;this.draw()};Mk.prototype.html=function(h){this.d.innerHTML=h};
+ var chp={lat:59.924,lng:10.563},pts=[chp].concat(S.map(function(s){return{lat:s.la,lng:s.lo}}));
+ gmMap=new G.Map(document.getElementById("gmap"),{center:{lat:59.85,lng:10.6},zoom:9,maxZoom:11,minZoom:7,disableDefaultUI:true,zoomControl:true,fullscreenControl:true,gestureHandling:"cooperative",
+  styles:[{elementType:"geometry",stylers:[{color:"#1d0a10"}]},{elementType:"labels.text.fill",stylers:[{color:"#d9c3a0"}]},{elementType:"labels.text.stroke",stylers:[{color:"#12060a"}]},{featureType:"water",elementType:"geometry",stylers:[{color:"#0f2a4a"}]},{featureType:"road",elementType:"geometry",stylers:[{color:"#4a2128"}]},{featureType:"poi",stylers:[{visibility:"off"}]},{featureType:"transit",stylers:[{visibility:"off"}]},{featureType:"administrative",elementType:"geometry.stroke",stylers:[{color:"#5a2a30"}]}]});
+ var b=new G.LatLngBounds();pts.forEach(function(p){b.extend(p)});gmMap.fitBounds(b,30);
+ new G.Polyline({map:gmMap,path:pts,geodesic:true,strokeOpacity:0,icons:[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,strokeColor:"#d4a017",scale:3},offset:"0",repeat:"14px"}]});
+ new Mk(gmMap,chp,'<div style="font-size:20px;text-align:center">⛪</div><div style="color:#d4a017;font:600 10px Inter,sans-serif;text-align:center">St. Mary’s</div>');
+ S.forEach(function(s,i){gmPins.push(new Mk(gmMap,{lat:s.la,lng:s.lo},pin(String(i+1),s.area,"#8B1E2D")))});
+ gmSl=new Mk(gmMap,chp,'<div style="font-size:30px">🛷</div>');
+ document.getElementById("gmap").style.display="block";gmReady=true;render()}catch(e){gm_authFailure()}};
+var gmAsked=false;
+function loadMaps(){if(gmAsked||!S.length)return;gmAsked=true;if(MAPS_KEY&&/(^|\.)(stmarysmsoc\.no|github\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var gs_=document.createElement("script");gs_.async=true;gs_.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(MAPS_KEY)+"&callback=gmInit&loading=async";document.head.appendChild(gs_)}}
+/* ---- Live mode: reads and writes the Apps Script API (backend in _santa/apps-script) ---- */
+var TEAM=null,Q=[],flushing=false,qFail=false,qGen=0,polling=false,pollT=0,VIEW="",tqMsg="",pinCb=null;
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+/* Plain string body = text/plain, so the browser sends no CORS preflight (Apps Script can't answer one). */
+function xhr(m,url,body,cb){var x=new XMLHttpRequest(),fin=false;function end(r){if(!fin){fin=true;cb(r)}}
+ x.open(m,url);x.timeout=30000;x.onload=function(){var r=null;if(x.status==200){try{r=JSON.parse(x.responseText)}catch(e){}}end(r)};
+ x.onerror=x.ontimeout=x.onabort=function(){end(null)};x.send(body==null?null:JSON.stringify(body))}
+function post(b,cb){xhr("POST",API,b,cb)}
+function day(t){try{return new Date(t).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Oslo"})}catch(e){return""}}
+function applyState(r,fresh){
+ if(!r||r.v!==1||!r.stops||!r.stops.length)return false;
+ START=+r.start||START;VISIT=+r.visitMin||VISIT;setStops(r.stops);PC=r.photoCounts||{};
+ ev=(r.events||[]).map(function(e){return{k:e.kind,i:e.stop,at:e.at}});
+ Q.forEach(function(q){if(q.a=="undo"){for(var j=ev.length-1;j>=0;j--)if(ev[j].k==q.kind&&ev[j].i==q.stop){ev.splice(j,1);break}}else if(find(q.a,q.stop)==null)ev.push({k:q.a,i:q.stop,at:q.at})});
+ if(fresh){OFF=(+r.serverNow||Date.now())-Date.now();lastOk=Date.now();fails=0}
+ document.getElementById("sub").textContent="Christmas Carols "+new Date(START).getUTCFullYear()+" · "+day(START)+" · Santa leaves the church at "+hm(START);
+ setRoute(S.map(function(s){return s.area}));loadMaps();render();return true}
+function loadState(cb){if(polling){if(cb)cb(false);return}polling=true;var g=qGen;
+ xhr("GET",API+(API.indexOf("?")<0?"?":"&")+"a=state&t="+Date.now(),null,function(r){polling=false;
+  if(r&&g!=qGen){loadState(cb);return}
+  var ok=applyState(r,true);if(ok)lsSet("santaState",{r:r,at:Date.now()});else{fails++;render()}
+  if(cb)cb(ok)})}
+function sched(ms){clearTimeout(pollT);pollT=setTimeout(poll,ms)}
+function poll(){flushQueue();if(document.hidden){sched(20000);return}loadState(function(){sched(fails?60000:20000)})}
+function showTeam(){var on=!!TEAM;document.getElementById("tsh").style.display=document.getElementById("ts").style.display=on?"":"none";document.getElementById("undo").style.display=on?"":"none";qStatus()}
+function qStatus(msg){if(msg!=null)tqMsg=msg;var n=Q.length,t=tqMsg||(n?n+" tap"+(n>1?"s":"")+" waiting to send"+(qFail?" (no connection, will keep trying)":"…"):"All taps sent ✓");
+ document.getElementById("tq").innerHTML=esc(t)+(TEAM?' · <a class="so" id="so" role="button" tabindex="0">Sign out</a>':"")}
+function teamOk(){if(TEAM&&TEAM.exp>Date.now())return true;if(TEAM)signOut("Your Team Santa sign-in has expired. Tap the Bible verse 5 times to sign in again.");return false}
+function signIn(){askPin("Team Santa","Enter the 8-character team code.",false,function(v,done){var pin=v.trim().toUpperCase();post({a:"check",pin:pin},function(r){
+ if(!r)return done("No connection. Please try again.");if(!r.ok)return done("That code isn’t right.");
+ TEAM={pin:pin,exp:Date.now()+864e5};lsSet("santaTeam",TEAM);showTeam();done();flushQueue();var h=document.getElementById("tsh");if(h.scrollIntoView)h.scrollIntoView({behavior:"smooth"})})})}
+function signOut(msg){TEAM=null;lsSet("santaTeam",null);showTeam();if(msg)alert(msg)}
+function teamTap(k,i){if(!teamOk())return;var at=now();Q.push({a:k,stop:i,at:at});lsSet("santaQueue",Q);ev.push({k:k,i:i,at:at});render();qStatus();flushQueue()}
+function teamUndo(){if(!teamOk()||!ev.length)return;var e=ev[ev.length-1],s=S[e.i];if(!s||!confirm("Undo “"+(e.k=="arr"?"Arrived at ":"Departed ")+s.area+"”?"))return;
+ var last=Q[Q.length-1];
+ /* A tap that was never sent can just be dropped; once sent, the server may have it, so send a named undo. */
+ if(last&&last.a==e.k&&last.stop==e.i&&!last.sent)Q.pop();else Q.push({a:"undo",stop:e.i,kind:e.k});
+ ev.pop();lsSet("santaQueue",Q);render();qStatus();flushQueue()}
+function flushQueue(){if(flushing||!Q.length||!TEAM)return;flushing=true;var it=Q[0],b={a:it.a,pin:TEAM.pin,stop:it.stop};if(it.a=="undo")b.kind=it.kind;else b.at=it.at;it.sent=true;lsSet("santaQueue",Q);
+ post(b,function(r){flushing=false;
+  if(r&&r.error=="bad pin"){signOut("The team code isn’t right any more (it may have been changed). Please sign in again with the new code. Your taps are saved and will be sent then.");return}
+  if(!r||r.error=="server"){qFail=true;qStatus();return}
+  Q.shift();qGen++;qFail=false;lsSet("santaQueue",Q);qStatus();if(Q.length)flushQueue();else loadState()})}
+function uploadPhotos(F,i){if(!teamOk()||!F.length)return;var n=0,ok=0,bad=0;
+ (function next(){if(!F.length){qStatus(bad?bad+" photo"+(bad>1?"s":"")+" didn’t upload. Please try again.":"✓ "+ok+" photo"+(ok>1?"s":"")+" uploaded");setTimeout(function(){qStatus("")},bad?15000:5000);render();return}
+  var f=F.shift();n++;qStatus("Uploading photo "+n+"…");
+  shrink(f,function(d){if(!d){bad++;next();return}
+   post({a:"photo",pin:TEAM.pin,stop:i,jpeg:d.split(",")[1]},function(r){
+    if(r&&r.error=="bad pin"){qStatus("");signOut("The team code isn’t right any more. Please sign in again with the new code.");return}
+    if(r&&r.ok){ok++;PC[i]=(PC[i]||0)+1;if(VP[i])VP[i].push(d)}else bad++;next()})})})()}
+function fetchPhotos(i,pin,cb){post({a:"photos",viewPin:pin,stop:i},function(r){
+ if(!r)return cb("No connection. Please try again.");
+ if(r.error=="locked")return cb("Too many wrong tries. Please wait 10 minutes and try again.","pin");
+ if(r.error=="bad pin")return cb("That PIN isn’t right.","pin");
+ if(r.error||!r.photos)return cb("Something went wrong. Please try again.");
+ if(r.expired)return cb("The visit photos are no longer available. Thank you for joining us!");
+ VP[i]=r.photos.filter(function(p){return/^[A-Za-z0-9+\/]+={0,2}$/.test(p.data||"")}).map(function(p){return"data:image/jpeg;base64,"+p.data});
+ PC[i]=VP[i].length;cb();render();if(VP[i].length)lbOpen(i,0)})}
+function askView(i,err){askPin("Visit photos","Enter the 6-digit photo PIN shared by the church.",true,function(v,done){var pin=v.trim();fetchPhotos(i,pin,function(e){if(e)return done(e);VIEW=pin;try{sessionStorage.setItem("santaView",pin)}catch(x){}done()})},err)}
+function showPhotos(i){var pin=TEAM?TEAM.pin:VIEW;if(!pin){askView(i);return}
+ fetchPhotos(i,pin,function(e,kind){if(!e)return;if(kind=="pin"&&!TEAM){VIEW="";try{sessionStorage.removeItem("santaView")}catch(x){}askView(i,e)}else alert(e)})}
+function askPin(title,hint,numeric,submit,err){var inp=document.getElementById("pini");
+ document.getElementById("pint").textContent=title;document.getElementById("pinh").textContent=hint;document.getElementById("pinerr").textContent=err||"";
+ inp.value="";inp.inputMode=numeric?"numeric":"text";inp.maxLength=numeric?6:8;inp.style.textTransform=numeric?"none":"uppercase";
+ pinCb=submit;document.getElementById("pinok").disabled=false;document.getElementById("pinbox").className="on";setTimeout(function(){inp.focus()},50)}
+function pinClose(){document.getElementById("pinbox").className="";pinCb=null}
+document.getElementById("pinf").onsubmit=function(e){e.preventDefault();var v=document.getElementById("pini").value.trim(),ok=document.getElementById("pinok"),cb=pinCb;if(!v||!cb||ok.disabled)return;
+ ok.disabled=true;document.getElementById("pinerr").textContent="Checking…";cb(v,function(err){ok.disabled=false;if(pinCb!==cb)return;if(err){document.getElementById("pinerr").textContent=err;document.getElementById("pini").select()}else pinClose()})};
+document.getElementById("pinx").onclick=pinClose;
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&document.getElementById("pinbox").className=="on")pinClose()});
+function liveInit(){
+ document.title=document.title.replace("DEMO · ","");document.getElementById("eye").textContent="Team Santa";
+ ["demo","demo2","demo3","mode","reset","tsn"].forEach(function(id){document.getElementById(id).style.display="none"});
+ document.getElementById("tsh").textContent="Team Santa";
+ TEAM=lsGet("santaTeam");if(TEAM&&!(TEAM.pin&&TEAM.exp>Date.now())){TEAM=null;lsSet("santaTeam",null)}
+ Q=lsGet("santaQueue")||[];try{VIEW=sessionStorage.getItem("santaView")||""}catch(e){}
+ var c=lsGet("santaState");if(c&&applyState(c.r,false))lastOk=c.at;
+ showTeam();render();
+ var qt=0,qn=0;document.querySelector(".quote").addEventListener("click",function(){var t=Date.now();qn=t-qt<1500?qn+1:1;qt=t;if(qn>=5){qn=0;if(!TEAM)signIn()}});
+ document.getElementById("tq").onclick=function(e){if(e.target.id=="so"&&confirm("Sign out of Team Santa on this phone?"))signOut("")};
+ document.getElementById("undo").onclick=teamUndo;
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
+ addEventListener("online",poll);
+ poll()}
+setInterval(render,1000);if(LIVE)liveInit();else{loadMaps();document.getElementById("demo").onclick()}
+var cv=document.getElementById("c"),x=cv.getContext("2d"),W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
+for(var k=0;k<110;k++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,v:Math.random()*.0006+.0002,g:Math.random()<.25,f:Math.random()<.3,s:Math.random()*4+3,a:Math.random()*6,w:(Math.random()-.5)*.02,d:Math.random()*6});
+function flake(p){x.save();x.translate(p.x*W,p.y*H);x.rotate(p.a+=p.w);x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.2;x.beginPath();
+ for(var j=0;j<3;j++){x.rotate(1.047);x.moveTo(-p.s,0);x.lineTo(p.s,0);[1,-1].forEach(function(e){x.moveTo(e*p.s*.55,0);x.lineTo(e*p.s*.85,p.s*.28);x.moveTo(e*p.s*.55,0);x.lineTo(e*p.s*.85,-p.s*.28)})}x.stroke();x.restore()}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.y+=p.v;if(p.y>1)p.y=0;p.x+=Math.sin(p.y*20+p.d)*.0003;if(p.x<0)p.x+=1;if(p.x>1)p.x-=1;if(p.f)return flake(p);x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.3);x.fillStyle=p.g?"rgba(245,214,120,.8)":"rgba(255,255,255,.6)";x.fill()});requestAnimationFrame(f)})();
+</script></body></html>
