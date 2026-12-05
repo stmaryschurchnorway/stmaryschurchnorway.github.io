@@ -63,6 +63,8 @@ Edit the Sheet directly. The page picks up changes within about 30 seconds.
   town, **never a street address**.
 - `lat` / `lon` are approximate area coordinates for the map, e.g. `59.92` / `10.84`.
 - `thanks` (optional) replaces the automatic thank-you message.
+- `drive` (optional) planned driving minutes from the previous stop (the church for
+  the first). Empty = estimated from the coordinates.
 
 **Events** and **Photos** are written by the page. To fix a mistake, set
 `undone` to `TRUE` on that row rather than deleting it.

@@ -18,7 +18,7 @@ test("state exposes schedule but no secrets or file ids", function () {
   assert.equal(s.start, f.config.start);
   assert.equal(s.visitMin, 25);
   assert.equal(s.stops.length, 3);
-  assert.deepEqual(Object.keys(s.stops[1]).sort(), ["area", "lat", "lon", "name", "thanks"]);
+  assert.deepEqual(Object.keys(s.stops[1]).sort(), ["area", "drive", "lat", "lon", "name", "thanks"]);
   assert.deepEqual(s.events, [{ at: f.clock.now, stop: 0, kind: "arr" }]);
   assert.deepEqual(s.photoCounts, { 0: 1 });
   assert.equal(s.serverNow, f.clock.now);

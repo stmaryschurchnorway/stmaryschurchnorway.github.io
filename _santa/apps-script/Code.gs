@@ -7,21 +7,21 @@
 
 var HEADERS_ = {
   Config: ["key", "value"],
-  Stops: ["order", "name", "area", "lat", "lon", "thanks"],
+  Stops: ["order", "name", "area", "lat", "lon", "thanks", "drive"],
   Events: ["at", "stop", "kind", "recordedAt", "undone"],
   Photos: ["id", "stop", "at", "undone"]
 };
 
 var DEMO_STOPS_ = [
-  ["Thomas & Sini Family", "Fjerdingby", 60.00, 11.20],
-  ["Bibin & Tainu Family", "Oslo", 59.92, 10.84],
-  ["Aebgin & Sindhu Family", "Svelvik", 59.61, 10.41],
-  ["Binny & Jibsa Family", "Røyken", 59.75, 10.40],
-  ["Vineeth & Tinu Family", "Lierskogen", 59.80, 10.31],
-  ["Stalin Family", "Lommedalen", 59.91, 10.46],
-  ["Melwin Lawrence & Jainy Family", "Asker", 59.84, 10.43],
-  ["Torbjørn & Seeba Family", "Sandvika", 59.89, 10.52],
-  ["Riju & Jinny Family", "Oslo Vestli", 59.95, 10.92]
+  ["Thomas & Sini Family", "Fjerdingby", 60.00, 11.20, 45],
+  ["Bibin & Tainu Family", "Oslo", 59.92, 10.84, 25],
+  ["Binny & Jibsa Family", "Røyken", 59.75, 10.40, 45],
+  ["Aebgin & Sindhu Family", "Svelvik", 59.61, 10.41, 40],
+  ["Vineeth & Tinu Family", "Lierskogen", 59.80, 10.31, 40],
+  ["Melwin Lawrence & Jainy Family", "Asker", 59.84, 10.43, 15],
+  ["Torbjørn & Seeba Family", "Sandvika", 59.89, 10.52, 15],
+  ["Stalin Family", "Lommedalen", 59.91, 10.46, 20],
+  ["Riju & Jinny Family", "Oslo Vestli", 59.95, 10.92, 25]
 ];
 
 function doGet(e) {
@@ -102,7 +102,7 @@ function deps_() {
       stopsMemo = rows_("Stops")
         .filter(function (r) { return String(r[1]).trim() !== ""; })
         .sort(function (a, b) { return Number(a[0]) - Number(b[0]); })
-        .map(function (r) { return { name: r[1], area: r[2], lat: Number(r[3]), lon: Number(r[4]), thanks: r[5] }; });
+        .map(function (r) { return { name: r[1], area: r[2], lat: Number(r[3]), lon: Number(r[4]), thanks: r[5], drive: Number(r[6]) || 0 }; });
       return stopsMemo;
     },
     // Every Sheet row is returned so that the index matches the row; rows that are blank or
@@ -201,15 +201,15 @@ function setup() {
 
   var cfg = configMap_();
   if (!cfg.start) setConfig_("start", osloDate_("2026-12-12 12:30"));
-  if (!cfg.visitMin) setConfig_("visitMin", 25);
+  if (!cfg.visitMin) setConfig_("visitMin", 30);
   if (!cfg.photosUntil) setConfig_("photosUntil", osloDate_("2027-01-06 23:59"));
   if (!cfg.photosFolderId) setConfig_("photosFolderId", DriveApp.createFolder("Santa photos (private)").getId());
   if (!cfg.teamPin || !cfg.viewPin) newPins();
 
   var stops = sheet_("Stops");
   if (stops.getLastRow() < 2) {
-    stops.getRange(2, 1, DEMO_STOPS_.length, 6).setValues(DEMO_STOPS_.map(function (s, i) {
-      return [i + 1, s[0], s[1], s[2], s[3], ""];
+    stops.getRange(2, 1, DEMO_STOPS_.length, 7).setValues(DEMO_STOPS_.map(function (s, i) {
+      return [i + 1, s[0], s[1], s[2], s[3], "", s[4]];
     }));
   }
   CacheService.getScriptCache().remove("state");

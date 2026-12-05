@@ -205,21 +205,21 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 /* Live tracker: paste the Apps Script web app URL (ends in /exec) between the quotes. Empty = demo mode. See _santa/SETUP.md */
 var API="";
 var LIVE=!!API;
-var MIN=60000,START=Date.UTC(2026,11,12,11,30),VISIT=25,S=[];
+var MIN=60000,START=Date.UTC(2026,11,12,11,30),VISIT=30,S=[];
 var DEMO_STOPS=[
-["Thomas & Sini Family","","Fjerdingby",60.00,11.20],
-["Bibin & Tainu Family","","Oslo",59.92,10.84],
-["Aebgin & Sindhu Family","","Svelvik",59.61,10.41],
-["Binny & Jibsa Family","","Røyken",59.75,10.40],
-["Vineeth & Tinu Family","","Lierskogen",59.80,10.31],
-["Stalin Family","","Lommedalen",59.91,10.46],
-["Melwin Lawrence & Jainy Family","","Asker",59.84,10.43],
-["Torbjørn & Seeba Family","","Sandvika",59.89,10.52],
-["Riju & Jinny Family","","Oslo Vestli",59.95,10.92]
-].map(function(r){return{name:r[0],addr:r[1],area:r[2],lat:r[3],lon:r[4],thanks:""}});
+["Thomas & Sini Family","","Fjerdingby",60.00,11.20,45],
+["Bibin & Tainu Family","","Oslo",59.92,10.84,25],
+["Binny & Jibsa Family","","Røyken",59.75,10.40,45],
+["Aebgin & Sindhu Family","","Svelvik",59.61,10.41,40],
+["Vineeth & Tinu Family","","Lierskogen",59.80,10.31,40],
+["Melwin Lawrence & Jainy Family","","Asker",59.84,10.43,15],
+["Torbjørn & Seeba Family","","Sandvika",59.89,10.52,15],
+["Stalin Family","","Lommedalen",59.91,10.46,20],
+["Riju & Jinny Family","","Oslo Vestli",59.95,10.92,25]
+].map(function(r){return{name:r[0],addr:r[1],area:r[2],lat:r[3],lon:r[4],drive:r[5],thanks:""}});
 function km(a,b){var dx=(b.lo-a.lo)*55.5,dy=(b.la-a.la)*111;return Math.sqrt(dx*dx+dy*dy)}
 function fam(v){v=String(v||"").trim().replace(/\s+family$/i,"");return v?v+" Family":""}
-function setStops(list){S=(list||[]).map(function(r){return{n:fam(r.name),a:r.addr||"",area:String(r.area||""),th:String(r.thanks||""),la:+r.lat,lo:+r.lon}});S.forEach(function(s,i){s.drive=i?Math.max(10,Math.round(km(S[i-1],s)*1.4/50*60)):60});TR.n=-1}
+function setStops(list){S=(list||[]).map(function(r){return{n:fam(r.name),a:r.addr||"",area:String(r.area||""),th:String(r.thanks||""),la:+r.lat,lo:+r.lon,dr:+r.drive}});S.forEach(function(s,i){s.drive=s.dr>0?s.dr:i?Math.max(10,Math.round(km(S[i-1],s)*1.4/50*60)):60});TR.n=-1}
 /* Sleigh trail: an S-shaped track (not to scale) with stops alternating left/right and names beside them */
 var CHL={la:59.924,lo:10.563},TR={n:-1,w:0};
 function buildTrail(ys){var box=document.getElementById("trail"),Wd=box.clientWidth||340,n=S.length,cx=Wd<480?34:40,A=Wd<480?16:18,Q=[],k,sv_="",Ht=box.offsetHeight;
@@ -293,7 +293,7 @@ function render(){
  if(c.state!="end"){var d=Math.round((p[nx].a-b[nx].a)/MIN);late.textContent=d>=5?"Running about "+d+" min behind plan. The reindeer stopped for carrots!":d<=-5?"About "+(-d)+" min ahead of plan. Get ready early!":"";
   if(c.state!="at"){gm.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(S[nx].a);gm.style.display=gm.parentNode.style.display=priv?"":"none"}}
  rib(c.state=="end"?"TOUR COMPLETE":(c.state=="at"?c.i:nx)==S.length-1?"GRAND DINNER":c.state=="at"?"VISITING NOW":c.state=="wait"?"FIRST STOP":"NEXT STOP",c.state=="end"?"Merry Christmas!":S[c.state=="at"?c.i:nx].n);
- setHTML(document.getElementById("list"),'<div class="row st"><div class="top"><div class="t">'+hm(START)+'</div><div><b>St. Mary’s Church</b><small>Santa sets off</small></div></div></div>'+S.map(function(s,i){
+ setHTML(document.getElementById("list"),'<div class="row st"><div class="top"><div class="t">'+hm(START)+'</div><div><b>St. Mary’s Church</b><small>Hosle · Santa sets off</small></div></div></div>'+S.map(function(s,i){
   var done=find("dep",i)!=null,here=c.state=="at"&&c.i==i,isNext=!here&&c.state!="end"&&nx==i&&!done,tag=done?"🎁 Gifts delivered":here||isNext?"":"in "+dur(p[i].a-n);
   var th=done?'<div class="thanks">'+esc(thanks(i))+'</div>':"";
   var ad=false?'<div class="addr">📍 <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.a)+'">'+s.a+'</a></div>':"";
@@ -477,7 +477,7 @@ function liveInit(){
 setInterval(render,1000);if(LIVE)liveInit();else{loadMaps();document.getElementById("demo").onclick()}
 var cv=document.getElementById("c"),x=cv.getContext("2d"),W,H,P=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
-for(var k=0;k<110;k++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,v:Math.random()*.0006+.0002,g:Math.random()<.25,f:Math.random()<.3,s:Math.random()*4+3,a:Math.random()*6,w:(Math.random()-.5)*.02,d:Math.random()*6});
+for(var k=0;k<45;k++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,v:Math.random()*.0006+.0002,g:Math.random()<.25,f:Math.random()<.3,s:Math.random()*4+3,a:Math.random()*6,w:(Math.random()-.5)*.02,d:Math.random()*6});
 function flake(p){x.save();x.translate(p.x*W,p.y*H);x.rotate(p.a+=p.w);x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.2;x.beginPath();
  for(var j=0;j<3;j++){x.rotate(1.047);x.moveTo(-p.s,0);x.lineTo(p.s,0);[1,-1].forEach(function(e){x.moveTo(e*p.s*.55,0);x.lineTo(e*p.s*.85,p.s*.28);x.moveTo(e*p.s*.55,0);x.lineTo(e*p.s*.85,-p.s*.28)})}x.stroke();x.restore()}
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.y+=p.v;if(p.y>1)p.y=0;p.x+=Math.sin(p.y*20+p.d)*.0003;if(p.x<0)p.x+=1;if(p.x>1)p.x-=1;if(p.f)return flake(p);x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.3);x.fillStyle=p.g?"rgba(245,214,120,.8)":"rgba(255,255,255,.6)";x.fill()});requestAnimationFrame(f)})();

@@ -115,9 +115,9 @@ function state_(deps) {
     s = {
       v: 1,
       start: cfg.start,
-      visitMin: Number(cfg.visitMin) || 25,
+      visitMin: Number(cfg.visitMin) || 30,
       stops: deps.store.getStops().map(function (x) {
-        return { name: String(x.name || ""), area: String(x.area || ""), lat: Number(x.lat), lon: Number(x.lon), thanks: String(x.thanks || "") };
+        return { name: String(x.name || ""), area: String(x.area || ""), lat: Number(x.lat), lon: Number(x.lon), thanks: String(x.thanks || ""), drive: Number(x.drive) || 0 };
       }),
       events: deps.store.getEvents().filter(function (e) { return !e.undone; }).map(function (e) {
         return { at: e.at, stop: e.stop, kind: e.kind };

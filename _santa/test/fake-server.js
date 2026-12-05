@@ -17,16 +17,16 @@ function arg(name, dflt) {
 var PORT = Number(arg("port", 8787));
 var startInMin = Number(arg("start-in", -5));
 var STOPS = [
-  ["Thomas & Sini Family", "Fjerdingby", 60.00, 11.20],
-  ["Bibin & Tainu Family", "Oslo", 59.92, 10.84],
-  ["Aebgin & Sindhu Family", "Svelvik", 59.61, 10.41],
-  ["Binny & Jibsa Family", "Røyken", 59.75, 10.40],
-  ["Vineeth & Tinu Family", "Lierskogen", 59.80, 10.31],
-  ["Stalin Family", "Lommedalen", 59.91, 10.46],
-  ["Melwin Lawrence & Jainy Family", "Asker", 59.84, 10.43],
-  ["Torbjørn & Seeba Family", "Sandvika", 59.89, 10.52],
-  ["Riju & Jinny Family", "Oslo Vestli", 59.95, 10.92]
-].map(function (s) { return { name: s[0], area: s[1], lat: s[2], lon: s[3], thanks: "" }; });
+  ["Thomas & Sini Family", "Fjerdingby", 60.00, 11.20, 45],
+  ["Bibin & Tainu Family", "Oslo", 59.92, 10.84, 25],
+  ["Binny & Jibsa Family", "Røyken", 59.75, 10.40, 45],
+  ["Aebgin & Sindhu Family", "Svelvik", 59.61, 10.41, 40],
+  ["Vineeth & Tinu Family", "Lierskogen", 59.80, 10.31, 40],
+  ["Melwin Lawrence & Jainy Family", "Asker", 59.84, 10.43, 15],
+  ["Torbjørn & Seeba Family", "Sandvika", 59.89, 10.52, 15],
+  ["Stalin Family", "Lommedalen", 59.91, 10.46, 20],
+  ["Riju & Jinny Family", "Oslo Vestli", 59.95, 10.92, 25]
+].map(function (s) { return { name: s[0], area: s[1], lat: s[2], lon: s[3], thanks: "", drive: s[4] }; });
 
 function createServer(opts) {
   opts = opts || {};
