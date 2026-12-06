@@ -208,6 +208,8 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 /* Live tracker: paste the Apps Script web app URL (ends in /exec) between the quotes. Empty = demo mode. See _santa/SETUP.md */
 // Unlisted YouTube highlights (video or playlist link). Leave "" to hide the button.
 var VIDEO="";
+// Google Maps route: one address per stop, in the same order as the Stops tab. If the count differs, the areas are used instead.
+var MAP_ADDR=["Opsalvegen 21, 2008 Fjerdingby","Selma Ellefsens vei 11D, 0581 Oslo","Svelvik","Godheimvein 98, 3440 Røyken","Gamle Drammensvei 419B, 1383 Asker","Solvangveien 17, 3420 Lierskogen","Sverrestien 48, 1337 Sandvika","Slalåmveien 8E, 1350 Lommedalen","Vestliveien 11, 0750 Oslo"];
 var API="https://script.google.com/macros/s/AKfycbx384tmBWHEnkBzyuU2OmDKPh-LntKxkA1SlbFp_cW57z_0tUlTWG6gFpkChJdr_Fg/exec";
 var LIVE=!!API&&!/[?&]demo\b/.test(location.search);
 var MIN=60000,START=Date.UTC(2026,11,12,11,15),VISIT=30,S=[];
@@ -381,7 +383,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden&&mt)j
 
 /* Google Maps: paste your Maps JavaScript API key below (restrict it to your website addresses in Google Cloud). Empty = the drawn map is used. */
 var MAPS_KEY="";
-function setRoute(A){var o="Eikeli Katolske Kirke, Veståsen 18, 1362 Oslo",q=function(t){return encodeURIComponent(t+", Norway")};if(!A.length)return;
+function setRoute(A){if(MAP_ADDR.length==A.length)A=MAP_ADDR;var o="Eikeli Katolske Kirke, Veståsen 18, 1362 Hosle",q=function(t){return encodeURIComponent(t+", Norway")};if(!A.length)return;
 mapTip();document.getElementById("gml").href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(o)+"&destination="+q(A[A.length-1])+"&waypoints="+A.slice(0,-1).map(q).join("%7C")}
 if(!LIVE)setRoute(DEMO_STOPS.map(function(d){return d.area.replace(/^Oslo (.+)$/,"$1, Oslo")}));
 var gmReady=false,gmMap,gmSl,gmPins=[];

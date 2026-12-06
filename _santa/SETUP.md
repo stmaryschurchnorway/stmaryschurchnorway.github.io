@@ -163,3 +163,8 @@ to the last stop → grand dinner → tour complete.
 "▶️ Watch the highlights" button. Put the unlisted YouTube video or playlist
 link in `var VIDEO="";` at the top of the script in `santa/index.html`. Leave it
 empty to hide the button.
+
+**Map route.** The "📍 Map" button opens Google Maps through every stop. It uses
+`MAP_ADDR` near the top of the script in `santa/index.html`: one address per
+stop, in the same order as the Stops tab. Note that the link is public. If the
+number of addresses doesn't match the number of stops, the `area` names are used.
