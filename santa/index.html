@@ -56,7 +56,7 @@ svg{width:100%;height:auto;display:block}
 button,label.btn{font:600 14px var(--sans);background:var(--gold);color:#2a0f14;border:0;border-radius:99px;padding:10px 16px;cursor:pointer;display:inline-block;text-decoration:none}
 button.ghost{background:transparent;color:var(--ink);border:1px solid #8a5a3a}
 #ban{margin:0 0 6px}#rsv{width:100%;height:clamp(150px,40vw,200px)}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#endp .btns{margin-top:14px}#endp .pray{font:italic 15px/1.5 var(--serif);color:var(--glow);margin:14px 0 0;text-wrap:balance}
 .bauble{width:92px;height:92px;border-radius:50%;background:#fdf6e3;border:4px solid var(--gold);color:#2a0f14;display:flex;align-items:center;justify-content:center;text-align:center;font:600 11px var(--sans);float:right;margin:0 0 8px 12px}
 .quote{font:italic 500 17px var(--serif);color:var(--mut);text-align:center;margin:36px 0 4px}
 #lb{position:fixed;inset:0;background:#0a100ef5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top)) 10px max(16px,env(safe-area-inset-bottom));z-index:9}#lb.on{display:flex}#lbs{display:flex;justify-content:center;width:100%;touch-action:pan-y}#lbi{max-width:min(100%,900px);max-height:58vh;border-radius:16px;object-fit:contain}#lbc{color:#fdf6e3;font:500 16px var(--sans);text-align:center;padding:0 8px}#lbt{display:flex;gap:8px;overflow-x:auto;max-width:min(100%,900px);padding:6px;scrollbar-width:none}#lbt:empty{display:none}#lbt img{width:60px;height:60px;object-fit:cover;border-radius:14px;opacity:.55;border:3px solid transparent;flex:none;cursor:pointer}#lbt img.on{opacity:1;border-color:var(--gold)}#lbb{display:flex;gap:10px}#lbb button{font:600 15px var(--sans);padding:10px 20px;border-radius:99px;background:transparent;color:#fdf6e3;border:2px solid #2e5a48;min-width:0}#lbb button:disabled{opacity:.35}#lbb #lbx{background:#c8443c;border-color:var(--gold)}
@@ -111,7 +111,7 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 <header id="hd"><a class="brand" href="/en/"><img src="https://www.stmarysmsoc.no/assets/img/logo.png" alt="" width="34" height="32"><span>St. Mary’s Church Norway</span></a><a class="home" href="/en/">← Home</a><button id="music" aria-pressed="false" aria-label="Play Jingle Bells" title="Play Jingle Bells">🔔</button></header>
 <div id="tb"><p class="yr" id="yr">Christmas Carols 2026</p><h1 id="h1">Santa is coming <em>to your home</em></h1>
 <div class="meta"><span class="chip" id="chip">Sat 12 Dec · leaves church 12:30</span><details id="dm"><summary id="dms">Demo ▾</summary><div class="menu"><button id="demo">▶ Play guided demo</button><button id="demo2" class="ghost">Mid-visit preview</button><button id="demo3" class="ghost">Before start</button><div class="note" id="mode"></div></div></details></div></div>
-<div class="card"><span class="pill" id="pill"></span><div class="status" id="status"></div><div id="prog"><div class="bar"><i id="pgb"></i></div><div class="pt"><b id="pgl"></b> · <span id="pgr"></span></div></div><div id="feast" style="display:none" role="img" aria-label=""></div><div class="note" id="late"></div><div class="note" id="upd"></div>
+<div class="card"><span class="pill" id="pill"></span><div class="status" id="status"></div><div id="prog"><div class="bar"><i id="pgb"></i></div><div class="pt"><b id="pgl"></b> · <span id="pgr"></span></div></div><div id="feast" style="display:none" role="img" aria-label=""></div><div id="endp" hidden><div class="btns" id="endb"><button id="seeall">📸 See all <span id="nall"></span> photos</button><button class="ghost" id="tohomes">Photos from every home ↓</button></div><p class="pray">Dear Lord, thank you for Christmas and for all our friends. Please bless every home Santa visited with love, health and peace. Amen.</p></div><div class="note" id="late"></div><div class="note" id="upd"></div>
 <div class="btns" style="display:none"><a class="btn ghost" id="gm" target="_blank" rel="noopener" style="display:none;background:transparent;color:#fdf6e3;border:1px solid #8a5a3a">📍 Follow Santa in Google Maps</a></div></div>
 <div id="ban"><svg id="rsv" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Santa flying his sleigh with reindeer over a snowy Norwegian village under the northern lights" style="border-radius:16px;border:1px solid #5a2a30;display:block">
 <style>.bob{animation:bob .8s ease-in-out infinite alternate}.sl{animation:bob 1.1s ease-in-out infinite alternate}.leg{transform-box:fill-box;transform-origin:50% 0;animation:run .5s ease-in-out infinite alternate}.tw{animation:tw 2.4s ease-in-out infinite alternate}
@@ -170,7 +170,7 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
  document.getElementById("vil").innerHTML=v})();</script>
 
 <div id="gmap" style="display:none;height:320px;border-radius:16px;border:1px solid #5a2a30;overflow:hidden"></div>
-<h2 data-i="🛷" class="rh">Santa’s sleigh route<a id="gml" class="mapi" target="_blank" rel="noopener" title="Open the route in Google Maps" aria-label="Open the route in Google Maps">🗺️</a></h2>
+<h2 data-i="🛷" class="rh" id="route">Santa’s sleigh route<a id="gml" class="mapi" target="_blank" rel="noopener" title="Open the route in Google Maps" aria-label="Open the route in Google Maps">🗺️</a></h2>
 <div id="trail"><svg id="tsv" aria-hidden="true"></svg><div id="list"></div></div>
 <p class="note">Times are planned and update live as Santa arrives and leaves.</p>
 <p class="give">🎁 Carol collections support a BSc Nursing student’s education. Cash can be handed over to <b>Fr Eldhose Achan</b>, or you can <b>Vipps</b> the treasurer instead. Santa brings a gift for every family he visits.<span class="vp"><a class="vbtn" href="https://qr.vipps.no/28/2/01/031/4792503224?v=1" target="_blank" rel="noopener">Donate with Vipps</a></span></p>
@@ -311,6 +311,7 @@ function render(){
   if(LIVE&&PC[i]>L.length)lk='<button class="ghost lock" data-p="'+i+'">'+(L.length?"📷 Show "+(PC[i]-L.length)+" new photo"+(PC[i]-L.length>1?"s":""):"🔒 "+PC[i]+" photo"+(PC[i]>1?"s":""))+'</button>';if(sim&&find("arr",i)){smp=true;for(var q=0;q<(find("dep",i)?4:2);q++)L.push(tile(q+i))}
   GAL[i]=L;var g=L.slice(0,3).map(function(d,k){return'<img data-i="'+i+'" data-k="'+k+'" src="'+d+'" alt="Visit photo">'}).join("")+(smp?'<div class="note" style="width:100%">Sample photos for the demo</div>':"");
   return'<div class="row'+(done?" done":"")+(here||isNext?" now":"")+'"><div class="top"><div class="t">'+hm(p[i].a)+'</div><div><b>'+esc(s.n)+(here?'<span class="bd">🎅 HERE NOW</span>':isNext?'<span class="bd">NEXT</span>':'')+'</b><small>'+esc(s.area)+(done?" · visited "+hm(p[i].a)+"–"+hm(p[i].d):"")+(i==S.length-1?'<span class="gd">🍽️ Grand Christmas dinner</span>':"")+'</small></div><div class="tag">'+tag+'</div></div>'+th+ad+(g?'<div class="gal">'+g+'</div>':"")+(L.length?'<button class="ghost seeall" data-i="'+i+'" data-k="0">📷 See all '+L.length+' photo'+(L.length>1?"s":"")+'</button>':"")+lk+'</div>'}).join(""));
+ var tot=0;S.forEach(function(s,i){tot+=Math.max((GAL[i]||[]).length,LIVE?PC[i]||0:0)});document.getElementById("endp").hidden=c.state!="end";document.getElementById("endb").style.display=tot?"":"none";document.getElementById("nall").textContent=tot;
  var rw=document.getElementById("list").children,ys=[];for(var r=0;r<rw.length;r++)ys.push(rw[r].offsetTop+(r?24:22)+6);
  var tk=document.getElementById("trail").clientWidth+"|"+document.getElementById("trail").offsetHeight+"|"+ys.join(",");if(TR.n!=S.length||TR.k!=tk)buildTrail(ys);
  S.forEach(function(s_,i){var dn=find("dep",i)!=null,hr=c.state=="at"&&c.i==i,nt=!dn&&!hr&&c.state!="end"&&c.state!="at"&&nx==i,k=dn?"done":hr?"here":nt?"next":"";
@@ -342,9 +343,12 @@ var pi=0,PH=[4*1440,600,180,60,15];document.getElementById("demo3").onclick=func
 document.getElementById("reset").onclick=function(){DM="";fz=0;sim=false;clearInterval(tm);ev=[];ph=[];try{localStorage.removeItem(PK)}catch(e){}render()};
 function shrink(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,720/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL("image/jpeg",.6))};im.onerror=function(){cb(null)};im.src=r.result};r.onerror=function(){cb(null)};r.readAsDataURL(f)}
 document.getElementById("pf").onchange=function(e){var c=cur(),i=c.state=="wait"?0:c.i,F=[].slice.call(e.target.files);e.target.value="";if(LIVE){uploadPhotos(F,i);return}F.forEach(function(f){shrink(f,function(d){if(!d)return;ph.push({i:i,d:d});try{localStorage.setItem(PK,JSON.stringify(ph))}catch(x){}render()})})};
-var lbI=0,lbK=0,sx=null;
-function lbShow(){var L=GAL[lbI]||[];if(!L.length)return;lbK=(lbK+L.length)%L.length;document.getElementById("lbi").src=L[lbK];document.getElementById("lbc").textContent="Santa’s visit with "+(/family$/i.test(S[lbI].n)?"the ":"")+S[lbI].n+" ("+(lbK+1)+"\u00a0of\u00a0"+L.length+")";document.getElementById("lbp").disabled=document.getElementById("lbn").disabled=L.length<2;document.getElementById("lbt").innerHTML=L.length<2?"":L.map(function(d,k){return'<img data-k="'+k+'" src="'+d+'" alt="Photo '+(k+1)+'" class="'+(k==lbK?"on":"")+'">'}).join("");var a=document.querySelector("#lbt img.on");if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
-function lbOpen(i,k){lbI=i;lbK=k;document.getElementById("lb").className="on";lbShow()}
+var LB=[],lbK=0,sx=null;
+function lbShow(){var L=LB;if(!L.length)return;lbK=(lbK+L.length)%L.length;var o=L[lbK],nm=S[o.i].n;document.getElementById("lbi").src=o.d;document.getElementById("lbc").textContent="Santa’s visit with "+(/family$/i.test(nm)?"the ":"")+nm+" ("+(lbK+1)+"\u00a0of\u00a0"+L.length+")";document.getElementById("lbp").disabled=document.getElementById("lbn").disabled=L.length<2;document.getElementById("lbt").innerHTML=L.length<2?"":L.map(function(o,k){return'<img data-k="'+k+'" src="'+o.d+'" alt="Photo '+(k+1)+'" class="'+(k==lbK?"on":"")+'">'}).join("");var a=document.querySelector("#lbt img.on");if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
+function allPhotos(){var a=[];S.forEach(function(s,i){(GAL[i]||[]).forEach(function(d){a.push({d:d,i:i})})});return a}
+function lbOpen(i,k){LB=i<0?allPhotos():(GAL[i]||[]).map(function(d){return{d:d,i:i}});lbK=k;if(!LB.length)return;document.getElementById("lb").className="on";lbShow()}
+document.getElementById("seeall").onclick=function(){if(LIVE)showPhotos(-1);else lbOpen(-1,0)};
+document.getElementById("tohomes").onclick=function(){document.getElementById("route").scrollIntoView({behavior:"smooth"})};
 function lbClose(){document.getElementById("lb").className=""}
 document.getElementById("list").onclick=function(e){var t=e.target;if(t.hasAttribute("data-p")){showPhotos(+t.getAttribute("data-p"));return}if(t.hasAttribute("data-i"))lbOpen(+t.getAttribute("data-i"),+t.getAttribute("data-k"))};
 document.getElementById("lbx").onclick=lbClose;
@@ -450,17 +454,20 @@ function uploadPhotos(F,i){if(!teamOk()||!F.length)return;var n=0,ok=0,bad=0;
    post({a:"photo",pin:TEAM.pin,stop:i,jpeg:d.split(",")[1]},function(r){
     if(r&&r.error=="bad pin"){qStatus("");signOut("The team code isn’t right any more. Please sign in again with the new code.");return}
     if(r&&r.ok){ok++;PC[i]=(PC[i]||0)+1;if(VP[i])VP[i].push(d)}else bad++;next()})})})()}
-function fetchPhotos(i,pin,cb){post({a:"photos",viewPin:pin,stop:i},function(r){
+function fetchPhotos(i,pin,cb,quiet){post({a:"photos",viewPin:pin,stop:i},function(r){
  if(!r)return cb("No connection. Please try again.");
  if(r.error=="locked")return cb("Too many wrong tries. Please wait 10 minutes and try again.","pin");
  if(r.error=="bad pin")return cb("That PIN isn’t right.","pin");
  if(r.error||!r.photos)return cb("Something went wrong. Please try again.");
  if(r.expired)return cb("The visit photos are no longer available. Thank you for joining us!");
  VP[i]=r.photos.filter(function(p){return/^[A-Za-z0-9+\/]+={0,2}$/.test(p.data||"")}).map(function(p){return"data:image/jpeg;base64,"+p.data});
- PC[i]=VP[i].length;cb();render();if(VP[i].length)lbOpen(i,0)})}
-function askView(i,err){askPin("Visit photos","Enter the 6-digit photo PIN shared by the church.",true,function(v,done){var pin=v.trim();fetchPhotos(i,pin,function(e){if(e)return done(e);VIEW=pin;try{sessionStorage.setItem("santaView",pin)}catch(x){}done()})},err)}
-function showPhotos(i){var pin=TEAM?TEAM.pin:VIEW;if(!pin){askView(i);return}
- fetchPhotos(i,pin,function(e,kind){if(!e)return;if(kind=="pin"&&!TEAM){VIEW="";try{sessionStorage.removeItem("santaView")}catch(x){}askView(i,e)}else alert(e)})}
+ PC[i]=VP[i].length;render();cb();if(!quiet&&VP[i].length)lbOpen(i,0)})}
+function fetchAll(pin,cb){var L=S.map(function(s,i){return i}).filter(function(i){return PC[i]>0}),n=L.length,bad=null,bk;if(!n)return cb();
+ L.forEach(function(i){fetchPhotos(i,pin,function(e,k){if(e&&!bad){bad=e;bk=k}if(--n)return;if(bad)return cb(bad,bk);cb();lbOpen(-1,0)},true)})}
+function getPhotos(i,pin,cb){if(i<0)fetchAll(pin,cb);else fetchPhotos(i,pin,cb)}
+function askView(i,err){askPin("Visit photos","Enter the 6-digit photo PIN shared by the church.",true,function(v,done){var pin=v.trim();getPhotos(i,pin,function(e){if(e)return done(e);VIEW=pin;try{sessionStorage.setItem("santaView",pin)}catch(x){}done()})},err)}
+function showPhotos(i){if(i<0&&S.every(function(s,j){return(VP[j]||[]).length>=(PC[j]||0)})){lbOpen(-1,0);return}var pin=TEAM?TEAM.pin:VIEW;if(!pin){askView(i);return}
+ getPhotos(i,pin,function(e,kind){if(!e)return;if(kind=="pin"&&!TEAM){VIEW="";try{sessionStorage.removeItem("santaView")}catch(x){}askView(i,e)}else alert(e)})}
 function askPin(title,hint,numeric,submit,err){var inp=document.getElementById("pini");
  document.getElementById("pint").textContent=title;document.getElementById("pinh").textContent=hint;document.getElementById("pinerr").textContent=err||"";
  inp.value="";inp.inputMode=numeric?"numeric":"text";inp.maxLength=numeric?6:8;inp.style.textTransform=numeric?"none":"uppercase";
