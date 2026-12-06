@@ -74,6 +74,7 @@ main{padding-top:40px}
 .card::before{content:"";position:absolute;top:-1px;left:18px;right:18px;height:5px;border-radius:0 0 4px 4px;background:repeating-linear-gradient(-45deg,#d32f2f 0 7px,#fdf6e3 7px 14px);opacity:.9;pointer-events:none}
 .card::after{content:"";position:absolute;top:-18px;right:-10px;width:56px;height:46px;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cg fill='%232f7d4a' stroke='%231d5233' stroke-width='1'%3E%3Cpath d='M30 28C25 18 16 13 3 13c3 3 3 6 0 8c5 1 7 4 5 8c5-2 9-1 11 3c3-4 7-6 11-4Z'/%3E%3Cpath transform='matrix(-1 0 0 1 60 0) rotate(-14 30 28)' d='M30 28C25 18 16 13 3 13c3 3 3 6 0 8c5 1 7 4 5 8c5-2 9-1 11 3c3-4 7-6 11-4Z'/%3E%3C/g%3E%3Cg fill='%23d32f2f'%3E%3Ccircle cx='27' cy='27' r='5'/%3E%3Ccircle cx='35' cy='25' r='5'/%3E%3Ccircle cx='31' cy='33' r='5'/%3E%3C/g%3E%3Cg fill='%23ff8a80'%3E%3Ccircle cx='25.5' cy='25.5' r='1.5'/%3E%3Ccircle cx='33.5' cy='23.5' r='1.5'/%3E%3Ccircle cx='29.5' cy='31.5' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
 h2[data-i]::before{content:attr(data-i);margin-right:8px}
+.rh{display:flex;align-items:center}.mapi{margin-left:auto;flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1px solid #8a5a3a;font-size:17px;text-decoration:none;transition:background .2s}.mapi:hover{background:#ffffff14}
 button.ghost{border-color:#2f7d4a}
 .row.now{background:#173326}
 .foot{margin-top:18px;border-radius:16px}
@@ -169,10 +170,9 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
  document.getElementById("vil").innerHTML=v})();</script>
 
 <div id="gmap" style="display:none;height:320px;border-radius:16px;border:1px solid #5a2a30;overflow:hidden"></div>
-<h2 data-i="🛷">Santa’s sleigh route</h2>
+<h2 data-i="🛷" class="rh">Santa’s sleigh route<a id="gml" class="mapi" target="_blank" rel="noopener" title="Open the route in Google Maps" aria-label="Open the route in Google Maps">🗺️</a></h2>
 <div id="trail"><svg id="tsv" aria-hidden="true"></svg><div id="list"></div></div>
 <p class="note">Times are planned and update live as Santa arrives and leaves.</p>
-<a class="btn" id="gml" target="_blank" rel="noopener" style="background:transparent;color:#fdf6e3;border:1px solid #8a5a3a;margin:2px 0 6px">🗺️ Open the route in Google Maps</a>
 <p class="give">🎁 Carol collections support a BSc Nursing student’s education. Give to <b>Fr Eldhose Achan</b> or <b>Vipps</b> the treasurer. Santa brings a gift for every family he visits.</p>
 <h2 data-i="🔔">Carols we’ll sing</h2>
 <div class="card"><div>Listen and practise before Santa knocks.</div>
@@ -375,10 +375,9 @@ document.addEventListener("visibilitychange",function(){if(document.hidden&&mt)j
 
 /* Google Maps: paste your Maps JavaScript API key below (restrict it to your website addresses in Google Cloud). Empty = the drawn map is used. */
 var MAPS_KEY="";
-var GQ=["Fjerdingby","Oslo","Svelvik","Røyken","Lierskogen","Lommedalen","Asker","Sandvika","Vestli, Oslo"];
 function setRoute(A){var o="Eikeli Katolske Kirke, Veståsen 18, 1362 Oslo",q=function(t){return encodeURIComponent(t+", Norway")};if(!A.length)return;
 document.getElementById("gml").href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(o)+"&destination="+q(A[A.length-1])+"&waypoints="+A.slice(0,-1).map(q).join("%7C")}
-if(!LIVE)setRoute(GQ);
+if(!LIVE)setRoute(DEMO_STOPS.map(function(d){return d.area.replace(/^Oslo (.+)$/,"$1, Oslo")}));
 var gmReady=false,gmMap,gmSl,gmPins=[];
 function gmUpdate(ll){gmSl.set(ll);S.forEach(function(s,i){var d=find("dep",i)!=null;if(gmPins[i])gmPins[i].html(pin(String(i+1),s.area,d?"#1f6b45":"#8B1E2D"))})}
 function pin(t,a,c){return'<div style="margin:auto;background:'+c+';border:2px solid #f5d678;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font:600 11px Inter,sans-serif">'+t+'</div><div style="color:#fdf6e3;font:600 11px Inter,sans-serif;text-shadow:0 1px 3px #000;margin-top:2px;text-align:center">'+esc(a)+'</div>'}
