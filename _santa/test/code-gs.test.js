@@ -22,7 +22,7 @@ test("setup creates tabs, PINs, folder and demo stops, and is idempotent", funct
   assert.match(c.teamPin, /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/);
   assert.match(c.viewPin, /^[1-9]\d{5}$/);
   assert.match(c.photosFolderId, /^folder/);
-  assert.equal(c.start.getTime(), Date.UTC(2026, 11, 12, 11, 30));
+  assert.equal(c.start.getTime(), Date.UTC(2026, 11, 12, 11, 15));
   assert.equal(g.sheets.Stops.data.length, 10);
   g.ctx.setup();
   assert.deepEqual(cfg(g), c);
@@ -35,8 +35,8 @@ test("doGet state reads the sheet and hides secrets", function () {
   g.ctx.setup();
   var s = get(g, { a: "state" });
   assert.equal(s.stops.length, 9);
-  assert.equal(s.stops[0].name, "Thomas & Sini Family");
-  assert.equal(s.start, Date.UTC(2026, 11, 12, 11, 30));
+  assert.equal(s.stops[0].name, "Thomas Family");
+  assert.equal(s.start, Date.UTC(2026, 11, 12, 11, 15));
   assert.ok(!JSON.stringify(s).includes(cfg(g).teamPin));
   assert.deepEqual(get(g, { a: "nope" }), { error: "bad action" });
 });
