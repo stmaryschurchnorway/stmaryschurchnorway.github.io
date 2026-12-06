@@ -276,7 +276,7 @@ var PRE=[[2880,["Santa is checking his list… and checking it twice. 📜","The
 [0,["Santa is on his way to the church. See you soon! ⛪","The reindeer are stamping in the snow, ready to fly! 🦌","Everyone gather round, the sleigh leaves any minute! 🛷"]]];
 function pre(ms){var m=ms/MIN,P=PRE[PRE.length-1][1];for(var k=0;k<PRE.length;k++)if(m>PRE[k][0]){P=PRE[k][1];break}return P[Math.floor(Date.now()/7000)%P.length]}
 function prog(c,nx,p){var N=S.length,f=0,l,r;
- if(c.state=="wait"){l="Stop 1 of "+N+" next";r="ETA "+hm(p[0].a)}
+ if(c.state=="wait"){if(now()<START){l="Reindeer still stretching";r="Leaves church "+hm(START)}else{l="Stop 1 of "+N+" next";r="ETA "+hm(p[0].a)}}
  else if(c.state=="at"){f=(c.i+.5)/N;l="Stop "+(c.i+1)+" of "+N;r=c.i<N-1?"Next: "+S[c.i+1].n+" at "+hm(p[c.i+1].a):"🍽️ Grand Christmas dinner"}
  else if(c.state=="fly"){f=(c.i+1)/N;l="Stop "+(nx+1)+" of "+N+" next";r="ETA "+hm(p[nx].a)}
  else{f=1;l="All "+N+" stops visited";r="Merry Christmas! 🎄"}
@@ -307,8 +307,8 @@ function render(){
  if(c.state!="end"){var d=Math.round((p[nx].a-b[nx].a)/MIN);late.textContent=d>=5?"Running about "+d+" min behind plan. The reindeer stopped for carrots!":d<=-5?"About "+(-d)+" min ahead of plan. Get ready early!":"";
   if(c.state!="at"){gm.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(S[nx].a);gm.style.display=gm.parentNode.style.display=priv?"":"none"}}
  rib(c.state=="end"?"TOUR COMPLETE":(c.state=="at"?c.i:nx)==S.length-1?"GRAND DINNER":c.state=="at"?"VISITING NOW":c.state=="wait"?"FIRST STOP":"NEXT STOP",c.state=="end"?"Merry Christmas!":S[c.state=="at"?c.i:nx].n);
- setHTML(document.getElementById("list"),'<div class="row st"><div class="top"><div class="t">'+hm(START)+'</div><div><b>St. Mary’s Church</b><small>Hosle · Santa sets off</small></div></div></div>'+S.map(function(s,i){
-  var done=find("dep",i)!=null,here=c.state=="at"&&c.i==i,isNext=!here&&c.state!="end"&&nx==i&&!done,tag=done?"🎁 Gifts delivered":here||isNext?"":"in "+dur(p[i].a-n);
+ var ys0=c.state=="wait"&&n<START;setHTML(document.getElementById("list"),'<div class="row st'+(ys0?" now":"")+'"><div class="top"><div class="t">'+hm(START)+'</div><div><b>St. Mary’s Church'+(ys0?'<span class="bd">🦌 REINDEER WARMING UP</span>':'')+'</b><small>Hosle · Santa sets off</small></div><div class="tag">'+(ys0?"in "+dur(START-n):"")+'</div></div></div>'+S.map(function(s,i){
+  var done=find("dep",i)!=null,here=c.state=="at"&&c.i==i,isNext=!ys0&&!here&&c.state!="end"&&nx==i&&!done,tag=done?"🎁 Gifts delivered":here||isNext?"":"in "+dur(p[i].a-n);
   var th=done?'<div class="thanks">'+esc(thanks(i))+'</div>':"";
   var ad=false?'<div class="addr">📍 <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.a)+'">'+s.a+'</a></div>':"";
   var L=LIVE?(VP[i]||[]).slice():ph.filter(function(x){return x.i==i}).map(function(x){return x.d}),smp=false,lk="";
@@ -318,7 +318,7 @@ function render(){
  var tot=0;S.forEach(function(s,i){tot+=Math.max((GAL[i]||[]).length,LIVE?PC[i]||0:0)});document.getElementById("endp").hidden=c.state!="end";document.getElementById("seeall").style.display=tot?"":"none";var vd=document.getElementById("vid");vd.style.display=VIDEO?"":"none";if(VIDEO)vd.href=VIDEO;document.getElementById("endb").style.display=tot||VIDEO?"":"none";document.getElementById("nall").textContent=tot;
  var rw=document.getElementById("list").children,ys=[];for(var r=0;r<rw.length;r++)ys.push(rw[r].offsetTop+(r?24:22)+6);
  var tk=document.getElementById("trail").clientWidth+"|"+document.getElementById("trail").offsetHeight+"|"+ys.join(",");if(TR.n!=S.length||TR.k!=tk)buildTrail(ys);
- S.forEach(function(s_,i){var dn=find("dep",i)!=null,hr=c.state=="at"&&c.i==i,nt=!dn&&!hr&&c.state!="end"&&c.state!="at"&&nx==i,k=dn?"done":hr?"here":nt?"next":"";
+ S.forEach(function(s_,i){var dn=find("dep",i)!=null,hr=c.state=="at"&&c.i==i,nt=!ys0&&!dn&&!hr&&c.state!="end"&&c.state!="at"&&nx==i,k=dn?"done":hr?"here":nt?"next":"";
   var g=document.getElementById("pn"+i);if(g)g.setAttribute("class","pn "+k)});
  var sg=-1,f=1;if(c.state=="wait"){if(n>=START){sg=0;f=(n-START)/Math.max(1,p[0].a-START)}}else if(c.state=="fly"){sg=c.i+1;f=(n-c.at)/Math.max(1,p[nx].a-c.at)}else sg=c.i,f=1;
  f=Math.min(1,Math.max(0,f));for(var k=0;k<S.length;k++){var td=document.getElementById("td"+k);if(td)td.setAttribute("stroke-dasharray",(k<sg?TR.L[k]:k==sg?TR.L[k]*f:0)+" 9999")}
