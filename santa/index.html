@@ -212,15 +212,15 @@ var API="https://script.google.com/macros/s/AKfycbx384tmBWHEnkBzyuU2OmDKPh-LntKx
 var LIVE=!!API&&!/[?&]demo\b/.test(location.search);
 var MIN=60000,START=Date.UTC(2026,11,12,11,15),VISIT=30,S=[];
 var DEMO_STOPS=[
-["Thomas Family","","Fjerdingby",59.93,11.03,45],
+["Thomas & Sini Family","","Fjerdingby",59.93,11.03,45],
 ["Bibin & Tainu Family","","Oslo",59.93,10.80,30],
 ["Aebgin & Sindhu Family","","Svelvik",59.61,10.41,60],
-["Binny Family","","Røyken",59.75,10.40,30],
-["Melwin Family","","Asker",59.83,10.43,30],
-["Vineeth Family","","Lierskogen",59.80,10.31,15],
+["Binny & Jibsa Family","","Røyken",59.75,10.40,30],
+["Melwin & Jainy Family","","Asker",59.83,10.43,30],
+["Vineeth & Tinu Family","","Lierskogen",59.80,10.31,15],
 ["Torbjørn & Seeba Family","","Sandvika",59.89,10.52,30],
-["Stalin Family","","Lommedalen",59.95,10.46,30],
-["Riju Family","","Oslo",59.94,10.68,15]
+["Stalin & Seema Family","","Lommedalen",59.95,10.46,30],
+["Riju & Jinny Family","","Oslo",59.94,10.68,15]
 ].map(function(r){return{name:r[0],addr:r[1],area:r[2],lat:r[3],lon:r[4],drive:r[5],thanks:""}});
 function km(a,b){var dx=(b.lo-a.lo)*55.5,dy=(b.la-a.la)*111;return Math.sqrt(dx*dx+dy*dy)}
 function fam(v){v=String(v||"").trim().replace(/\s+family$/i,"");return v?v+" Family":""}

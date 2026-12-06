@@ -17,15 +17,15 @@ function arg(name, dflt) {
 var PORT = Number(arg("port", 8787));
 var startInMin = Number(arg("start-in", -5));
 var STOPS = [
-  ["Thomas Family", "Fjerdingby", 59.93, 11.03, 45],
+  ["Thomas & Sini Family", "Fjerdingby", 59.93, 11.03, 45],
   ["Bibin & Tainu Family", "Oslo", 59.93, 10.80, 30],
   ["Aebgin & Sindhu Family", "Svelvik", 59.61, 10.41, 60],
-  ["Binny Family", "Røyken", 59.75, 10.40, 30],
-  ["Melwin Family", "Asker", 59.83, 10.43, 30],
-  ["Vineeth Family", "Lierskogen", 59.80, 10.31, 15],
+  ["Binny & Jibsa Family", "Røyken", 59.75, 10.40, 30],
+  ["Melwin & Jainy Family", "Asker", 59.83, 10.43, 30],
+  ["Vineeth & Tinu Family", "Lierskogen", 59.80, 10.31, 15],
   ["Torbjørn & Seeba Family", "Sandvika", 59.89, 10.52, 30],
-  ["Stalin Family", "Lommedalen", 59.95, 10.46, 30],
-  ["Riju Family", "Oslo", 59.94, 10.68, 15]
+  ["Stalin & Seema Family", "Lommedalen", 59.95, 10.46, 30],
+  ["Riju & Jinny Family", "Oslo", 59.94, 10.68, 15]
 ].map(function (s) { return { name: s[0], area: s[1], lat: s[2], lon: s[3], thanks: "", drive: s[4] }; });
 
 function createServer(opts) {
