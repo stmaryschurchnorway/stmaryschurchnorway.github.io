@@ -206,7 +206,7 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo gallery"><button id="lbx" aria-label="Close">✕</button><div id="lbc"></div><div id="lbs"><button id="lbp" aria-label="Previous photo">‹</button><img id="lbi" alt=""><button id="lbn" aria-label="Next photo">›</button></div><div id="lbt"></div></div>
 <script>
 /* Live tracker: paste the Apps Script web app URL (ends in /exec) between the quotes. Empty = demo mode. See _santa/SETUP.md */
-var API="";
+var API="https://script.google.com/macros/s/AKfycbx384tmBWHEnkBzyuU2OmDKPh-LntKxkA1SlbFp_cW57z_0tUlTWG6gFpkChJdr_Fg/exec";
 var LIVE=!!API&&!/[?&]demo\b/.test(location.search);
 var MIN=60000,START=Date.UTC(2026,11,12,11,30),VISIT=30,S=[];
 var DEMO_STOPS=[
