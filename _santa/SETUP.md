@@ -152,7 +152,9 @@ mkdir /tmp/pp && (cd /tmp/pp && npm i puppeteer-core@23)
 NODE_PATH=/tmp/pp/node_modules node _santa/test/browser-check.js
 ```
 
-With `var API="";` the page runs the demo (Demo, Mid-visit preview,
-Before start buttons) and stores nothing on a server. "▶ Demo" (also auto-run on load) plays a ~27s
+With `var API="";` the page runs the demo (the small "Demo ▾" menu next to
+the date holds Play guided demo, Mid-visit preview and Before start) and stores
+nothing on a server. Once `API` is set the menu is hidden; open `/santa/?demo`
+to see the demo on the live site. "▶ Demo" (also auto-run on load) plays a ~27s
 guided tour: before the start → a mid-route visit (all visit scenes) → flying
 to the last stop → grand dinner → tour complete.

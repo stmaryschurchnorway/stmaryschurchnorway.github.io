@@ -11,11 +11,19 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:radial-gradient(120% 60% at 50% 0,#5a1220,#12060a 70%) var(--page);color:var(--ink);font:16px/1.55 var(--sans)}
 main{max-width:660px;margin:auto;padding:20px 16px 60px}
 .eye{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600}
-h1{font:600 clamp(32px,9vw,48px)/1.1 var(--serif);margin:6px 0 4px;text-shadow:0 0 24px #f5d67855}h1 em{color:var(--glow)}
-h2{font:600 22px var(--serif);margin:28px 0 10px;color:var(--glow)}
+h1{font:600 clamp(27px,7.4vw,38px)/1.15 var(--serif);margin:4px 0 10px;text-shadow:0 0 10px #f5d67822;text-wrap:balance}h1 em{color:var(--glow)}
+h2{font:600 21px var(--serif);margin:28px 0 12px;color:var(--glow)}
 .sub{color:var(--mut);margin:0 0 16px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin:4px 0 14px;width:max-content;max-width:100%}.brand img{width:60px;height:auto;filter:drop-shadow(0 0 10px #f5d67866);flex:none}.brand span{font:600 16px/1.25 var(--serif);color:var(--glow)}.brand small{display:block;font:500 12px var(--sans);color:var(--mut);margin-top:2px}.brand:hover small{color:var(--glow)}
-.card{background:var(--card);border:1px solid #5a2a30;border-radius:16px;padding:16px;margin:12px 0}
+#hd{display:flex;align-items:center;gap:10px;margin:0 0 22px}#hd .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--glow);font:600 15px/1.2 var(--serif);min-width:0}#hd .brand img{width:34px;height:auto;flex:none}#hd .home{margin-left:auto;color:var(--mut);font-size:13px;text-decoration:none;white-space:nowrap}#hd .home:hover{color:var(--glow)}
+#music{flex:none;width:36px;height:36px;padding:0;border-radius:50%;font-size:17px;line-height:1;background:transparent;border:1px solid #8a5a3a;color:var(--ink)}#music[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+#tb{margin:0 0 20px}.yr{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chip{font:600 13px var(--sans);background:#ffffff0d;border:1px solid #8a5a3a;border-radius:99px;padding:4px 12px;white-space:nowrap}
+#dm{position:relative}#dm summary{list-style:none;cursor:pointer;font:600 12px var(--sans);color:var(--gold);border:1px dashed #8a5a3a;border-radius:99px;padding:4px 10px}#dm summary::-webkit-details-marker{display:none}
+#dm .menu{position:absolute;z-index:5;top:calc(100% + 6px);right:0;width:220px;background:var(--card);border:1px solid #8a5a3a;border-radius:12px;padding:10px;display:grid;gap:6px;box-shadow:0 8px 24px #000a}#dm .menu button{font-size:13px;padding:7px 12px;text-align:left}
+#prog{margin:14px 0 2px}#prog .bar{height:6px;border-radius:99px;background:#ffffff1a;overflow:hidden}#prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--glow));border-radius:99px;transition:width .6s}
+#prog .pt{font-size:13px;line-height:1.45;color:var(--mut);margin-top:7px}#prog .pt b{color:var(--ink);font-weight:600;white-space:nowrap}
+.give{font-size:13px;color:var(--mut);text-align:center;max-width:460px;margin:28px auto 0;line-height:1.55}.give b{color:var(--ink);font-weight:600}
+.card{background:var(--card);border:1px solid #5a2a30;border-radius:16px;padding:16px;margin:12px 0 24px}
 .status{font:600 20px/1.35 var(--serif)}
 #feast{position:relative;height:92px;margin:12px 0 2px;border-radius:12px;background:linear-gradient(#2e1f0a00,#2e1f0a);border-bottom:2px solid #5a2a30;overflow:hidden}
 #feast .sa{position:absolute;left:14px;bottom:14px;font-size:46px;line-height:1;transform-origin:50% 100%;animation:chomp .45s ease-in-out infinite alternate}
@@ -47,8 +55,7 @@ svg{width:100%;height:auto;display:block}
 .gal img{width:86px;height:86px;object-fit:cover;border-radius:10px;border:1px solid var(--gold);cursor:pointer}
 button,label.btn{font:600 14px var(--sans);background:var(--gold);color:#2a0f14;border:0;border-radius:99px;padding:10px 16px;cursor:pointer;display:inline-block;text-decoration:none}
 button.ghost{background:transparent;color:var(--ink);border:1px solid #8a5a3a}
-#ban{position:relative;margin:16px 0 8px}#music{position:absolute;right:10px;bottom:10px;padding:7px 14px;font-size:14px;color:#2a0f14;background:#fdf6e3e6;border:1px solid var(--gold);border-radius:99px;box-shadow:0 2px 10px #0006;backdrop-filter:blur(4px)}#music[aria-pressed=true]{background:var(--gold)}
-@media (max-width:480px){#music{right:6px;bottom:6px;padding:4px 10px;font-size:12px}}
+#ban{margin:0 0 6px}#rsv{width:100%;height:clamp(150px,40vw,200px)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .bauble{width:92px;height:92px;border-radius:50%;background:#fdf6e3;border:4px solid var(--gold);color:#2a0f14;display:flex;align-items:center;justify-content:center;text-align:center;font:600 11px var(--sans);float:right;margin:0 0 8px 12px}
 .quote{font:italic 500 17px var(--serif);color:var(--mut);text-align:center;margin:36px 0 4px}
@@ -59,8 +66,8 @@ a.so{color:var(--glow);font-size:13px;cursor:pointer}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 /* Christmas decorations */
 body{background:radial-gradient(520px 340px at 0 0,#14512f,transparent 75%),radial-gradient(520px 340px at 100% 0,#14512f,transparent 75%),radial-gradient(120% 60% at 50% 0,#5a1220,transparent 70%),radial-gradient(110% 45% at 50% 100%,#0f3a26,transparent 70%) var(--page);background-repeat:no-repeat;min-height:100vh}
-main{padding-top:50px}
-#lights{position:absolute;top:0;left:0;right:0;height:46px;overflow:hidden;pointer-events:none;display:flex;justify-content:center;z-index:1}
+main{padding-top:40px}
+#lights{position:absolute;top:0;left:0;right:0;height:32px;overflow:hidden;pointer-events:none;display:flex;justify-content:center;z-index:1}
 .bulb{animation:bl 1.6s ease-in-out infinite alternate}.star{transform-box:fill-box;transform-origin:center;animation:bl 2.2s ease-in-out infinite alternate}
 @keyframes bl{from{opacity:.35}to{opacity:1}}
 .card{position:relative}
@@ -94,19 +101,18 @@ button.ghost{border-color:#2f7d4a}
 <canvas id="c"></canvas>
 <div id="lights" aria-hidden="true"></div>
 <script>(function(){var d=document.getElementById("lights"),C=["#ff4b4b","#ffd34d","#3ddc84","#4fb3ff"],t;
-function b(){var n=Math.ceil(innerWidth/56)+1,w=n*56,i,pd="M0 3",s='<svg width="'+w+'" height="46" viewBox="0 0 '+w+' 46">';for(i=0;i<n;i++)pd+="Q"+(i*56+28)+" 22 "+(i*56+56)+" 3";
- [["#0c2c1b",9,""],["#1a4f2f",7,"2 2"],["#2a7044",4.5,"1 3"],["#62c07f",1.5,"1 5"]].forEach(function(g){s+='<path d="'+pd+'" fill="none" stroke="'+g[0]+'" stroke-width="'+g[1]+'" stroke-linecap="round"'+(g[2]?' stroke-dasharray="'+g[2]+'"':"")+'/>'});
- for(i=0;i<n;i++){var x=i*56+28,c=C[i%4];s+='<g class="bulb" style="animation-delay:-'+(i%5)*.37+'s"><rect x="'+(x-3)+'" y="14" width="6" height="5" rx="1" fill="#2c4a33"/><ellipse cx="'+x+'" cy="25" rx="5" ry="7" fill="'+c+'" style="filter:drop-shadow(0 0 6px '+c+')"/></g>'}
- for(i=0;i<=n;i++)s+='<circle cx="'+(i*56-3)+'" cy="6" r="2.8" fill="#d11f2f"/><circle cx="'+(i*56+3)+'" cy="7" r="2.8" fill="#e8343f"/><circle cx="'+(i*56)+'" cy="3" r="2.8" fill="#b5162a"/><circle cx="'+(i*56-4)+'" cy="5" r="1" fill="#fff" opacity=".7"/>';d.innerHTML=s+"</svg>"}
+function b(){var n=Math.ceil(innerWidth/56)+1,w=n*56,i,pd="M0 3",s='<svg width="'+w+'" height="32" viewBox="0 0 '+w+' 32">';for(i=0;i<n;i++)pd+="Q"+(i*56+28)+" 15 "+(i*56+56)+" 3";
+ [["#0c2c1b",5.5,""],["#1a4f2f",4,"2 2"],["#2a7044",2.6,"1 3"],["#62c07f",1,"1 5"]].forEach(function(g){s+='<path d="'+pd+'" fill="none" stroke="'+g[0]+'" stroke-width="'+g[1]+'" stroke-linecap="round"'+(g[2]?' stroke-dasharray="'+g[2]+'"':"")+'/>'});
+ for(i=0;i<n;i++){var x=i*56+28,c=C[i%4];s+='<g class="bulb" style="animation-delay:-'+(i%5)*.37+'s"><rect x="'+(x-2)+'" y="10" width="4" height="4" rx="1" fill="#2c4a33"/><ellipse cx="'+x+'" cy="18" rx="3.5" ry="5" fill="'+c+'" style="filter:drop-shadow(0 0 4px '+c+')"/></g>'}
+ for(i=0;i<=n;i++)s+='<circle cx="'+(i*56-3)+'" cy="6" r="2" fill="#d11f2f"/><circle cx="'+(i*56+3)+'" cy="7" r="2" fill="#e8343f"/><circle cx="'+(i*56)+'" cy="3" r="2" fill="#b5162a"/><circle cx="'+(i*56-4)+'" cy="5" r="1" fill="#fff" opacity=".7"/>';d.innerHTML=s+"</svg>"}
 b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})()</script>
 <main>
-<a class="brand" href="/en/"><img src="https://www.stmarysmsoc.no/assets/img/logo.png" alt="St. Mary’s MSOC Oslo logo" width="60" height="56"><span>St. Mary’s Church Norway<small>← Back to home</small></span></a>
-<div class="eye" id="eye">Demo preview · Team Santa</div>
-<h1>Santa is coming <em>to town</em></h1>
-<p class="sub" id="sub">Christmas Carols 2026 · Saturday 12 December · Santa leaves the church at 12:30</p>
-<button id="demo" style="font-size:13px;padding:6px 14px">▶ Demo</button> <button id="demo2" class="ghost" style="font-size:13px;padding:6px 14px">Mid-visit preview</button> <button id="demo3" class="ghost" style="font-size:13px;padding:6px 14px">Before start</button>
-<div class="note" id="mode" style="margin:6px 0 4px"></div>
-<div id="ban"><svg id="rsv" viewBox="0 0 640 280" role="img" aria-label="Santa flying his sleigh with reindeer over a snowy Norwegian village under the northern lights" style="border-radius:16px;border:1px solid #5a2a30;display:block">
+<header id="hd"><a class="brand" href="/en/"><img src="https://www.stmarysmsoc.no/assets/img/logo.png" alt="" width="34" height="32"><span>St. Mary’s Church Norway</span></a><a class="home" href="/en/">← Home</a><button id="music" aria-pressed="false" aria-label="Play Jingle Bells" title="Play Jingle Bells">🔔</button></header>
+<div id="tb"><p class="yr" id="yr">Christmas Carols 2026</p><h1>Santa is coming <em>to town</em></h1>
+<div class="meta"><span class="chip" id="chip">Sat 12 Dec · leaves church 12:30</span><details id="dm"><summary id="dms">Demo ▾</summary><div class="menu"><button id="demo">▶ Play guided demo</button><button id="demo2" class="ghost">Mid-visit preview</button><button id="demo3" class="ghost">Before start</button><div class="note" id="mode"></div></div></details></div></div>
+<div class="card"><span class="pill" id="pill"></span><div class="status" id="status"></div><div id="prog"><div class="bar"><i id="pgb"></i></div><div class="pt"><b id="pgl"></b> · <span id="pgr"></span></div></div><div id="feast" style="display:none" role="img" aria-label=""></div><div class="note" id="late"></div><div class="note" id="upd"></div>
+<div class="btns" style="display:none"><a class="btn ghost" id="gm" target="_blank" rel="noopener" style="display:none;background:transparent;color:#fdf6e3;border:1px solid #8a5a3a">📍 Follow Santa in Google Maps</a></div></div>
+<div id="ban"><svg id="rsv" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Santa flying his sleigh with reindeer over a snowy Norwegian village under the northern lights" style="border-radius:16px;border:1px solid #5a2a30;display:block">
 <style>.bob{animation:bob .8s ease-in-out infinite alternate}.sl{animation:bob 1.1s ease-in-out infinite alternate}.leg{transform-box:fill-box;transform-origin:50% 0;animation:run .5s ease-in-out infinite alternate}.tw{animation:tw 2.4s ease-in-out infinite alternate}
 #fly{animation:fly 3.2s ease-in-out infinite alternate}#aur g{animation:aur 9s ease-in-out infinite alternate}#aur g+g{animation-duration:12s;animation-delay:-4s}
 #spk{stroke-dasharray:3 10;animation:spk 1s linear infinite}.rud{animation:rud 1s ease-in-out infinite alternate}.win{animation:win 3s ease-in-out infinite alternate}
@@ -142,8 +148,8 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 <path d="M62 -58C66 -94 98 -98 106 -62Z" fill="#c0282e"/><rect x="60" y="-64" width="48" height="12" rx="6" fill="#fff"/><circle cx="68" cy="-90" r="8" fill="#fff"/>
 <path d="M105 4L150 20" stroke="#c0282e" stroke-width="14" stroke-linecap="round"/><circle cx="153" cy="21" r="8" fill="#fff"/>
 <path d="M-4 38L168 38C164 86 110 100 60 98C20 96 2 74 0 38Z" fill="#a51f2b"/><path d="M-4 38L170 38" stroke="#e6b422" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="22" r="11" fill="none" stroke="#e6b422" stroke-width="4"/>
-</g></g><g id="rt"></g></g></g></g></svg><button id="music" aria-pressed="false">🔔 Jingle Bells</button></div>
-<p class="sub" style="font:italic 500 18px var(--serif);text-align:center;color:var(--glow);margin:0 0 6px">Bring the kids. Bring the joy.</p>
+</g></g><g id="rt"></g></g></g></g></svg></div>
+<p class="sub" style="font:italic 500 16px var(--serif);text-align:center;color:var(--glow);margin:0 0 24px">Bring the kids. Bring the joy.</p>
 <script>(function(){var h="",B="#8b5a35",D="#6b4226",L="#d9b58a";[[330,243,.8,0,0],[435,250,.88,.3,0],[540,252,1,.15,1]].forEach(function(r){var lg=function(x,dl){return'<g class="leg" style="animation-delay:'+dl+'s"><line x1="'+x+'" y1="14" x2="'+x+'" y2="52" stroke="'+D+'" stroke-width="9" stroke-linecap="round"/><line x1="'+x+'" y1="52" x2="'+x+'" y2="58" stroke="#2a1a10" stroke-width="9" stroke-linecap="round"/></g>'};
  h+='<g transform="translate('+r[0]+' '+r[1]+') scale('+r[2]+')"><g class="bob" style="animation-delay:'+r[3]+'s">'+lg(-32,-.25)+lg(22,0)+
  '<ellipse cx="-48" cy="-8" rx="9" ry="6" fill="#f1e6d6"/><ellipse cx="0" cy="0" rx="48" ry="24" fill="'+B+'"/><ellipse cx="0" cy="8" rx="38" ry="12" fill="'+L+'" opacity=".55"/>'+lg(-18,-.4)+lg(36,-.15)+
@@ -162,12 +168,10 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
   '<path class="win" d="M300 240V226A7 7 0 0 1 314 226V240Z" fill="#ffd76a"/><circle class="win" cx="343" cy="212" r="4.5" fill="#ffd76a"/><rect class="win" x="287" y="216" width="6" height="10" rx="3" fill="#ffc94a"/><rect class="win" x="321" y="216" width="6" height="10" rx="3" fill="#ffc94a"/></g>';
  document.getElementById("vil").innerHTML=v})();</script>
 
-<div class="card"><span class="pill" id="pill"></span><div class="status" id="status"></div><div id="feast" style="display:none" role="img" aria-label=""></div><div class="note" id="late"></div><div class="note" id="upd"></div>
-<div class="btns" style="display:none"><a class="btn ghost" id="gm" target="_blank" rel="noopener" style="display:none;background:transparent;color:#fdf6e3;border:1px solid #8a5a3a">📍 Follow Santa in Google Maps</a></div></div>
 <div id="gmap" style="display:none;height:320px;border-radius:16px;border:1px solid #5a2a30;overflow:hidden"></div>
 <h2 data-i="🛷">Santa’s sleigh route</h2>
 <div id="trail"><svg id="tsv" aria-hidden="true"></svg><div id="list"></div></div>
-<p class="note">Not to scale: the trail shows the order of visits. Drive times are estimated automatically from the distance between areas.</p>
+<p class="note">Not to scale: the trail shows the order of visits. Times are planned and update live as Santa arrives and leaves.</p>
 <a class="btn" id="gml" target="_blank" rel="noopener" style="background:transparent;color:#fdf6e3;border:1px solid #8a5a3a;margin:2px 0 6px">🗺️ Open the route in Google Maps</a>
 <h2 data-i="🔔">Carols we’ll sing</h2>
 <div class="card"><div>Listen and practise before Santa knocks.</div>
@@ -179,13 +183,12 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--glow);font-weight:600">English carols</summary><div class="note" style="margin-top:8px">Jingle Bells · Silent Night · O Come, All Ye Faithful · Hark! The Herald Angels Sing · Joy to the World</div></details>
 <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--glow);font-weight:600">Malayalam carols (12 songs, tap to listen)</summary><div id="ml" style="margin-top:8px;display:grid;gap:6px"></div></details></div>
 <script>(function(){var L=[["Chandranum Tharangalum","wlNFKLldcac"],["Unni pirannu","aZzWhZGk4d0"],["Sam sam sampramay","hf8dfIGAUr0"],["Innitha Vinsudhan Jathanayi","XtrtwuSzwsQ"],["Thappu kotti paadaam","ykcz8i-sIDc"],["Bethelhem puriyilai","rWpBtd5j1AQ"],["Rareeram padi njangal","RY6rofGQP0k"],["Manavarum tharakalum (from 4:17)","e2acSuTkjso&t=257s"],["Jaathanaayi innorunaal","sFVxEHpK-6Q"],["Kannum kannum kathirunnu","ke411NlX2R4"],["Palli Medayil Melle Manikal","NwbNqWxjhVY"],["Innu ravil kunjatta kilikalum","HzkOIcfffoE"]],h=document.getElementById("ml");L.forEach(function(s,i){var a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+s[1];a.target="_blank";a.rel="noopener";a.style.cssText="color:#fdf6e3;text-decoration:none;background:#3a1018;border-radius:10px;padding:10px 12px;font-size:14px";a.textContent="▶ "+(i+1)+". "+s[0];h.appendChild(a)})})()</script>
-<h2 data-i="🎁">Carols with a purpose</h2>
-<div class="card">Carol collections sponsor the education of a BSc Nursing student. Thank you for your gift. Please hand it over to <b>Fr Eldhose Achan</b>, or <b>Vipps</b> it to the <b>treasurer</b>.<div style="margin-top:10px">🎁 <b>Santa will also give gifts to the families he visits.</b></div></div>
 <h2 id="tsh" data-i="⭐">Try it: Team Santa panel</h2>
 <div class="card" id="ts"><div class="note">One tap as the cars arrive and leave. Times, ETAs and “running late / early” notes update on their own. Photos are attached to the current stop automatically.</div>
 <div class="btns"><button id="act"></button><label class="btn">📷 Add photos<input id="pf" type="file" accept="image/*" multiple hidden></label><button class="ghost" id="undo" style="display:none">↩ Undo last tap</button><button class="ghost" id="reset">Reset</button></div>
 <div class="note" id="tq" style="margin-top:8px"></div>
 <div class="note" id="tsn">Demo preview: exact addresses are never shown. In the live version they stay private.</div></div>
+<p class="give">🎁 Carol collections support a BSc Nursing student’s education. Give to <b>Fr Eldhose Achan</b> or <b>Vipps</b> the treasurer. Santa brings a gift for every family he visits.</p>
 <p class="quote">“For unto you is born this day… a Saviour, which is Christ the Lord.” Luke 2:11</p>
 <svg class="foot" id="foot" viewBox="0 0 640 150" aria-hidden="true"></svg>
 <p class="gj">God jul · Merry Christmas</p>
@@ -204,7 +207,7 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 <script>
 /* Live tracker: paste the Apps Script web app URL (ends in /exec) between the quotes. Empty = demo mode. See _santa/SETUP.md */
 var API="";
-var LIVE=!!API;
+var LIVE=!!API&&!/[?&]demo\b/.test(location.search);
 var MIN=60000,START=Date.UTC(2026,11,12,11,30),VISIT=30,S=[];
 var DEMO_STOPS=[
 ["Thomas & Sini Family","","Fjerdingby",60.00,11.20,45],
@@ -268,6 +271,12 @@ var PRE=[[2880,["Santa is checking his list… and checking it twice. 📜","The
 [30,["Santa is loading the sleigh: gifts in, carol books in. 🛷","Reindeer snack time: carrots all round! 🥕","Final checks: map, bells, list and the hot cocoa flask. ☕"]],
 [0,["Santa is on his way to the church. See you soon! ⛪","The reindeer are stamping in the snow, ready to fly! 🦌","Everyone gather round, the sleigh leaves any minute! 🛷"]]];
 function pre(ms){var m=ms/MIN,P=PRE[PRE.length-1][1];for(var k=0;k<PRE.length;k++)if(m>PRE[k][0]){P=PRE[k][1];break}return P[Math.floor(Date.now()/7000)%P.length]}
+function prog(c,nx,p){var N=S.length,f=0,l,r;
+ if(c.state=="wait"){l="Stop 1 of "+N+" next";r="ETA "+hm(p[0].a)}
+ else if(c.state=="at"){f=(c.i+.5)/N;l="Stop "+(c.i+1)+" of "+N;r=c.i<N-1?"Next: "+S[c.i+1].n+" at "+hm(p[c.i+1].a):"🍽️ Grand Christmas dinner"}
+ else if(c.state=="fly"){f=(c.i+1)/N;l="Stop "+(nx+1)+" of "+N+" next";r="ETA "+hm(p[nx].a)}
+ else{f=1;l="All "+N+" stops visited";r="Merry Christmas! 🎄"}
+ document.getElementById("prog").style.display="";document.getElementById("pgb").style.width=Math.round(f*100)+"%";document.getElementById("pgl").textContent=l;document.getElementById("pgr").textContent=r}
 function first(n){return n.split(" ")[0]}
 function it(e,c,st){return'<span class="it '+c+'" style="'+st+'">'+e+'</span>'}
 function scene(c,n){var f=(n-c.at)/(VISIT*MIN),nt=S[c.i+1],k=f<.12?0:f<.35?1:nt?(f<.6?2:f<.85?3:4):5,d=function(x){return"animation-delay:"+x+"s"};
@@ -285,11 +294,12 @@ function render(){
  document.getElementById("feast").style.display=c.state=="at"?"":"none";if(c.state=="at")scene(c,n);
  pill.className="pill"+(c.state=="at"?" go":"");late.textContent="";gm.style.display=gm.parentNode.style.display="none";
  if(LIVE)document.getElementById("upd").textContent=!lastOk?(fails?"Can’t reach the Santa tracker yet. Trying again…":""):(fails?"Can’t reach the Santa tracker right now. Showing what we knew at "+hm(lastOk+OFF)+".":"Last updated "+hm(lastOk+OFF));
- if(!S.length){pill.textContent="Getting ready";st.textContent=LIVE?"Loading Santa’s route…":"";setHTML(document.getElementById("list"),"");document.getElementById("rib").style.display="none";document.getElementById("act").style.display="none";return}
+ if(!S.length){pill.textContent="Getting ready";st.textContent=LIVE?"Loading Santa’s route…":"";setHTML(document.getElementById("list"),"");document.getElementById("rib").style.display="none";document.getElementById("act").style.display="none";document.getElementById("prog").style.display="none";return}
  if(c.state=="wait"){pill.textContent=n<START?"Getting ready":"On the way";if(n<START)st.innerHTML=pre(START-n)+'<div style="font:500 14px var(--sans);color:var(--mut);margin-top:8px">Santa leaves the church at '+hm(START)+" · in "+dur(START-n)+"</div>";else st.innerHTML="Santa left the church and is flying to "+hl(S[0].n)+" in "+hl(S[0].area)+". Landing in about "+chip(dur(p[0].a-n))+".";}
  else if(c.state=="at"){pill.textContent="Santa is here!";st.innerHTML=c.i==S.length-1?"Last stop! Santa is with "+hl(S[c.i].n)+" in "+hl(S[c.i].area)+" for the "+hl("grand Christmas dinner")+" 🍽️":"Santa is with "+hl(S[c.i].n)+" in "+hl(S[c.i].area)+". Leaves around "+chip(hm(p[c.i].d))+".";}
  else if(c.state=="fly"){pill.textContent="On the way";st.innerHTML="Santa just left "+esc(S[c.i].area)+" and is flying to "+hl(S[nx].n)+" in "+hl(S[nx].area)+(nx==S.length-1?", the last stop, for the grand Christmas dinner 🍽️":"")+". Landing in about "+chip(dur(p[nx].a-n))+".";}
  else{pill.textContent="Tour complete";st.textContent="Thank you, everyone, for a wonderful evening and the grand Christmas dinner! Merry Christmas from Team Santa.";}
+ prog(c,nx,p);
  if(c.state!="end"){var d=Math.round((p[nx].a-b[nx].a)/MIN);late.textContent=d>=5?"Running about "+d+" min behind plan. The reindeer stopped for carrots!":d<=-5?"About "+(-d)+" min ahead of plan. Get ready early!":"";
   if(c.state!="at"){gm.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(S[nx].a);gm.style.display=gm.parentNode.style.display=priv?"":"none"}}
  rib(c.state=="end"?"TOUR COMPLETE":(c.state=="at"?c.i:nx)==S.length-1?"GRAND DINNER":c.state=="at"?"VISITING NOW":c.state=="wait"?"FIRST STOP":"NEXT STOP",c.state=="end"?"Merry Christmas!":S[c.state=="at"?c.i:nx].n);
@@ -312,7 +322,7 @@ function render(){
  if(window.gmReady){var G0=[{la:CHL.la,lo:CHL.lo}].concat(S),ga=sg<0?G0[0]:G0[sg],gb=sg<0?G0[0]:G0[sg+1];gmUpdate({lat:ga.la+(gb.la-ga.la)*f,lng:ga.lo+(gb.lo-ga.lo)*f})}
  var act=document.getElementById("act");
  if(c.state=="end")act.style.display="none";else{act.style.display="";act.textContent=c.state=="at"?"Departed "+S[c.i].area:"Arrived at "+S[nx].area;act.onclick=function(){var k=c.state=="at"?"dep":"arr",i=c.state=="at"?c.i:nx;if(LIVE){teamTap(k,i);return}ev.push({k:k,i:i,at:now()});sv();render()}}
-  if(!LIVE)document.getElementById("mode").textContent=DM?DM:sim?(fz?(ev.length?"Mid-visit preview: Santa is at "+S[1].n+" right now.":"Preview: "+dur(START-fz)+" before Santa leaves. Tap “Before start” for the next stage."):"Demo playing at "+SP+"× speed. The whole tour takes about "+Math.round((plan(false)[S.length-1].d-START)/SP/60000)+" minutes."):"";
+  if(!LIVE)document.getElementById("dms").textContent=(DM?DM.split(" · ")[0]:"Demo")+" ▾";if(!LIVE)document.getElementById("mode").textContent=DM?DM:sim?(fz?(ev.length?"Mid-visit preview: Santa is at "+S[1].n+" right now.":"Preview: "+dur(START-fz)+" before Santa leaves. Tap “Before start” for the next stage."):"Demo playing at "+SP+"× speed. The whole tour takes about "+Math.round((plan(false)[S.length-1].d-START)/SP/60000)+" minutes."):"";
 }
 var DM="";
 function dset(j,arr,t){var b=plan(false);ev=[];for(var i=0;i<j;i++)ev.push({k:"arr",i:i,at:b[i].a},{k:"dep",i:i,at:b[i].d});if(arr)ev.push({k:"arr",i:j,at:b[j].a});fz=t(b);render()}
@@ -350,11 +360,11 @@ var ac,mt,mg,NB,JP={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99},
 function jbBell(f,t,d){[[1,.3],[2,.1],[3.01,.04]].forEach(function(h){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h[1],t+.005);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(d,.25)+.3);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.7)})}
 function jbJingle(t){if(!NB){NB=ac.createBuffer(1,ac.sampleRate*.2|0,ac.sampleRate);var x=NB.getChannelData(0);for(var i=0;i<x.length;i++)x[i]=Math.random()*2-1}
  var s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain();s.buffer=NB;h.type="highpass";h.frequency.value=7000;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);s.connect(h);h.connect(g);g.connect(mg);s.start(t);s.stop(t+.2)}
-function jbStop(){clearTimeout(mt);mt=0;if(mg)mg.disconnect();var mb=document.getElementById("music");mb.textContent="🔔 Jingle Bells";mb.setAttribute("aria-pressed","false")}
+function jbStop(){clearTimeout(mt);mt=0;if(mg)mg.disconnect();var mb=document.getElementById("music");mb.textContent="🔔";mb.title="Play Jingle Bells";mb.setAttribute("aria-label",mb.title);mb.setAttribute("aria-pressed","false")}
 function jbPlay(n){mg=ac.createGain();mg.gain.value=.5;mg.connect(ac.destination);var t0=ac.currentTime+.05,t=t0,q=.3,m,re=/([CDEFG])([\d.]+)/g;
  while(m=re.exec(JT)){jbBell(JP[m[1]],t,m[2]*q);t+=m[2]*q}for(var s=t0;s<t;s+=q)jbJingle(s);
  mt=setTimeout(function(){if(n>1)jbPlay(n-1);else jbStop()},(t-ac.currentTime+(n>1?q*2:.8))*1000)}
-function jbStart(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();var mb=document.getElementById("music");mb.textContent="🔕 Stop music";mb.setAttribute("aria-pressed","true");jbPlay(2)}
+function jbStart(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();var mb=document.getElementById("music");mb.textContent="🔕";mb.title="Stop music";mb.setAttribute("aria-label",mb.title);mb.setAttribute("aria-pressed","true");jbPlay(2)}
 document.getElementById("music").onclick=function(){if(mt)return jbStop();jbStart()};
 /* Auto-play once per browser session. Browsers block sound until the first tap/click/key, so if blocked it starts on that first interaction. */
 (function(){var K="santaJB",E=["mousedown","keydown","touchend","pointerup"],done=0;try{if(sessionStorage.getItem(K))return;ac=new(window.AudioContext||window.webkitAudioContext)()}catch(x){return}
@@ -398,6 +408,7 @@ function xhr(m,url,body,cb){var x=new XMLHttpRequest(),fin=false;function end(r)
  x.open(m,url);x.timeout=30000;x.onload=function(){var r=null;if(x.status==200){try{r=JSON.parse(x.responseText)}catch(e){}}end(r)};
  x.onerror=x.ontimeout=x.onabort=function(){end(null)};x.send(body==null?null:JSON.stringify(body))}
 function post(b,cb){xhr("POST",API,b,cb)}
+function hdr(){var d="";try{d=new Date(START).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Oslo"})}catch(e){}document.getElementById("yr").textContent="Christmas Carols "+new Date(START).getUTCFullYear();document.getElementById("chip").textContent=(d?d+" · ":"")+"leaves church "+hm(START)}
 function day(t){try{return new Date(t).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Oslo"})}catch(e){return""}}
 function applyState(r,fresh){
  if(!r||r.v!==1||!r.stops||!r.stops.length)return false;
@@ -405,7 +416,7 @@ function applyState(r,fresh){
  ev=(r.events||[]).map(function(e){return{k:e.kind,i:e.stop,at:e.at}});
  Q.forEach(function(q){if(q.a=="undo"){for(var j=ev.length-1;j>=0;j--)if(ev[j].k==q.kind&&ev[j].i==q.stop){ev.splice(j,1);break}}else if(find(q.a,q.stop)==null)ev.push({k:q.a,i:q.stop,at:q.at})});
  if(fresh){OFF=(+r.serverNow||Date.now())-Date.now();lastOk=Date.now();fails=0}
- document.getElementById("sub").textContent="Christmas Carols "+new Date(START).getUTCFullYear()+" · "+day(START)+" · Santa leaves the church at "+hm(START);
+ hdr();
  setRoute(S.map(function(s){return s.area}));loadMaps();render();return true}
 function loadState(cb){if(polling){if(cb)cb(false);return}polling=true;var g=qGen;
  xhr("GET",API+(API.indexOf("?")<0?"?":"&")+"a=state&t="+Date.now(),null,function(r){polling=false;
@@ -461,8 +472,8 @@ document.getElementById("pinf").onsubmit=function(e){e.preventDefault();var v=do
 document.getElementById("pinx").onclick=pinClose;
 document.addEventListener("keydown",function(e){if(e.key=="Escape"&&document.getElementById("pinbox").className=="on")pinClose()});
 function liveInit(){
- document.title=document.title.replace("DEMO · ","");document.getElementById("eye").textContent="Team Santa";
- ["demo","demo2","demo3","mode","reset","tsn"].forEach(function(id){document.getElementById(id).style.display="none"});
+ document.title=document.title.replace("DEMO · ","");
+ ["dm","reset","tsn"].forEach(function(id){document.getElementById(id).style.display="none"});
  document.getElementById("tsh").textContent="Team Santa";
  TEAM=lsGet("santaTeam");if(TEAM&&!(TEAM.pin&&TEAM.exp>Date.now())){TEAM=null;lsSet("santaTeam",null)}
  Q=lsGet("santaQueue")||[];try{VIEW=sessionStorage.getItem("santaView")||""}catch(e){}
@@ -474,11 +485,13 @@ function liveInit(){
  document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
  addEventListener("online",poll);
  poll()}
+hdr();document.querySelectorAll("#dm .menu button").forEach(function(b){b.addEventListener("click",function(){document.getElementById("dm").open=false})});document.addEventListener("click",function(e){var d=document.getElementById("dm");if(d.open&&!d.contains(e.target))d.open=false});
 setInterval(render,1000);if(LIVE)liveInit();else{loadMaps();document.getElementById("demo").onclick()}
 var cv=document.getElementById("c"),x=cv.getContext("2d"),W,H,P=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
-for(var k=0;k<45;k++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,v:Math.random()*.0006+.0002,g:Math.random()<.25,f:Math.random()<.3,s:Math.random()*4+3,a:Math.random()*6,w:(Math.random()-.5)*.02,d:Math.random()*6});
-function flake(p){x.save();x.translate(p.x*W,p.y*H);x.rotate(p.a+=p.w);x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.2;x.beginPath();
+for(var k=0;k<34;k++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.2+.4,v:Math.random()*.0006+.0002,g:Math.random()<.25,f:Math.random()<.25,s:Math.random()*2.5+2,a:Math.random()*6,w:(Math.random()-.5)*.02,d:Math.random()*6});
+function flake(p){x.save();x.translate(p.x*W,p.y*H);x.rotate(p.a+=p.w);x.strokeStyle="rgba(255,255,255,.4)";x.lineWidth=1;x.beginPath();
  for(var j=0;j<3;j++){x.rotate(1.047);x.moveTo(-p.s,0);x.lineTo(p.s,0);[1,-1].forEach(function(e){x.moveTo(e*p.s*.55,0);x.lineTo(e*p.s*.85,p.s*.28);x.moveTo(e*p.s*.55,0);x.lineTo(e*p.s*.85,-p.s*.28)})}x.stroke();x.restore()}
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.y+=p.v;if(p.y>1)p.y=0;p.x+=Math.sin(p.y*20+p.d)*.0003;if(p.x<0)p.x+=1;if(p.x>1)p.x-=1;if(p.f)return flake(p);x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.3);x.fillStyle=p.g?"rgba(245,214,120,.8)":"rgba(255,255,255,.6)";x.fill()});requestAnimationFrame(f)})();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function f(){x.clearRect(0,0,W,H);var R=[].map.call(document.querySelectorAll("#hd,#tb,main>h2,main>p"),function(e){return e.getBoundingClientRect()}).filter(function(b){return b.bottom>0&&b.top<H});
+ P.forEach(function(p){p.y+=p.v;if(p.y>1)p.y=0;p.x+=Math.sin(p.y*20+p.d)*.0003;if(p.x<0)p.x+=1;if(p.x>1)p.x-=1;var px=p.x*W,py=p.y*H;for(var q=0;q<R.length;q++){var b=R[q];if(px>b.left-8&&px<b.right+8&&py>b.top-8&&py<b.bottom+8)return}if(p.f)return flake(p);x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.3);x.fillStyle=p.g?"rgba(245,214,120,.45)":"rgba(255,255,255,.35)";x.fill()});requestAnimationFrame(f)})();
 </script></body></html>
