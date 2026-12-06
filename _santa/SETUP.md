@@ -158,3 +158,8 @@ nothing on a server. Once `API` is set the menu is hidden; open `/santa/?demo`
 to see the demo on the live site. "▶ Demo" (also auto-run on load) plays a ~27s
 guided tour: before the start → a mid-route visit (all visit scenes) → flying
 to the last stop → grand dinner → tour complete.
+
+**Highlights video.** After the tour, the "Tour complete" card can show a
+"▶️ Watch the highlights" button. Put the unlisted YouTube video or playlist
+link in `var VIDEO="";` at the top of the script in `santa/index.html`. Leave it
+empty to hide the button.
