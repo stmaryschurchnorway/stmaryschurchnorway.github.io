@@ -108,7 +108,7 @@ function b(){var n=Math.ceil(innerWidth/56)+1,w=n*56,i,pd="M0 3",s='<svg width="
  for(i=0;i<=n;i++)s+='<circle cx="'+(i*56-3)+'" cy="6" r="2" fill="#d11f2f"/><circle cx="'+(i*56+3)+'" cy="7" r="2" fill="#e8343f"/><circle cx="'+(i*56)+'" cy="3" r="2" fill="#b5162a"/><circle cx="'+(i*56-4)+'" cy="5" r="1" fill="#fff" opacity=".7"/>';d.innerHTML=s+"</svg>"}
 b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})()</script>
 <main>
-<header id="hd"><a class="brand" href="/en/"><img src="https://www.stmarysmsoc.no/assets/img/logo.png" alt="" width="34" height="32"><span>St. Mary’s Church Norway</span></a><a class="home" href="/en/">← Home</a><button id="music" aria-pressed="false" aria-label="Play Jingle Bells" title="Play Jingle Bells">🔔</button></header>
+<header id="hd"><a class="brand" href="/en/"><img src="https://www.stmarysmsoc.no/assets/img/logo.png" alt="" width="34" height="32"><span>St. Mary’s Church Norway</span></a><a class="home" href="/en/">← Home</a><button id="music" aria-pressed="false" aria-label="Play Rudolph" title="Play Rudolph">🦌</button></header>
 <div id="tb"><p class="yr" id="yr">Christmas Carols 2026</p><h1 id="h1">Santa is coming <em>to your home</em></h1>
 <div class="meta"><span class="chip" id="chip">Sat 12 Dec · leaves church 12:15</span><details id="dm"><summary id="dms">Demo ▾</summary><div class="menu"><button id="demo">▶ Play guided demo</button><button id="demo2" class="ghost">Mid-visit preview</button><button id="demo3" class="ghost">Before start</button><div class="note" id="mode"></div></div></details></div></div>
 <div class="card"><span class="pill" id="pill"></span><div class="status" id="status"></div><div id="prog"><div class="bar"><i id="pgb"></i></div><div class="pt"><b id="pgl"></b> · <span id="pgr"></span></div></div><div id="feast" style="display:none" role="img" aria-label=""></div><div id="endp" hidden><div class="btns" id="endb"><button id="seeall">📸 See all <span id="nall"></span> photos</button><a class="btn ghost" id="vid" target="_blank" rel="noopener">▶️ Watch the highlights</a></div><p class="thx">🙏 A special thank you to <b>Fr Eldhose Vattaparambil Achan</b> for being with us through every carol, blessing each home and sharing the joy of Christmas with all of us. We look forward to seeing everyone again next year!</p><div class="egive"><span>🎁 Still want to give, or missed Santa’s visit? Your gift supports a BSc Nursing student’s education.</span><a class="vbtn" href="https://qr.vipps.no/28/2/01/031/4792503224?v=1" target="_blank" rel="noopener">Donate with Vipps</a></div><p class="pray">Dear Lord, thank you for Christmas and for all our friends. Please bless every home Santa visited with love, health and peace. Amen.</p></div><div class="note" id="late"></div><div class="note" id="upd"></div>
@@ -120,7 +120,8 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}@keyframes run{from{transform:rotate(-34deg)}to{transform:rotate(34deg)}}@keyframes tw{from{opacity:.25}to{opacity:1}}
 @keyframes fly{from{transform:translate(0,0)}to{transform:translate(-6px,-8px)}}@keyframes aur{from{transform:translateX(-20px);opacity:.45}to{transform:translateX(24px);opacity:.85}}
 @keyframes spk{to{stroke-dashoffset:-26}}@keyframes rud{from{opacity:.55}to{opacity:1}}@keyframes win{from{opacity:.75}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.bob,.sl,.leg,.tw,#fly,#aur g,#spk,.rud,.win{animation:none}}</style>
+@media (prefers-reduced-motion:reduce){.bob,.sl,.leg,.tw,#fly,#aur g,#spk,.rud,.win{animation:none}}a.btn{font:600 14px var(--sans);background:var(--gold);color:#2a0f14;border:0;border-radius:99px;padding:10px 16px;display:inline-block;text-decoration:none}
+</style>
 <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f2e"/><stop offset="1" stop-color="#22428c"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#aebbe0"/></linearGradient>
 <linearGradient id="au1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ddc84" stop-opacity="0"/><stop offset=".55" stop-color="#3ddc84" stop-opacity=".75"/><stop offset="1" stop-color="#7ef0c0" stop-opacity="0"/></linearGradient>
 <linearGradient id="au2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b06cff" stop-opacity="0"/><stop offset=".6" stop-color="#4fd6c8" stop-opacity=".6"/><stop offset="1" stop-color="#4fd6c8" stop-opacity="0"/></linearGradient>
@@ -181,6 +182,10 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 <div id="spctl" class="btns" style="align-items:center"><span class="note">Player size:</span><button class="ghost" id="spc" style="padding:6px 12px;font-size:13px">Compact</button><button class="ghost" id="spf" style="padding:6px 12px;font-size:13px">Full playlist</button></div>
 <div id="spfb" class="note" style="display:none;margin-top:10px">The live player appears on the church website. It can’t load inside this preview, so tap the Spotify button above to listen.</div>
 <script>(function(){var f=document.getElementById("sp"),ok=/(^|\.)(stmarysmsoc\.no|github\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);if(ok){f.src=f.getAttribute("data-src")}else{f.parentNode.style.display="none";document.getElementById("spctl").style.display="none";document.getElementById("spfb").style.display="block"}document.getElementById("spc").onclick=function(){f.height=152};document.getElementById("spf").onclick=function(){f.height=352}})()</script>
+<div id="rud" style="margin-top:18px"><div style="font:600 16px var(--serif);color:var(--glow);margin-bottom:8px">🦌 Rudolph the Red-Nosed Reindeer</div>
+<iframe id="sc" title="Rudolph the Red-Nosed Reindeer on SoundCloud" width="100%" height="166" scrolling="no" frameborder="0" allow="autoplay" style="border-radius:12px;display:block" data-src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/father-christmas-official/rudolph-the-red-nosed-reindeer&color=%23d4a017&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+<div class="note" style="margin-top:6px">Plays from SoundCloud. If it doesn’t load, <a href="https://soundcloud.com/father-christmas-official/rudolph-the-red-nosed-reindeer" target="_blank" rel="noopener" style="color:var(--glow)">open it on SoundCloud</a>.</div></div>
+<script>(function(){var f=document.getElementById("sc");if(/(^|\.)(stmarysmsoc\.no|github\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname))f.src=f.getAttribute("data-src");else f.style.display="none"})()</script>
 <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--glow);font-weight:600">English carols</summary><div class="note" style="margin-top:8px">Jingle Bells · Silent Night · O Come, All Ye Faithful · Hark! The Herald Angels Sing · Joy to the World</div></details>
 <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--glow);font-weight:600">Malayalam carols (12 songs, tap to listen)</summary><div id="ml" style="margin-top:8px;display:grid;gap:6px"></div></details></div>
 <script>(function(){var L=[["Chandranum Tharangalum","wlNFKLldcac"],["Unni pirannu","aZzWhZGk4d0"],["Sam sam sampramay","hf8dfIGAUr0"],["Innitha Vinsudhan Jathanayi","XtrtwuSzwsQ"],["Thappu kotti paadaam","ykcz8i-sIDc"],["Bethelhem puriyilai","rWpBtd5j1AQ"],["Rareeram padi njangal","RY6rofGQP0k"],["Manavarum tharakalum (from 4:17)","e2acSuTkjso&t=257s"],["Jaathanaayi innorunaal","sFVxEHpK-6Q"],["Kannum kannum kathirunnu","ke411NlX2R4"],["Palli Medayil Melle Manikal","NwbNqWxjhVY"],["Innu ravil kunjatta kilikalum","HzkOIcfffoE"]],h=document.getElementById("ml");L.forEach(function(s,i){var a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+s[1];a.target="_blank";a.rel="noopener";a.style.cssText="color:#fdf6e3;text-decoration:none;background:#3a1018;border-radius:10px;padding:10px 12px;font-size:14px";a.textContent="▶ "+(i+1)+". "+s[0];h.appendChild(a)})})()</script>
@@ -362,24 +367,20 @@ document.getElementById("lbt").onclick=function(e){if(e.target.tagName=="IMG"){l
 document.getElementById("lb").onclick=function(e){if(e.target===this)lbClose()};
 document.addEventListener("keydown",function(e){if(document.getElementById("lb").className!="on")return;if(e.key=="Escape")lbClose();else if(e.key=="ArrowLeft"){lbK--;lbShow()}else if(e.key=="ArrowRight"){lbK++;lbShow()}});
 var lbs=document.getElementById("lbs");lbs.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});lbs.addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){lbK+=dx<0?1:-1;lbShow()}});
-/* Jingle Bells chorus (public domain), played with bell tones and sleigh-bell jingles */
-var ac,mt,mg,NB,JP={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99},
- JT="E1E1E2E1E1E2E1G1C1.5D.5E4F1F1F1.5F.5F1E1E1E.5E.5E1D1D1E1D2G2E1E1E2E1E1E2E1G1C1.5D.5E4F1F1F1F1F1E1E1E.5E.5G1G1F1D1C4";
-function jbBell(f,t,d){[[1,.3],[2,.1],[3.01,.04]].forEach(function(h){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h[1],t+.005);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(d,.25)+.3);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.7)})}
-function jbJingle(t){if(!NB){NB=ac.createBuffer(1,ac.sampleRate*.2|0,ac.sampleRate);var x=NB.getChannelData(0);for(var i=0;i<x.length;i++)x[i]=Math.random()*2-1}
- var s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain();s.buffer=NB;h.type="highpass";h.frequency.value=7000;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);s.connect(h);h.connect(g);g.connect(mg);s.start(t);s.stop(t+.2)}
-function jbStop(){clearTimeout(mt);mt=0;if(mg)mg.disconnect();var mb=document.getElementById("music");mb.textContent="🔔";mb.title="Play Jingle Bells";mb.setAttribute("aria-label",mb.title);mb.setAttribute("aria-pressed","false")}
-function jbPlay(n){mg=ac.createGain();mg.gain.value=.5;mg.connect(ac.destination);var t0=ac.currentTime+.05,t=t0,q=.3,m,re=/([CDEFG])([\d.]+)/g;
- while(m=re.exec(JT)){jbBell(JP[m[1]],t,m[2]*q);t+=m[2]*q}for(var s=t0;s<t;s+=q)jbJingle(s);
- mt=setTimeout(function(){if(n>1)jbPlay(n-1);else jbStop()},(t-ac.currentTime+(n>1?q*2:.8))*1000)}
-function jbStart(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();var mb=document.getElementById("music");mb.textContent="🔕";mb.title="Stop music";mb.setAttribute("aria-label",mb.title);mb.setAttribute("aria-pressed","true");jbPlay(2)}
-document.getElementById("music").onclick=function(){if(mt)return jbStop();jbStart()};
-/* Auto-play once per browser session. Browsers block sound until the first tap/click/key, so if blocked it starts on that first interaction. */
-(function(){var K="santaJB",E=["mousedown","keydown","touchend","pointerup"],done=0;try{if(sessionStorage.getItem(K))return;ac=new(window.AudioContext||window.webkitAudioContext)()}catch(x){return}
- function off(){E.forEach(function(n){removeEventListener(n,go,true)});try{sessionStorage.setItem(K,1)}catch(x){}}
- function go(e){if(done)return;if(e&&e.target&&e.target.closest&&e.target.closest("#music")){done=1;off();return}var r=ac.resume();if(r&&r.then)r.then(function(){if(done||ac.state!="running")return;done=1;off();if(!mt&&!document.hidden)jbStart()})}
- E.forEach(function(n){addEventListener(n,go,true)});go()})();
-document.addEventListener("visibilitychange",function(){if(document.hidden&&mt)jbStop()});
+/* Rudolph (SoundCloud's official player). The round button in the header plays and pauses it.
+   Browsers never allow sound before a tap, so with RUD_AUTOSTART=true it starts once per visit on the visitor's first tap/click/key. */
+var RUD_AUTOSTART=true;
+(function(){var f=document.getElementById("sc"),b=document.getElementById("music"),W=null,on=false,K="santaRud",E=["mousedown","keydown","touchend","pointerup"],TRK="https://soundcloud.com/father-christmas-official/rudolph-the-red-nosed-reindeer";
+function lab(p){on=p;b.textContent=p?"⏸":"🦌";b.title=p?"Pause Rudolph":"Play Rudolph";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",p?"true":"false")}
+lab(false);
+var ok=/(^|\.)(stmarysmsoc\.no|github\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if(ok&&f){var s=document.createElement("script");s.src="https://w.soundcloud.com/player/api.js";s.onload=function(){try{W=SC.Widget(f);W.bind(SC.Widget.Events.PLAY,function(){lab(true)});W.bind(SC.Widget.Events.PAUSE,function(){lab(false)});W.bind(SC.Widget.Events.FINISH,function(){lab(false)})}catch(e){W=null}};document.head.appendChild(s)}
+b.onclick=function(){if(W)W.toggle();else window.open(TRK,"_blank","noopener")};
+function off(){E.forEach(function(n){removeEventListener(n,go,true)});try{sessionStorage.setItem(K,1)}catch(x){}}
+function go(e){if(e&&e.target&&e.target.closest&&e.target.closest("#music")){off();return}if(!W)return;off();if(!on&&!document.hidden)W.play()}
+if(RUD_AUTOSTART&&ok){var seen=false;try{seen=sessionStorage.getItem(K)}catch(x){}if(!seen)E.forEach(function(n){addEventListener(n,go,true)})}
+document.addEventListener("visibilitychange",function(){if(document.hidden&&on&&W)W.pause()});
+})();
 
 /* Google Maps: paste your Maps JavaScript API key below (restrict it to your website addresses in Google Cloud). Empty = the drawn map is used. */
 var MAPS_KEY="";
