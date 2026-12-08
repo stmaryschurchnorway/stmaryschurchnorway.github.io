@@ -16,6 +16,11 @@ h2{font:600 21px var(--serif);margin:28px 0 12px;color:var(--glow)}
 .sub{color:var(--mut);margin:0 0 16px}
 #hd{display:flex;align-items:center;gap:10px;margin:0 0 22px}#hd .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--glow);font:600 15px/1.2 var(--serif);min-width:0}#hd .brand img{width:34px;height:auto;flex:none}#hd .home{margin-left:auto;color:var(--mut);font-size:13px;text-decoration:none;white-space:nowrap}#hd .home:hover{color:var(--glow)}
 #music{flex:none;width:36px;height:36px;padding:0;border-radius:50%;font-size:17px;line-height:1;background:transparent;border:1px solid #8a5a3a;color:var(--ink)}#music[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+#hd{position:relative}#music{background:#d4a01726;border:2px solid var(--gold);font-size:18px}#music.nudge{animation:mpulse 1.6s ease-out infinite}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 #f5d678d0}70%{box-shadow:0 0 0 12px #f5d67800}100%{box-shadow:0 0 0 0 #f5d67800}}
+#mtip{position:absolute;right:0;top:calc(100% + 6px);background:var(--gold);color:#2a0f14;font:600 13px var(--sans);padding:7px 12px;border-radius:8px;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:5;box-shadow:0 4px 14px #0008;cursor:pointer}
+#mtip:before{content:"";position:absolute;right:13px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}#mtip.on{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#music.nudge{animation:none}}
 #tb{margin:0 0 20px}.yr{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chip{font:600 13px var(--sans);background:#ffffff0d;border:1px solid #8a5a3a;border-radius:99px;padding:4px 12px;white-space:nowrap}
 #dm{position:relative}#dm summary{list-style:none;cursor:pointer;font:600 12px var(--sans);color:var(--gold);border:1px dashed #8a5a3a;border-radius:99px;padding:4px 10px}#dm summary::-webkit-details-marker{display:none}
@@ -108,7 +113,7 @@ function b(){var n=Math.ceil(innerWidth/56)+1,w=n*56,i,pd="M0 3",s='<svg width="
  for(i=0;i<=n;i++)s+='<circle cx="'+(i*56-3)+'" cy="6" r="2" fill="#d11f2f"/><circle cx="'+(i*56+3)+'" cy="7" r="2" fill="#e8343f"/><circle cx="'+(i*56)+'" cy="3" r="2" fill="#b5162a"/><circle cx="'+(i*56-4)+'" cy="5" r="1" fill="#fff" opacity=".7"/>';d.innerHTML=s+"</svg>"}
 b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})()</script>
 <main>
-<header id="hd"><a class="brand" href="/en/"><img src="https://www.stmarysmsoc.no/assets/img/logo.png" alt="" width="34" height="32"><span>St. Mary’s Church Norway</span></a><a class="home" href="/en/">← Home</a><button id="music" aria-pressed="false" aria-label="Play Rudolph" title="Play Rudolph">🎵</button></header>
+<header id="hd"><a class="brand" href="/en/"><img src="https://www.stmarysmsoc.no/assets/img/logo.png" alt="" width="34" height="32"><span>St. Mary’s Church Norway</span></a><a class="home" href="/en/">← Home</a><button id="music" aria-pressed="false" aria-label="Play Rudolph" title="Play Rudolph">🎵</button><span id="mtip" role="button">Tap to hear Rudolph! 🦌</span></header>
 <div id="tb"><p class="yr" id="yr">Christmas Carols 2026</p><h1 id="h1">Santa is coming <em>to your home</em></h1>
 <div class="meta"><span class="chip" id="chip">Sat 12 Dec · leaves church 12:15</span><details id="dm"><summary id="dms">Demo ▾</summary><div class="menu"><button id="demo">▶ Play guided demo</button><button id="demo2" class="ghost">Mid-visit preview</button><button id="demo3" class="ghost">Before start</button><div class="note" id="mode"></div></div></details></div></div>
 <div class="card"><span class="pill" id="pill"></span><div class="status" id="status"></div><div id="prog"><div class="bar"><i id="pgb"></i></div><div class="pt"><b id="pgl"></b> · <span id="pgr"></span></div></div><div id="feast" style="display:none" role="img" aria-label=""></div><div id="endp" hidden><div class="btns" id="endb"><button id="seeall">📸 See all <span id="nall"></span> photos</button><a class="btn ghost" id="vid" target="_blank" rel="noopener">▶️ Watch the highlights</a></div><p class="thx">🙏 A special thank you to <b>Fr Eldhose Vattaparambil Achan</b> for being with us through every carol, blessing each home and sharing the joy of Christmas with all of us. We look forward to seeing everyone again next year!</p><div class="egive"><span>🎁 Still want to give, or missed Santa’s visit? Your gift supports a BSc Nursing student’s education.</span><a class="vbtn" href="https://qr.vipps.no/28/2/01/031/4792503224?v=1" target="_blank" rel="noopener">Donate with Vipps</a></div><p class="pray">Dear Lord, thank you for Christmas and for all our friends. Please bless every home Santa visited with love, health and peace. Amen.</p></div><div class="note" id="late"></div><div class="note" id="upd"></div>
@@ -371,15 +376,17 @@ var lbs=document.getElementById("lbs");lbs.addEventListener("touchstart",functio
    Browsers never allow sound before a tap, so with RUD_AUTOSTART=true it starts once per visit on the visitor's first tap/click/key.
    Only click/keydown count as a sound-unlocking tap on every phone; Safari drops play() if the track still has to load, so we preload it with seekTo(0) and re-arm if playback is cut off right away. */
 var RUD_AUTOSTART=true;
-(function(){var f=document.getElementById("sc"),b=document.getElementById("music"),W=null,on=false,tr=0,K="santaRud",E=["click","keydown"],TRK="https://soundcloud.com/father-christmas-official/rudolph-the-red-nosed-reindeer";
+(function(){var f=document.getElementById("sc"),b=document.getElementById("music"),mtip=document.getElementById("mtip"),H="santaRudHeard",W=null,on=false,tr=0,K="santaRud",E=["click","keydown"],TRK="https://soundcloud.com/father-christmas-official/rudolph-the-red-nosed-reindeer";
 function lab(p){on=p;b.textContent=p?"⏸":"🎵";b.title=p?"Pause Rudolph":"Play Rudolph";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",p?"true":"false")}
 lab(false);
 var ok=/(^|\.)(stmarysmsoc\.no|github\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-if(ok&&f){var s=document.createElement("script");s.src="https://w.soundcloud.com/player/api.js";s.onload=function(){try{W=SC.Widget(f);W.bind(SC.Widget.Events.READY,function(){W.seekTo(0)});W.bind(SC.Widget.Events.PLAY,function(){lab(true)});W.bind(SC.Widget.Events.PAUSE,function(){lab(false);if(tr&&Date.now()-tr<1500)arm()});W.bind(SC.Widget.Events.FINISH,function(){lab(false)})}catch(e){W=null}};document.head.appendChild(s)}
+if(ok&&f){var s=document.createElement("script");s.src="https://w.soundcloud.com/player/api.js";s.onload=function(){try{W=SC.Widget(f);W.bind(SC.Widget.Events.READY,function(){W.seekTo(0);if(!heard()){b.classList.add("nudge");setTimeout(function(){if(!on)mtip.className="on";setTimeout(function(){mtip.className=""},12000)},800)}});W.bind(SC.Widget.Events.PLAY,function(){lab(true);b.classList.remove("nudge");mtip.className="";try{sessionStorage.setItem(H,1)}catch(x){}});W.bind(SC.Widget.Events.PAUSE,function(){lab(false);if(tr&&Date.now()-tr<1500)arm()});W.bind(SC.Widget.Events.FINISH,function(){lab(false)})}catch(e){W=null}};document.head.appendChild(s)}
 b.onclick=function(){if(W)W.toggle();else window.open(TRK,"_blank","noopener")};
+function heard(){try{return sessionStorage.getItem(H)}catch(x){return 0}}
+mtip.onclick=function(){mtip.className="";b.click()};
 function off(){E.forEach(function(n){removeEventListener(n,go,true)});try{sessionStorage.setItem(K,1)}catch(x){}}
 function arm(){tr=0;try{sessionStorage.removeItem(K)}catch(x){}E.forEach(function(n){addEventListener(n,go,true)})}
-function go(e){if(e&&e.target&&e.target.closest&&e.target.closest("#music,#sc")){tr=0;off();return}if(W&&!on&&!document.hidden){off();tr=Date.now();W.play()}}
+function go(e){if(e&&e.target&&e.target.closest&&e.target.closest("#music,#sc,#mtip")){tr=0;off();return}if(W&&!on&&!document.hidden){off();tr=Date.now();W.play()}}
 if(RUD_AUTOSTART&&ok){var seen=false;try{seen=sessionStorage.getItem(K)}catch(x){}if(!seen)arm()}
 document.addEventListener("visibilitychange",function(){if(document.hidden&&on&&W)W.pause()});
 })();
