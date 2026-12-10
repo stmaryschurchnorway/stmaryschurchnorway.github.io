@@ -168,3 +168,5 @@ empty to hide the button.
 `MAP_ADDR` near the top of the script in `santa/index.html`: one address per
 stop, in the same order as the Stops tab. Note that the link is public. If the
 number of addresses doesn't match the number of stops, the `area` names are used.
+The same addresses are shown under each home in the route list, each linking to
+that address in Google Maps. With a mismatched count, no addresses are shown.

@@ -55,7 +55,7 @@ svg{width:100%;height:auto;display:block}
 .row.now{background:#3a1018;margin:0 -10px;padding:12px 10px;border-radius:10px}.row.done .t{opacity:.6}
 .tag{margin-left:auto;font-size:12px;font-weight:600;color:var(--gold);white-space:nowrap}
 .thanks{font:italic 500 15px var(--serif);color:var(--glow);margin:6px 0 0 76px}
-.addr{margin:4px 0 0 76px;font-size:14px}.addr a{color:var(--glow)}
+.addr{margin:4px 0 0 76px;font-size:14px}.addr a{color:var(--glow)}#list a.al{color:var(--glow);text-decoration:underline;text-decoration-color:#f5d67866;text-underline-offset:3px}
 .gal{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0 76px}
 .gal img{width:60px;height:60px;object-fit:cover;border-radius:10px;border:1px solid var(--gold);cursor:pointer}.seeall{margin:8px 6px 0 76px;font-size:13px;padding:6px 12px}#list .seeall{margin-left:58px}
 button,label.btn{font:600 14px var(--sans);background:var(--gold);color:#2a0f14;border:0;border-radius:99px;padding:10px 16px;cursor:pointer;display:inline-block;text-decoration:none}
@@ -198,7 +198,7 @@ b();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(b,200)})})
 <div class="card" id="ts"><div class="note">One tap as the cars arrive and leave. Times, ETAs and “running late / early” notes update on their own. Photos are attached to the current stop automatically.</div>
 <div class="btns"><button id="act"></button><label class="btn">📷 Add photos<input id="pf" type="file" accept="image/*" multiple hidden></label><button class="ghost" id="undo" style="display:none">↩ Undo last tap</button><button class="ghost" id="reset">Reset</button></div>
 <div class="note" id="tq" style="margin-top:8px"></div>
-<div class="note" id="tsn">Demo preview: exact addresses are never shown. In the live version they stay private.</div></div>
+<div class="note" id="tsn">Demo preview only. On the live page, only the Santa team can use this panel.</div></div>
 <p class="quote">“For unto you is born this day… a Saviour, which is Christ the Lord.” Luke 2:11</p>
 <svg class="foot" id="foot" viewBox="0 0 640 150" aria-hidden="true"></svg>
 <p class="gj">God jul · Merry Christmas</p>
@@ -320,11 +320,11 @@ function render(){
  var ys0=c.state=="wait"&&n<START;setHTML(document.getElementById("list"),'<div class="row st'+(ys0?" now":"")+'"><div class="top"><div class="t">'+hm(START)+'</div><div><b>St. Mary’s Church'+(ys0?'<span class="bd">🦌 REINDEER WARMING UP</span>':'')+'</b><small>Hosle · Santa sets off</small></div><div class="tag">'+(ys0?"in "+dur(START-n):"")+'</div></div></div>'+S.map(function(s,i){
   var done=find("dep",i)!=null,here=c.state=="at"&&c.i==i,isNext=!ys0&&!here&&c.state!="end"&&nx==i&&!done,tag=done?"🎁 Gifts delivered":here||isNext?"":"in "+dur(p[i].a-n);
   var th=done?'<div class="thanks">'+esc(thanks(i))+'</div>':"";
-  var ad=false?'<div class="addr">📍 <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.a)+'">'+s.a+'</a></div>':"";
+  var fa=MAP_ADDR.length==S.length?MAP_ADDR[i]:"",ad="",al=fa?'<a class="al" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(fa+", Norway")+'">📍 '+esc(fa)+'</a>':esc(s.area);
   var L=LIVE?(VP[i]||[]).slice():ph.filter(function(x){return x.i==i}).map(function(x){return x.d}),smp=false,lk="";
   if(LIVE&&PC[i]>L.length)lk='<button class="ghost lock" data-p="'+i+'">'+(L.length?"📷 Show "+(PC[i]-L.length)+" new photo"+(PC[i]-L.length>1?"s":""):"🔒 "+PC[i]+" photo"+(PC[i]>1?"s":""))+'</button>';if(sim&&find("arr",i)){smp=true;for(var q=0;q<(find("dep",i)?4:2);q++)L.push(tile(q+i))}
   GAL[i]=L;var g=L.slice(0,3).map(function(d,k){return'<img data-i="'+i+'" data-k="'+k+'" src="'+d+'" alt="Visit photo">'}).join("")+(smp?'<div class="note" style="width:100%">Sample photos for the demo</div>':"");
-  return'<div class="row'+(done?" done":"")+(here||isNext?" now":"")+'"><div class="top"><div class="t">'+hm(p[i].a)+'</div><div><b>'+esc(s.n)+(here?'<span class="bd">🎅 HERE NOW</span>':isNext?'<span class="bd">NEXT</span>':'')+'</b><small>'+esc(s.area)+(done?" · visited "+hm(p[i].a)+"–"+hm(p[i].d):"")+(i==S.length-1?'<span class="gd">🍽️ Grand Christmas dinner</span>':"")+'</small></div><div class="tag">'+tag+'</div></div>'+th+ad+(g?'<div class="gal">'+g+'</div>':"")+(L.length?'<button class="ghost seeall" data-i="'+i+'" data-k="0">📷 See all '+L.length+' photo'+(L.length>1?"s":"")+'</button>':"")+lk+'</div>'}).join(""));
+  return'<div class="row'+(done?" done":"")+(here||isNext?" now":"")+'"><div class="top"><div class="t">'+hm(p[i].a)+'</div><div><b>'+esc(s.n)+(here?'<span class="bd">🎅 HERE NOW</span>':isNext?'<span class="bd">NEXT</span>':'')+'</b><small>'+al+(done?" · visited "+hm(p[i].a)+"–"+hm(p[i].d):"")+(i==S.length-1?'<span class="gd">🍽️ Grand Christmas dinner</span>':"")+'</small></div><div class="tag">'+tag+'</div></div>'+th+ad+(g?'<div class="gal">'+g+'</div>':"")+(L.length?'<button class="ghost seeall" data-i="'+i+'" data-k="0">📷 See all '+L.length+' photo'+(L.length>1?"s":"")+'</button>':"")+lk+'</div>'}).join(""));
  var tot=0;S.forEach(function(s,i){tot+=Math.max((GAL[i]||[]).length,LIVE?PC[i]||0:0)});document.getElementById("endp").hidden=c.state!="end";document.getElementById("seeall").style.display=tot?"":"none";var vd=document.getElementById("vid");vd.style.display=VIDEO?"":"none";if(VIDEO)vd.href=VIDEO;document.getElementById("endb").style.display=tot||VIDEO?"":"none";document.getElementById("nall").textContent=tot;
  var rw=document.getElementById("list").children,ys=[];for(var r=0;r<rw.length;r++)ys.push(rw[r].offsetTop+(r?24:22)+6);
  var tk=document.getElementById("trail").clientWidth+"|"+document.getElementById("trail").offsetHeight+"|"+ys.join(",");if(TR.n!=S.length||TR.k!=tk)buildTrail(ys);
