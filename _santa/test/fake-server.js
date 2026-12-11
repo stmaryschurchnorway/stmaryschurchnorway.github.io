@@ -20,7 +20,6 @@ var STOPS = [
   ["Thomas & Sini Family", "Fjerdingby", 59.93, 11.03, 45],
   ["Bibin & Tainu Family", "Oslo", 59.93, 10.80, 30],
   ["Melwin & Jainy Family", "Asker", 59.83, 10.43, 45],
-  ["Aebgin & Sindhu Family", "Svelvik", 59.61, 10.41, 30],
   ["Binny & Jibsa Family", "Røyken", 59.75, 10.40, 30],
   ["Vineeth & Tinu Family", "Lierskogen", 59.80, 10.31, 30],
   ["Torbjørn & Seeba Family", "Sandvika", 59.89, 10.52, 20],

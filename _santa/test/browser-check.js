@@ -45,7 +45,7 @@ async function waitFor(fn, ms = 8000) {
   // 1. Live state renders
   const A = await newPage();
   await A.goto(base);
-  check("live: 9 stops rendered", await waitFor(async () => (await A.$$("#list .row")).length === 9));
+  check("live: 8 stops rendered", await waitFor(async () => (await A.$$("#list .row")).length === 8));
   check("live: title has no DEMO", !(await A.title()).includes("DEMO"));
   check("live: demo buttons hidden", !(await shown(A, "#demo")) && !(await shown(A, "#demo2")) && !(await shown(A, "#mode")));
   check("live: team panel hidden", !(await shown(A, "#ts")));
