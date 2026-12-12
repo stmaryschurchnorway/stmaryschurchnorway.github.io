@@ -58,6 +58,8 @@ function teamOk_(pin, cfg) {
 // Runs under the lock so parallel guesses can't overwrite each other's failure count.
 // Each lockout within 6 h of the last one lasts longer: 10 min, 1 h, then 6 h.
 function viewAuth_(pin, cfg, deps) {
+  // An empty viewPin on the Config tab means photos are open to everyone (no PIN asked).
+  if (!String(cfg.viewPin || "").trim()) return "ok";
   if (teamOk_(pin, cfg)) return "ok";
   return deps.lock.run(function () {
     if (deps.cache.get(VIEW_LOCK_KEY_)) return "locked";
@@ -122,7 +124,8 @@ function state_(deps) {
       events: deps.store.getEvents().filter(function (e) { return !e.undone; }).map(function (e) {
         return { at: e.at, stop: e.stop, kind: e.kind };
       }),
-      photoCounts: counts
+      photoCounts: counts,
+      photosOpen: !String(cfg.viewPin || "").trim()
     };
     deps.cache.put(STATE_KEY_, JSON.stringify({ ver: ver, s: s }), STATE_TTL_S_);
   }

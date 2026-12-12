@@ -318,7 +318,7 @@ function render(){
   var th=done?'<div class="thanks">'+esc(thanks(i))+'</div>':"";
   var fa=MAP_ADDR.length==S.length?MAP_ADDR[i]:"",ad="",al=fa?'<a class="al" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(fa+", Norway")+'">📍 '+esc(fa)+'</a>':esc(s.area);
   var L=LIVE?(VP[i]||[]).slice():ph.filter(function(x){return x.i==i}).map(function(x){return x.d}),smp=false,lk="";
-  if(LIVE&&PC[i]>L.length)lk='<button class="ghost lock" data-p="'+i+'">'+(L.length?"📷 Show "+(PC[i]-L.length)+" new photo"+(PC[i]-L.length>1?"s":""):"🔒 "+PC[i]+" photo"+(PC[i]>1?"s":""))+'</button>';if(sim&&find("arr",i)){smp=true;for(var q=0;q<(find("dep",i)?4:2);q++)L.push(tile(q+i))}
+  if(LIVE&&PC[i]>L.length)lk='<button class="ghost lock" data-p="'+i+'">'+(L.length?"📷 Show "+(PC[i]-L.length)+" new photo"+(PC[i]-L.length>1?"s":""):(OPEN?"📷 ":"🔒 ")+PC[i]+" photo"+(PC[i]>1?"s":""))+'</button>';if(sim&&find("arr",i)){smp=true;for(var q=0;q<(find("dep",i)?4:2);q++)L.push(tile(q+i))}
   GAL[i]=L;var g=L.slice(0,3).map(function(d,k){return'<img data-i="'+i+'" data-k="'+k+'" src="'+d+'" alt="Visit photo">'}).join("")+(smp?'<div class="note" style="width:100%">Sample photos for the demo</div>':"");
   return'<div class="row'+(done?" done":"")+(here||isNext?" now":"")+'"><div class="top"><div class="t">'+hm(p[i].a)+'</div><div><b>'+esc(s.n)+(here?'<span class="bd">🎅 HERE NOW</span>':isNext?'<span class="bd">NEXT</span>':'')+'</b><small>'+al+(done?" · visited "+hm(p[i].a)+"–"+hm(p[i].d):"")+(i==S.length-1?'<span class="gd">🍽️ Grand Christmas dinner</span>':"")+'</small></div><div class="tag">'+tag+'</div></div>'+th+ad+(g?'<div class="gal">'+g+'</div>':"")+(L.length?'<button class="ghost seeall" data-i="'+i+'" data-k="0">📷 See all '+L.length+' photo'+(L.length>1?"s":"")+'</button>':"")+lk+'</div>'}).join(""));
  var tot=0;S.forEach(function(s,i){tot+=Math.max((GAL[i]||[]).length,LIVE?PC[i]||0:0)});document.getElementById("endp").hidden=c.state!="end";document.getElementById("seeall").style.display=tot?"":"none";var vd=document.getElementById("vid");vd.style.display=VIDEO?"":"none";if(VIDEO)vd.href=VIDEO;document.getElementById("endb").style.display=tot||VIDEO?"":"none";document.getElementById("nall").textContent=tot;
@@ -413,7 +413,7 @@ window.gmInit=function(){try{
 var gmAsked=false;
 function loadMaps(){if(gmAsked||!S.length)return;gmAsked=true;if(MAPS_KEY&&/(^|\.)(stmarysmsoc\.no|github\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var gs_=document.createElement("script");gs_.async=true;gs_.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(MAPS_KEY)+"&callback=gmInit&loading=async";document.head.appendChild(gs_)}}
 /* ---- Live mode: reads and writes the Apps Script API (backend in _santa/apps-script) ---- */
-var TEAM=null,Q=[],flushing=false,qFail=false,qGen=0,polling=false,pollT=0,VIEW="",tqMsg="",pinCb=null;
+var TEAM=null,Q=[],flushing=false,qFail=false,qGen=0,polling=false,pollT=0,VIEW="",OPEN=false,tqMsg="",pinCb=null;
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
 function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 /* Plain string body = text/plain, so the browser sends no CORS preflight (Apps Script can't answer one). */
@@ -425,7 +425,7 @@ function hdr(){var d="";try{d=new Date(START).toLocaleDateString("en-GB",{weekda
 function day(t){try{return new Date(t).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Oslo"})}catch(e){return""}}
 function applyState(r,fresh){
  if(!r||r.v!==1||!r.stops||!r.stops.length)return false;
- START=+r.start||START;VISIT=+r.visitMin||VISIT;setStops(r.stops);PC=r.photoCounts||{};
+ START=+r.start||START;VISIT=+r.visitMin||VISIT;setStops(r.stops);PC=r.photoCounts||{};OPEN=!!r.photosOpen;
  ev=(r.events||[]).map(function(e){return{k:e.kind,i:e.stop,at:e.at}});
  Q.forEach(function(q){if(q.a=="undo"){for(var j=ev.length-1;j>=0;j--)if(ev[j].k==q.kind&&ev[j].i==q.stop){ev.splice(j,1);break}}else if(find(q.a,q.stop)==null)ev.push({k:q.a,i:q.stop,at:q.at})});
  if(fresh){OFF=(+r.serverNow||Date.now())-Date.now();lastOk=Date.now();fails=0}
@@ -476,7 +476,7 @@ function fetchAll(pin,cb){var L=S.map(function(s,i){return i}).filter(function(i
  L.forEach(function(i){fetchPhotos(i,pin,function(e,k){if(e&&!bad){bad=e;bk=k}if(--n)return;if(bad)return cb(bad,bk);cb();lbOpen(-1,0)},true)})}
 function getPhotos(i,pin,cb){if(i<0)fetchAll(pin,cb);else fetchPhotos(i,pin,cb)}
 function askView(i,err){askPin("Visit photos","Enter the 6-digit photo PIN shared by the church.",true,function(v,done){var pin=v.trim();getPhotos(i,pin,function(e){if(e)return done(e);VIEW=pin;try{sessionStorage.setItem("santaView",pin)}catch(x){}done()})},err)}
-function showPhotos(i){if(i<0&&S.every(function(s,j){return(VP[j]||[]).length>=(PC[j]||0)})){lbOpen(-1,0);return}var pin=TEAM?TEAM.pin:VIEW;if(!pin){askView(i);return}
+function showPhotos(i){if(i<0&&S.every(function(s,j){return(VP[j]||[]).length>=(PC[j]||0)})){lbOpen(-1,0);return}var pin=TEAM?TEAM.pin:VIEW;if(!pin&&!OPEN){askView(i);return}pin=pin||"";
  getPhotos(i,pin,function(e,kind){if(!e)return;if(kind=="pin"&&!TEAM){VIEW="";try{sessionStorage.removeItem("santaView")}catch(x){}askView(i,e)}else alert(e)})}
 function askPin(title,hint,numeric,submit,err){var inp=document.getElementById("pini");
  document.getElementById("pint").textContent=title;document.getElementById("pinh").textContent=hint;document.getElementById("pinerr").textContent=err||"";

@@ -54,7 +54,7 @@ Edit the Sheet directly. The page picks up changes within about 30 seconds.
 | `start` | When Santa leaves the church (date-time, Oslo time) |
 | `visitMin` | Planned minutes per family |
 | `teamPin` | 8-character team code for helpers |
-| `viewPin` | 6-digit PIN for families to see photos |
+| `viewPin` | 6-digit PIN for families to see photos. **Leave blank = photos are open to anyone with the page link (no PIN asked).** Type a PIN here any time to lock them again. |
 | `photosFolderId` | Private Drive folder for photos (don't change) |
 | `photosUntil` | After this date-time photos can no longer be viewed |
 
@@ -100,7 +100,9 @@ If a code leaks: open the Sheet → **🎅 Santa → Make new PINs**. Helpers'
 phones are signed out on their next tap and must sign in with the new code;
 their unsent taps are kept. Visitors must enter the new photo PIN.
 
-Wrong photo PINs are limited: 20 wrong tries in 10 minutes locks photo viewing
+**Open photos mode:** with `viewPin` blank, anyone who opens the page can view the visit photos until `photosUntil`. "Make new PINs" keeps it open (it only changes the team code). After editing logic.js or Code.gs, paste them into Apps Script and use **Deploy → Manage deployments → Edit → New version** so the web app address stays the same.
+
+Wrong photo PINs are limited (when a PIN is set): 20 wrong tries in 10 minutes locks photo viewing
 for 10 minutes. If it keeps happening, the lock lasts 1 hour, then 6 hours. If
 families report "Too many wrong tries", someone is guessing: run
 **Make new PINs** (this also clears the lock) and share the new PIN privately.
