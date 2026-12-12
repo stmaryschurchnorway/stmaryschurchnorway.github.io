@@ -114,8 +114,9 @@ it is 8 characters.
   longer need them, and clear the `Photos` tab.
 - To reuse next year: clear `Events` and `Photos` (keep the header rows),
   update `start`, `photosUntil` and `Stops`, and run **Make new PINs**. In
-  `santa/index.html`, update the year in the `<title>`, the Spotify playlist
-  and the static text (the live subtitle takes its year from `start`).
+  `santa/index.html`, update the year in the `<title>`, the Spotify playlist,
+  the lyrics PDF (`santa/carols-2026.pdf` and its link in the "Carols we’ll
+  sing" card) and the static text (the live subtitle takes its year from `start`).
 
 ## 7. Changing the code later
 
