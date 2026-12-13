@@ -54,7 +54,7 @@ Edit the Sheet directly. The page picks up changes within about 30 seconds.
 | `start` | When Santa leaves the church (date-time, Oslo time) |
 | `visitMin` | Planned minutes per family |
 | `teamPin` | 8-character team code for helpers |
-| `viewPin` | 6-digit PIN for families to see photos. **Leave blank = photos are open to anyone with the page link (no PIN asked).** Type a PIN here any time to lock them again. |
+| `viewPin` | 6-digit PIN for families to see photos |
 | `photosFolderId` | Private Drive folder for photos (don't change) |
 | `photosUntil` | After this date-time photos can no longer be viewed |
 
@@ -94,15 +94,19 @@ Edit the Sheet directly. The page picks up changes within about 30 seconds.
   about 100 KB each.
 - Share the photo PIN with families privately (not on public social media).
 
+**Photos without a PIN:** at the top of `Code.gs`, `var PHOTOS_OPEN_ = true;`
+lets anyone with the page link see the visit photos without the photo PIN.
+Set it to `false` to require the PIN again. Either way, deploy a new version
+(section 7). The team code is still needed to tap or upload photos, and photos
+still stop showing after `photosUntil`.
+
 ## 5. Changing codes
 
 If a code leaks: open the Sheet → **🎅 Santa → Make new PINs**. Helpers'
 phones are signed out on their next tap and must sign in with the new code;
 their unsent taps are kept. Visitors must enter the new photo PIN.
 
-**Open photos mode:** with `viewPin` blank, anyone who opens the page can view the visit photos until `photosUntil`. "Make new PINs" keeps it open (it only changes the team code). After editing logic.js or Code.gs, paste them into Apps Script and use **Deploy → Manage deployments → Edit → New version** so the web app address stays the same.
-
-Wrong photo PINs are limited (when a PIN is set): 20 wrong tries in 10 minutes locks photo viewing
+Wrong photo PINs are limited: 20 wrong tries in 10 minutes locks photo viewing
 for 10 minutes. If it keeps happening, the lock lasts 1 hour, then 6 hours. If
 families report "Too many wrong tries", someone is guessing: run
 **Make new PINs** (this also clears the lock) and share the new PIN privately.
@@ -131,7 +135,8 @@ would give a new URL that has to go into `index.html`.
 - Anyone with the page can see stop names, areas and times. That is the same
   as the current demo page.
 - Photos are only in the private Drive folder and only sent to people with the
-  photo PIN or team code. Ask families before photographing children.
+  photo PIN or team code, unless `PHOTOS_OPEN_` is `true`: then anyone with the
+  page link can see them. Ask families before photographing children.
 - Apps Script allows about 30 requests at the same time per account. The
   page polls every 20 seconds, pauses in background tabs, and the server
   caches the state for 10 seconds, which is fine for a few hundred viewers.

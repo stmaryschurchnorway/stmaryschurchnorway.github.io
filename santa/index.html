@@ -476,7 +476,7 @@ function fetchAll(pin,cb){var L=S.map(function(s,i){return i}).filter(function(i
  L.forEach(function(i){fetchPhotos(i,pin,function(e,k){if(e&&!bad){bad=e;bk=k}if(--n)return;if(bad)return cb(bad,bk);cb();lbOpen(-1,0)},true)})}
 function getPhotos(i,pin,cb){if(i<0)fetchAll(pin,cb);else fetchPhotos(i,pin,cb)}
 function askView(i,err){askPin("Visit photos","Enter the 6-digit photo PIN shared by the church.",true,function(v,done){var pin=v.trim();getPhotos(i,pin,function(e){if(e)return done(e);VIEW=pin;try{sessionStorage.setItem("santaView",pin)}catch(x){}done()})},err)}
-function showPhotos(i){if(i<0&&S.every(function(s,j){return(VP[j]||[]).length>=(PC[j]||0)})){lbOpen(-1,0);return}var pin=TEAM?TEAM.pin:VIEW;if(!pin&&!OPEN){askView(i);return}pin=pin||"";
+function showPhotos(i){if(i<0&&S.every(function(s,j){return(VP[j]||[]).length>=(PC[j]||0)})){lbOpen(-1,0);return}var pin=TEAM?TEAM.pin:OPEN?"open":VIEW;if(!pin){askView(i);return}
  getPhotos(i,pin,function(e,kind){if(!e)return;if(kind=="pin"&&!TEAM){VIEW="";try{sessionStorage.removeItem("santaView")}catch(x){}askView(i,e)}else alert(e)})}
 function askPin(title,hint,numeric,submit,err){var inp=document.getElementById("pini");
  document.getElementById("pint").textContent=title;document.getElementById("pinh").textContent=hint;document.getElementById("pinerr").textContent=err||"";

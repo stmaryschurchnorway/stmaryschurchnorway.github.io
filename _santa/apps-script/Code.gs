@@ -5,6 +5,10 @@
 // and the Sheet menu; this project serves no HtmlService page, so google.script.run
 // cannot reach them.
 
+// true: anyone with the page link can see visit photos without the photo PIN.
+// false: visitors must enter the photo PIN (viewPin in the Config tab).
+var PHOTOS_OPEN_ = true;
+
 var HEADERS_ = {
   Config: ["key", "value"],
   Stops: ["order", "name", "area", "lat", "lon", "thanks", "drive"],
@@ -92,7 +96,8 @@ function deps_() {
         teamPin: String(o.teamPin == null ? "" : o.teamPin),
         viewPin: String(o.viewPin == null ? "" : o.viewPin),
         photosFolderId: String(o.photosFolderId || ""),
-        photosUntil: toMs_(o.photosUntil)
+        photosUntil: toMs_(o.photosUntil),
+        photosOpen: PHOTOS_OPEN_ === true
       };
       return cfgMemo;
     },
@@ -203,8 +208,7 @@ function setup() {
   if (!cfg.visitMin) setConfig_("visitMin", 30);
   if (!cfg.photosUntil) setConfig_("photosUntil", osloDate_("2027-01-06 23:59"));
   if (!cfg.photosFolderId) setConfig_("photosFolderId", DriveApp.createFolder("Santa photos (private)").getId());
-  // A blank viewPin is deliberate (photos open to all); only a missing team code triggers new codes.
-  if (!cfg.teamPin) newPins();
+  if (!cfg.teamPin || !cfg.viewPin) newPins();
 
   var stops = sheet_("Stops");
   if (stops.getLastRow() < 2) {
@@ -219,15 +223,13 @@ function setup() {
 /** Makes a new team code and viewing PIN. Everyone has to sign in again. */
 function newPins() {
   var team = genCode_(8, TEAM_ALPHABET_, randInt_);
-  // Keep photos open if no photo PIN is set (blank viewPin); otherwise make a new one.
-  var open = !String(configMap_().viewPin || "").trim() && !!configMap_().teamPin;
-  var view = open ? "" : genCode_(1, "123456789", randInt_) + genCode_(5, DIGITS_, randInt_);
+  var view = genCode_(1, "123456789", randInt_) + genCode_(5, DIGITS_, randInt_);
   setConfig_("teamPin", team, true);
   setConfig_("viewPin", view, true);
   CacheService.getScriptCache().removeAll([VIEW_FAIL_KEY_, VIEW_LOCK_KEY_, VIEW_LEVEL_KEY_]);
-  Logger.log("Team code: " + team + "\nPhoto viewing PIN: " + (view || "(none, photos are open)"));
+  Logger.log("Team code: " + team + "\nPhoto viewing PIN: " + view);
   try {
-    SpreadsheetApp.getUi().alert("New PINs\n\nTeam code: " + team + "\nPhoto viewing PIN: " + (view || "(none, photos are open)"));
+    SpreadsheetApp.getUi().alert("New PINs\n\nTeam code: " + team + "\nPhoto viewing PIN: " + view);
   } catch (err) {
     // No UI when run from the script editor; the Logger has the values.
   }

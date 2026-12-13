@@ -153,6 +153,15 @@ test("photo upload validates JPEG and size", function () {
   assert.equal(f.files[f.photos[0].id], jpeg(1000));
 });
 
+test("photosOpen skips the photo PIN and is shown in the state", function () {
+  var f = makeDeps({ config: { photosOpen: true } });
+  post(f, { a: "photo", pin: "TEAMCODE", stop: 1, jpeg: jpeg(100) });
+  assert.equal(post(f, { a: "photos", viewPin: "open", stop: 1 }).photos[0].data, jpeg(100));
+  assert.equal(post(f, { a: "photos", stop: 1 }).photos.length, 1);
+  assert.equal(L.handle_({ method: "GET", params: { a: "state" } }, f.deps).photosOpen, true);
+  assert.deepEqual(post(f, { a: "arr", pin: "000000", stop: 0, at: f.deps.now() }), { error: "bad pin" });
+});
+
 test("photos are returned with the viewing PIN or the team code", function () {
   var f = makeDeps();
   post(f, { a: "photo", pin: "TEAMCODE", stop: 1, jpeg: jpeg(100) });
@@ -164,29 +173,6 @@ test("photos are returned with the viewing PIN or the team code", function () {
   assert.equal(post(f, { a: "photos", viewPin: "teamcode", stop: 2 }).photos[0].data, jpeg(200));
   assert.deepEqual(post(f, { a: "photos", viewPin: "000000", stop: 1 }), { error: "bad pin" });
   assert.deepEqual(post(f, { a: "photos", viewPin: "123456", stop: 7 }), { error: "bad stop" });
-});
-
-test("a blank viewing PIN opens photos to everyone and the state says so", function () {
-  var f = makeDeps();
-  post(f, { a: "photo", pin: "TEAMCODE", stop: 1, jpeg: jpeg(100) });
-  assert.equal(get(f, { a: "state" }).photosOpen, false);
-  f.config.viewPin = "";
-  f.clock.now += 11000; // past the 10 s state cache
-  assert.equal(get(f, { a: "state" }).photosOpen, true);
-  var r = post(f, { a: "photos", viewPin: "", stop: 1 });
-  assert.equal(r.ok, true);
-  assert.equal(r.photos[0].data, jpeg(100));
-  assert.equal(post(f, { a: "photos", stop: 1 }).ok, true);
-  assert.equal(post(f, { a: "check", viewPin: "" }).ok, true);
-});
-
-test("open photos still honour the expiry and stop checks, and never open the team code", function () {
-  var f = makeDeps();
-  f.config.viewPin = "   ";
-  assert.deepEqual(post(f, { a: "photos", viewPin: "", stop: 9 }), { error: "bad stop" });
-  f.config.photosUntil = f.clock.now - 1;
-  assert.equal(post(f, { a: "photos", viewPin: "", stop: 0 }).expired, true);
-  assert.deepEqual(post(f, { a: "arr", pin: "", stop: 0, at: f.clock.now }), { error: "bad pin" });
 });
 
 test("viewing PIN locks for 10 minutes after 20 failures", function () {

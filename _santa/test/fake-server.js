@@ -1,6 +1,6 @@
 "use strict";
 // Local stand-in for the Apps Script web app, for trying the page without Google.
-//   node _santa/test/fake-server.js [--port 8787] [--start-in 2]
+//   node _santa/test/fake-server.js [--port 8787] [--start-in 2] [--photos-open]
 // Open http://localhost:8787/santa/   Team code: TEAMCODE   Photo PIN: 123456
 // POST /__offline with body "on" or "off" to simulate a dead connection.
 var http = require("node:http");
@@ -29,7 +29,7 @@ var STOPS = [
 
 function createServer(opts) {
   opts = opts || {};
-  var f = makeDeps({ stops: opts.stops || STOPS, config: { start: Date.now() + (opts.startInMin != null ? opts.startInMin : startInMin) * 60000 } });
+  var f = makeDeps({ stops: opts.stops || STOPS, config: { start: Date.now() + (opts.startInMin != null ? opts.startInMin : startInMin) * 60000, photosOpen: process.argv.indexOf("--photos-open") > 0 } });
   Object.defineProperty(f.clock, "now", { get: function () { return Date.now(); }, set: function () {} });
   var offline = false;
   var page = path.join(__dirname, "..", "..", "santa", "index.html");
@@ -40,7 +40,7 @@ function createServer(opts) {
       return readBody(req, function (b) { offline = b.trim() === "on"; res.end("offline=" + offline); });
     }
     if (url.pathname === "/santa/" || url.pathname === "/santa/index.html") {
-      var html = fs.readFileSync(page, "utf8").replace('var API="";', 'var API="/api";');
+      var html = fs.readFileSync(page, "utf8").replace(/var API="[^"]*";/, 'var API="/api";');
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
       return res.end(html);
     }
