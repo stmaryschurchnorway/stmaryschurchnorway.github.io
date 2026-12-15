@@ -1,3 +1,5 @@
+> **Archived (Dec 2026):** the live tracker page was moved to `_santa/tracker-page.html` (names, addresses and API URL removed). `santa/index.html` is now a static farewell page. To reuse next year, copy the tracker page back to `santa/index.html`, fill in `API` and `MAP_ADDR`, and keep real family details out of the repo.
+
 # Santa tracker: setup and event-day guide
 
 The page is `santa/index.html` (served by GitHub Pages at `/santa/`). The live

@@ -1,4 +1,4 @@
-// Browser check of santa/index.html against the fake API (not part of `node --test`).
+// Browser check of _santa/tracker-page.html against the fake API (not part of `node --test`).
 // One-off setup outside the repo:  mkdir /tmp/pp && cd /tmp/pp && npm i puppeteer-core@23
 // Run:  NODE_PATH=/tmp/pp/node_modules node _santa/test/browser-check.js
 // CHROME=/path/to/chrome overrides the browser. Screenshots go to the system temp folder.
@@ -63,7 +63,7 @@ async function waitFor(fn, ms = 8000) {
   check("signin: stored for 24h", await A.evaluate(() => { const t = JSON.parse(localStorage.santaTeam); return t.pin === "TEAMCODE" && t.exp > Date.now() + 23 * 3600e3; }));
 
   // 3. Tap arrive
-  check("tap: button says Arrived at Fjerdingby", (await text(A, "#act")) === "Arrived at Fjerdingby", await text(A, "#act"));
+  check("tap: button says Arrived at Area 1", (await text(A, "#act")) === "Arrived at Area 1", await text(A, "#act"));
   await A.click("#act");
   check("tap: server recorded arrival", await waitFor(() => srv.fake.events.length === 1 && srv.fake.events[0].kind === "arr" && srv.fake.events[0].stop === 0), srv.fake.events);
   check("tap: queue empty", await waitFor(async () => /All taps sent/.test(await text(A, "#tq"))), await text(A, "#tq"));
@@ -72,24 +72,24 @@ async function waitFor(fn, ms = 8000) {
   const ctxB = await browser.createBrowserContext();
   const B = await newPage(ctxB);
   await B.goto(base);
-  check("viewer: sees Santa is here", await waitFor(async () => /Santa is with Thomas/.test(await text(B, "#status"))), await text(B, "#status"));
+  check("viewer: sees Santa is here", await waitFor(async () => /Santa is with Family/.test(await text(B, "#status"))), await text(B, "#status"));
   check("viewer: no team panel", !(await shown(B, "#ts")));
 
   // 5. Undo
   await A.click("#undo");
   check("undo: server marked undone", await waitFor(() => srv.fake.events[0].undone === true));
-  check("undo: page back to Arrived button", await waitFor(async () => (await text(A, "#act")) === "Arrived at Fjerdingby"));
+  check("undo: page back to Arrived button", await waitFor(async () => (await text(A, "#act")) === "Arrived at Area 1"));
 
   // 6. Offline queue
   srv.setOffline(true);
   const clickAt = Date.now();
   await A.click("#act");
   await sleep(3000);
-  check("offline: page updates immediately", await waitFor(async () => /Santa is with Thomas/.test(await text(A, "#status"))));
+  check("offline: page updates immediately", await waitFor(async () => /Santa is with Family/.test(await text(A, "#status"))));
   check("offline: queued", await waitFor(async () => /1 tap waiting/.test(await text(A, "#tq"))), await text(A, "#tq"));
   check("offline: queue persisted", await A.evaluate(() => JSON.parse(localStorage.santaQueue).length === 1));
   await A.reload();
-  check("offline: tap survives reload", await waitFor(async () => /Santa is with Thomas/.test(await text(A, "#status"))), await text(A, "#status"));
+  check("offline: tap survives reload", await waitFor(async () => /Santa is with Family/.test(await text(A, "#status"))), await text(A, "#status"));
   check("offline: banner shown", await waitFor(async () => /Can’t reach/.test(await text(A, "#upd"))), await text(A, "#upd"));
   srv.setOffline(false);
   await A.evaluate(() => poll());
@@ -102,7 +102,7 @@ async function waitFor(fn, ms = 8000) {
   srv.setOffline(true);
   await A.click("#undo");
   check("offline undo: queued with stop and kind", await waitFor(() => A.evaluate(() => { const q = JSON.parse(localStorage.santaQueue); return q.length === 1 && q[0].a === "undo" && q[0].stop === 0 && q[0].kind === "arr"; })));
-  check("offline undo: page shows Arrived again", await waitFor(async () => (await text(A, "#act")) === "Arrived at Fjerdingby"));
+  check("offline undo: page shows Arrived again", await waitFor(async () => (await text(A, "#act")) === "Arrived at Area 1"));
   srv.setOffline(false);
   await A.evaluate(() => poll());
   check("offline undo: server event undone", await waitFor(() => srv.fake.events.filter((e) => !e.undone).length === 0));
@@ -149,11 +149,11 @@ async function waitFor(fn, ms = 8000) {
 
   // 11. Demo mode still works (API empty)
   const D = await newPage();
-  await D.goto("file://" + path.join(root, "santa/index.html"));
+  await D.goto("file://" + path.join(root, "_santa/tracker-page.html"));
   await sleep(1200);
   check("demo: title keeps DEMO", (await D.title()).includes("DEMO"));
   check("demo: buttons visible", await shown(D, "#demo"));
-  check("demo: mid-visit preview", /Santa is with Bibin/.test(await text(D, "#status")), await text(D, "#status"));
+  check("demo: mid-visit preview", /Santa is with Family/.test(await text(D, "#status")), await text(D, "#status"));
   check("demo: team panel visible", await shown(D, "#ts"));
   await D.click("#demo"); await sleep(1500);
   check("demo: demo runs", /120× speed/.test(await text(D, "#mode")), await text(D, "#mode"));

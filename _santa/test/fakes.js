@@ -12,9 +12,9 @@ function makeDeps(opts) {
     photosUntil: null
   }, opts.config || {});
   var stops = opts.stops || [
-    { name: "Thomas & Sini Family", area: "Fjerdingby", lat: 60.0, lon: 11.2, thanks: "" },
-    { name: "Bibin & Tainu", area: "Oslo", lat: 59.92, lon: 10.84, thanks: "Custom thanks" },
-    { name: "Aebgin & Sindhu", area: "Svelvik", lat: 59.61, lon: 10.41, thanks: "" }
+    { name: "Family 1", area: "Area 1", lat: 60.0, lon: 11.2, thanks: "" },
+    { name: "Family 2", area: "Area 2", lat: 59.92, lon: 10.84, thanks: "Custom thanks" },
+    { name: "Family 3", area: "Area 3", lat: 59.61, lon: 10.41, thanks: "" }
   ];
   var events = [], photos = [], files = {}, reads = 0, fileSeq = 0, logs = [];
   var cacheMap = new Map();
